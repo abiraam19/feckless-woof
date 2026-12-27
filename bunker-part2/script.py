@@ -24,3 +24,19 @@ L=[("h1",.7,.35,"Day one. The door locks behind you."),
 ("g3",.85,.8,"But nobody outside, should know you're here."),
 ("z1",.7,.3,"Would you open the door? Comment yes, or no."),
 ("z2",.6,.9,"Follow for part three.")]
+# passages for dub.py: id, line ids, direction, text as spoken (same words, natural punctuation)
+RADIO="A calm middle-aged man speaking into a military radio, flat, polite, slightly too friendly, unsettling"
+PASS=[
+("P1",["h1","h2"],"tense, hushed, dread in his voice, natural pauses","Day one. The door locks behind you. Four survivors, no signal, and one of them... is hiding something."),
+("P2",["i1","i2"],"serious, storytelling, quietly gripping","This is part two: the first thirty days underground. Most bunkers don't fall from the outside. They fall from within."),
+("P3",["a1","a2"],"firm, practical, focused, talking to a friend who needs to survive","First, shut every valve, and count every can. Then ration the water. One gallon per person, every single day."),
+("P4",["b1","b2"],"uneasy at first, then steadying himself","Day three. The shock wears off, and the panic sets in. So you build a routine. Work, eat, sleep. Same time, every day."),
+("P5",["c1","c2","c3"],"worried, breathing harder, growing alarm","Day seven. The air feels heavy. Carbon dioxide is climbing. First come the headaches, then confusion. The air intake is blocked. Somebody has to go outside."),
+("P6",["d1","d2","d3"],"very quiet, almost whispering, holding his breath","Two go up. One holds the door. Move slowly. No lights. Not a sound. Clear the vent, and don't look back."),
+("P7",["d4"],"panicked, shouting, urgent","They heard you! Run! Run!"),
+("P8",["e1","e2"],"shaken, grim, painful decision, voice nearly breaking","Day fourteen. He's been hiding a bite since day one. Lock him in the medical bay. No exceptions. Not even family."),
+("P9",["f1","f2"],"tired, urgent, then defeated","Day twenty-one. The water tank is leaking. Close the valve, patch the pipe. You just lost a month of water."),
+("P10",["g1","g2"],"hushed, disbelief, a little hope","Day thirty. The radio crackles to life. A voice says, it's safe to come out."),
+("P11",["r1"],"","It is safe. Open the door."),
+("P12",["g3","z1","z2"],"suspicious, chilling, then speaking directly to the viewer","But nobody outside should know you're here. Would you open the door? Comment yes, or no. Follow for part three."),
+]

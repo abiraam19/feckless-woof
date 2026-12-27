@@ -2,7 +2,6 @@ import numpy as np,soundfile as sf,subprocess,json
 from scipy.signal import butter,sosfilt,fftconvolve
 J=json.load(open('timeline.json'));SR=48000;D=J['dur'];N=int(D*SR);T={x['id']:x['a'] for x in J['lines']};E={x['id']:x['b'] for x in J['lines']};r=np.random.default_rng(5)
 WT={x['id']:x['w'] for x in J['lines']};wd=lambda i,n:WT[i][min(n,len(WT[i])-1)]
-EMO=dict(d2=.72,d3=.85,d4=1.3,c3=1.12,e2=1.12,b1=1.08,g2=.85,g3=1.05,z1=1.0)
 tt=lambda d:np.arange(int(d*SR))/SR
 f=lambda x,k,b,o=2:sosfilt(butter(o,b,k,fs=SR,output='sos'),x)
 nz=lambda d,lo,hi:f(f(r.normal(size=int(d*SR)),'high',lo),'low',hi)
@@ -11,11 +10,11 @@ sn=lambda h,t:np.sin(2*np.pi*h*t)
 mus=np.zeros((N,2));fx=np.zeros((N,2));vo=np.zeros(N)
 def add(b,x,at,g=1,p=0):
     i=max(0,int(at*SR));x=x[:max(0,N-i)];b[i:i+len(x),0]+=x*g*np.sqrt(1-p);b[i:i+len(x),1]+=x*g*np.sqrt(1+p)
-for L in J['lines']:
-    pol='highpass=f=60,equalizer=f=120:t=q:w=1:g=4,equalizer=f=3000:t=q:w=1:g=3,acompressor=threshold=0.14:ratio=2.6:attack=6:release=120:makeup=1.6'
-    if L['id']=='r1':pol='highpass=f=500,lowpass=f=2600,volume=2,acompressor=threshold=0.05:ratio=8'
-    c=['ffmpeg','-v','error','-i',f"vo/{L['id']}.wav",'-af',f"aresample=48000,rubberband=tempo={L['k']}:formant=preserved,{pol}",'-ac','1','-f','f32le','-']
-    x=np.frombuffer(subprocess.run(c,capture_output=True,check=True).stdout,np.float32);x=x/np.sqrt(np.mean(x[np.abs(x)>.02]**2))*.16;a=int(L['a']*SR);x=x[:N-a];G=EMO.get(L['id'],1);x=np.tanh(x*G*1.6)/1.6;vo[a:a+len(x)]+=x*(.75 if L['id']=='r1' else 1)
+for p in J['passages']:  # natural take: no pitch or speed changes, light polish only
+    pol='highpass=f=65,equalizer=f=250:t=q:w=1:g=-1.5,equalizer=f=4200:t=q:w=1:g=1.5,acompressor=threshold=0.12:ratio=2:attack=12:release=180:makeup=1.2'
+    if p['id']=='P11':pol='highpass=f=450,lowpass=f=2800,volume=1.6,acompressor=threshold=0.06:ratio=6'
+    x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f"{J['dir']}/{p['id']}.wav",'-af',f'aresample=48000,{pol}','-ac','1','-f','f32le','-'],capture_output=True,check=True).stdout,np.float32)
+    x=x/np.sqrt(np.mean(x[np.abs(x)>.02]**2))*.15*dict(P6=.8,P7=1.25,P11=.75).get(p['id'],1);x=np.where(np.abs(x)>.6,np.sign(x)*(.6+.35*np.tanh((np.abs(x)-.6)/.35)),x);a=int(p['at']*SR);x=x[:N-a];vo[a:a+len(x)]+=x
 hz=lambda m:440*2**((m-69)/12)
 def pad(m,d,c=600):
     t=tt(d);return f(sum(((t*hz(m)*(1+q))%1*2-1) for q in(-.005,0,.006)),'low',c)*en(d,1,1)*.12
@@ -100,5 +99,5 @@ t=tt(.9);add(fx,(sn(880,t)+.5*sn(1318,t))*np.exp(-t*6),T['z2']+.1,.2)
 ir=r.normal(size=(int(1.8*SR),2))*np.exp(-tt(1.8)*3.2)[:,None];ir/=np.sqrt((ir**2).sum(0));rv=lambda x,g:g*np.stack([fftconvolve(x[:,c] if x.ndim>1 else x,ir[:,c])[:N] for c in(0,1)],1)
 fx+=rv(fx,.22);e=np.sqrt(fftconvolve(vo**2,np.ones(9600)/9600,'same').clip(0));dk=1-.6*np.clip(e/.07,0,1);dk=np.convolve(dk[::480],np.ones(13)/13,'same');dk[:7]=dk[7];dk=np.interp(np.arange(N),np.arange(len(dk))*480,dk)[:,None]
 def lv(x,db):return x*10**(db/20)/np.sqrt((x**2).mean())
-A=lv(mus,-25)*dk;B=np.tanh(lv(fx,-23)*2.2)/2.2*(.4+.6*dk);m=A+B+vo[:,None]+rv(vo,.075);m=np.tanh(m*1.15);sf.write('mix.wav',m/np.abs(m).max()*.89,SR)
+A=lv(mus,-25)*dk;B=np.tanh(lv(fx,-23)*2.2)/2.2*(.4+.6*dk);m=A+B+vo[:,None]+rv(vo,.05);m=np.tanh(m*1.15);sf.write('mix.wav',m/np.abs(m).max()*.89,SR)
 q=e>.05;db=lambda x:round(20*np.log10(np.sqrt((x[q]**2).mean())),1);print('under speech: voice',db(vo),'music',db(A),'fx',db(B))
