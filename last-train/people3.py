@@ -12,13 +12,31 @@ def _in(f,X,Y,k,flip):
 U=lambda *p:[(x,-h) for x,h in p]
 def axis(hip,neck):
     dx,dh=neck[0]-hip[0],neck[1]-hip[1];L=math.hypot(dx,dh);d=(dx/L,dh/L);return lambda a,b,s=0:((hip[0]+a*d[1]+b*L*d[0],-(hip[1]-a*d[0]+b*L*d[1]))+((1,) if s else ()))
+def _gait(p,st,x0,x1,lift):      # foot path over one step cycle: planted for the first part (moving straight back), then lifted forward. returns x, height, swing 0..1
+    if p<st:return x0+(x1-x0)*p/st,22,0
+    u=(p-st)/(1-st);e=u*u*(3-2*u);return x1+(x0-x1)*e,22+lift*math.sin(math.pi*u)**.8,u
+def _knee(hip,an,L1=172,L2=166):     # knee position (bends forward) for a hip and an ankle
+    dx,dh=an[0]-hip[0],an[1]-hip[1];D=min(L1+L2-1,max(20,math.hypot(dx,dh)));a=math.acos(max(-1,min(1,(L1*L1+D*D-L2*L2)/(2*L1*D))));g=math.atan2(dh,dx)+a;return hip[0]+L1*math.cos(g),hip[1]+L1*math.sin(g)
+def lerp_pose(a,b,u):      # blend two poses (names or dicts)
+    a=POSE[a] if isinstance(a,str) else a;b=POSE[b] if isinstance(b,str) else b;m=lambda p,q:tuple(m(x,y) for x,y in zip(p,q)) if isinstance(p,(tuple,list)) else p+(q-p)*u
+    return {k:m(a[k],b[k]) for k in a if k in b}
+def run_pose(ph,reach=0.):     # full running stride; ph in cycles (0.6 s and 2 m each). reach 0..1 = near arm stretched out ahead
+    b=math.sin(4*math.pi*ph);hip=(0,352+9*b);neck=(56+6*reach,566+9*b);ft=[];kn=[];fr=[]
+    for o in(0,.5):
+        x,h,u=_gait((ph+o)%1,.30,96,-118,190);h+=8;ft.append((x,h));kn.append(_knee(hip,(x,h+22)));fr.append((-10 if u>.6 else 0) if u==0 or u>.6 else 70*math.sin(math.pi*min(1,u*1.35))+0)
+    s=math.sin(2*math.pi*ph);sh=(neck[0]-14,neck[1]-24);A=(((sh[0]-30+95*-s,sh[1]-92),(sh[0]+52+110*-s,sh[1]-58-40*s)),((sh[0]-30+95*s,sh[1]-92),(sh[0]+52+110*s,sh[1]-58+40*s)))
+    R=((sh[0]+100,sh[1]+4+4*b),(sh[0]+212,sh[1]+30+6*b));N=tuple(tuple(p+(q-p)*reach for p,q in zip(a,c)) for a,c in zip(A[0],R));return dict(hip=hip,neck=neck,kn=tuple(kn),ft=tuple(ft),ar=(N,A[1]),fr=tuple(fr))
 # ---------------- the dead
-def dead(f,X,Y,k,seed=0,pose='reach',flip=False,rim='#ff7a5a',body='#241a38',eyes='#ff3b30'):
+def dead(f,X,Y,k,seed=0,pose='reach',flip=False,rim='#ff7a5a',body='#241a38',eyes='#ff3b30',ph=None):   # ph = position in the walk cycle, in cycles
     r=random.Random(seed);j=lambda a:r.uniform(-a,a);_in(f,X,Y,k,flip);sk=mix(body,'#8a9a86',.42);skd=mix(sk,'#0a0418',.5);cl=mix(body,('#3a3048','#2a3a48','#48303a','#30382e')[seed%4],.6);cd=mix(cl,'#05030c',.55);pn=mix(body,'#101428',.55);pd=mix(pn,'#000000',.5);ln_='#07040e'
     if pose=='climb':hip,neck=(0,350),(28+j(8),560);kn=((64,300+j(20)),(-30,190));ft=((30,170),(-34,24));ar=(((70,640),(56+j(14),770)),((-20,660),(-50+j(14),700+j(40))))
     else:
         s=j(26);hip,neck=(0,356),(58+j(20),552+j(12));kn=((34+s*.5,192),(-22+j(12),188));ft=((66+s,22),(-74+s*.4,26))
         ar=(((130,500+j(30)),(226+j(16),530+j(50))),((120,440+j(30)),(196+j(20),420+j(50)))) if pose=='reach' else (((86,440),(104+j(12),330+j(20))),((40,420),(96,356+j(30))))
+    if ph is not None and pose!='climb':
+        ph+=seed*.37;b=math.sin(2*math.pi*ph);hip=(6*b,346+7*abs(b));neck=(neck[0]+7*math.sin(2*math.pi*ph+1),neck[1]-8+7*abs(b));ft=[];kn=[]
+        for o in(0,.5):x,h,_=_gait((ph+o)%1,.62,62,-78,34);kn.append(_knee(hip,(x,h+22)));ft.append((x,h))
+        w=[9*math.sin(2*math.pi*ph+a) for a in(0,2.1,4)];ar=tuple(tuple((x+w[i],h+w[i+1]) for i,(x,h) in enumerate(q)) for q in ar)
     A=axis(hip,neck)
     def claw(x,h,ang):
         f.save();f.move(x,-h,.44,-math.degrees(ang));cel(f,blob([(-30,-26),(30,-34),(70,-34),(84,0),(66,30),(20,30),(-30,22)]),sk,skd,None,off=(-6,-6))
@@ -42,6 +60,24 @@ def dead(f,X,Y,k,seed=0,pose='reach',flip=False,rim='#ff7a5a',body='#241a38',eye
     for x,q in((12,4.6),(34,3.8)):light(f,oval(x,-16,q*2.2,q*2),eyes,a=.3,blur=3);light(f,oval(x,-16,q,q),eyes)
     for i in range(6):x=-34+i*11;cel(f,blob([(x-5,-44-(12 if 0<i<5 else 0),1),(x+9,-48-(12 if 0<i<5 else 0),1),(x-8+j(6),-8+r.random()*34,1)]) if i<4 or r.random()<.4 else blob([(x-5,-46,1),(x+7,-44,1),(x+2,-24,1)]),mix(body,'#000000',.45),None,None)
     f.restore();arm(ar[0],sh,False);f.restore()
+def fist(f,P,x,y,k=1,rot=0,off=(-8,8)):     # closed hand gripping something that passes through (70,0)
+    f.save();f.move(x,y,k,rot);a=(P['skin'],P['skinS'],P['skinL'],4);cel(f,blob([(-24,-30),(36,-44),(84,-50),(112,-30),(116,20),(96,50),(50,50),(-24,30)]),*a,off=off)
+    for i,yy in enumerate((-34,-10,14,36)):cel(f,blob([(70,yy-13),(104,yy-15),(124,yy-2),(118,yy+11),(84,yy+13),(64,yy+6)]),*a,off=(-4,5))
+    cel(f,blob([(20,-36),(56,-62),(98,-60),(108,-46),(84,-34),(52,-22)]),*a,off=(-4,6));f.restore()
+def doghead(f,P,x,y,k,rot,off,open_=0.,ears=0.,eye='#ffb52e',lid=0.,glow=0.):     # as people.dog, with ears that lift (0 relaxed, 1 straight up), a jaw that opens and eyes that can catch light
+    f.save();f.move(x,y,k,rot);L=P['blkS'];M=lambda A,B:blob([(a[0]+(b[0]-a[0])*ears,a[1]+(b[1]-a[1])*ears)+a[2:] for a,b in zip(A,B)])
+    cel(f,M([(10,-110,1),(28,-190),(70,-240,1),(96,-180),(92,-104,1)],[(10,-110,1),(26,-216),(62,-304,1),(98,-206),(92,-104,1)]),P['blk'],P['blkS'],L,5,off=(-10,6),rim=P['rim'],rimoff=(5,-2))
+    if open_>.02:o=open_;cel(f,blob([(96,84,1),(224,78,1),(214,96+58*o),(150,104+72*o),(84,120+20*o)]),'#7a1e2c',None,L,4);f.c.drawPath(blob([(140,98+20*o),(196,98+14*o),(192,98+46*o),(166,98+62*o),(144,98+48*o)]),pt('#e06a70'));[f.c.drawPath(poly([(x_,80),(x_+13,80),(x_+7,80+26*min(1,o+.35))]),pt('#fff2e0')) for x_ in(150,206)]
+    skull=blob([(-140,-60),(-110,-130),(-20,-158),(70,-136),(112,-84),(128,-40),(206,-14),(256,14),(262,52),(232,84),(140,104),(70,128),(-20,168),(-64,214,1),(-84,150),(-126,184,1),(-138,100),(-172,110,1),(-160,20)]);cel(f,skull,P['blk'],P['blkS'],L,5,off=off,rim=P['rim'],rimoff=(5,-3))
+    inside(f,skull,lambda:cel(f,blob([(60,-54),(96,-52),(130,-22),(200,-2),(280,30),(280,120),(120,140),(20,190),(-60,170),(-70,60),(-10,30),(30,16),(62,-12)]),P['fur'],P['furS'],None,off=off))
+    f.c.drawPath(blob([(34,-86),(66,-96),(86,-78),(58,-70)]),pt(P['fur']));stroke(f,[(238,72),(180,84),(128,86),(104,74)],L,5)
+    cel(f,blob([(212,-14),(250,-10),(272,16),(256,40),(226,34)]),'#241822',None,'#0c0610',3);f.c.drawPath(oval(238,2,10,5),pt('#c8b0c0'));f.c.drawPath(blob([(36,-42,1),(62,-66),(92,-54),(98,-30,1),(66,-24)]),pt('#100a14'))
+    if lid<.9:
+        f.c.drawPath(oval(70,-43,17,17*(1-lid)),pt(eye));f.c.drawPath(oval(74,-42,9,10*(1-lid)),pt('#160a10'));f.c.drawPath(oval(66,-51,5,5),pt('#ffffff'))
+        if glow:light(f,oval(70,-43,17,17*(1-lid)),eye,a=glow);light(f,oval(70,-43,40,34),eye,a=.35*glow,blur=14);f.c.drawPath(oval(74,-42,7,9*(1-lid)),pt('#160a10'))
+    cel(f,M([(-100,-96,1),(-126,-196),(-90,-256),(-50,-232),(4,-186),(38,-128,1),(-6,-146),(-40,-140),(-30,-104,1)],[(-100,-96,1),(-112,-206),(-84,-290),(-58,-330),(-26,-290),(4,-206,1),(4,-160),(-6,-130),(-14,-104,1)]),P['blk'],P['blkS'],L,5,off=(-10,8),rim=P['rim'],rimoff=(4,-4));f.c.drawPath(M([(-52,-226),(4,-186),(38,-128,1),(-8,-150),(-44,-168)],[(-62,-286),(-30,-262),(-14,-190,1),(-30,-130),(-58,-150)]),pt(P['furS']))
+    for a in(((-60,60),(-84,90),(-90,130)),((-20,96),(-34,126),(-36,158)),((-104,20),(-122,46),(-128,74))):stroke(f,a,L,4,.7)
+    f.restore()
 # ---------------- the living
 POSE={'stand':dict(hip=(0,372),neck=(6,596),kn=((14,200),(-14,198)),ft=((16,30),(-34,30)),ar=(((-6,478),(26,372)),((40,480),(60,376)))),
 'lean':dict(hip=(-6,370),neck=(14,594),kn=((24,202),(-24,196)),ft=((44,30),(-50,30)),ar=(((84,474),(168,520)),((60,470),(110,420)))),
@@ -49,14 +85,14 @@ POSE={'stand':dict(hip=(0,372),neck=(6,596),kn=((14,200),(-14,198)),ft=((16,30),
 'run':dict(hip=(0,356),neck=(52,572),kn=((112,292),(-52,214)),ft=((128,110),(-190,232)),ar=(((-50,470),(10,400)),((130,480),(180,560)))),
 'run_reach':dict(hip=(0,358),neck=(62,568),kn=((112,270),(-46,206)),ft=((128,52),(-186,196)),ar=(((158,545),(262,566)),((-10,440),(70,410)))),
 'brace_reach':dict(hip=(-16,366),neck=(62,568),kn=((40,206),(-44,206)),ft=((52,30),(-76,30)),ar=(((146,494),(236,452)),((-40,590),(-104,652))))}
-def person(f,X,Y,k,who='sam',pose='stand',flip=False,P=FIRE,off=(-10,8),blanket=None,mug=False,hoff=None,hrot=0,**ha):
-    J=who=='june';q=POSE[pose];_in(f,X,Y,k*(.933 if J else 1),flip);hip,neck=q['hip'],q['neck'];A=axis(hip,neck);rim=P['rim'];c=(P['teal'],P['tealS'],P['tealL']) if J else (P['tan'],P['tanS'],P['tanL']);g=(P['jean'],P['jeanS'],'#120e28') if J else (mix(P['jean'],'#3a3440',.6),mix(P['jeanS'],'#1a1424',.6),'#120e1c');w=.86 if J else 1.
+def person(f,X,Y,k,who='sam',pose='stand',flip=False,P=FIRE,off=(-10,8),blanket=None,mug=False,hoff=None,hrot=0,grip=0,back=None,**ha):      # pose = name or dict; grip 1 = near hand closed, 2 = far, 3 = both; back = shoulders swapped (brace_reach)
+    J=who=='june';q=POSE[pose] if isinstance(pose,str) else pose;pn_=pose if isinstance(pose,str) else ('run' if 'fr' in q else 'brace_reach' if back else 'sit' if q['hip'][1]<300 else 'stand');pose=pn_;_in(f,X,Y,k*(.933 if J else 1),flip);hip,neck=q['hip'],q['neck'];A=axis(hip,neck);rim=P['rim'];c=(P['teal'],P['tealS'],P['tealL']) if J else (P['tan'],P['tanS'],P['tanL']);g=(P['jean'],P['jeanS'],'#120e28') if J else (mix(P['jean'],'#3a3440',.6),mix(P['jeanS'],'#1a1424',.6),'#120e1c');w=.86 if J else 1.
     def leg(kn,ft,far):
         G=(mix(g[0],'#0a0618',.4),g[1],g[2]) if far else g;x,h=ft;dy=h-30;run=pose[:3]=='run'
-        f.save();f.move(x,-h,1,(62 if x<0 else -14) if run else 0);cel(f,blob([(-24,-40,1),(22,-42,1),(28,-10),(66,8),(70,30,1),(-26,30,1)]),'#6a4640','#33203a','#120814',4,off=off,rim=rim);f.restore()
+        f.save();f.move(x,-h,1,q['fr'][1 if far else 0] if 'fr' in q else (62 if x<0 else -14) if run else 0);cel(f,blob([(-24,-40,1),(22,-42,1),(28,-10),(66,8),(70,30,1),(-26,30,1)]),'#6a4640','#33203a','#120814',4,off=off,rim=rim);f.restore()
         limb(f,U((hip[0]+(-14 if far else 10)*w,hip[1]+4),kn,(x,h+30)),[42*w,31*w,25*w],*G,off=off,rim=rim)
     def arm(e,h,s,far):
-        C=(mix(c[0],'#0a0618',.35),c[1],c[2]) if far else c;a=math.degrees(math.atan2(-(h[1]-e[1]),h[0]-e[0]));hand(f,P,h[0],-h[1],.34,a,off=off)
+        C=(mix(c[0],'#0a0618',.35),c[1],c[2]) if far else c;a=math.degrees(math.atan2(-(h[1]-e[1]),h[0]-e[0]));(fist if grip&(2 if far else 1) else hand)(f,P,h[0],-h[1],.34,a,off=off)
         limb(f,U(s,((s[0]+e[0])/2,(s[1]+e[1])/2+5),e,((h[0]+e[0])/2,(h[1]+e[1])/2),h),[30*w,27*w,24*w,21*w,18*w],*C,off=off,rim=rim)
     S=lambda a:(lambda p:(p[0],-p[1]))(A(a*w,.90));arm(*q['ar'][1],S(34 if pose!='brace_reach' else -34),True);leg(q['kn'][1],q['ft'][1],True)
     if J and pose!='sit':cel(f,blob([A(-50,.92),A(-104,.84),A(-118,.44),A(-100,.18),A(-44,.2)]),'#6a4436','#3a2436','#1c0f1c',4,off=off,rim=rim)
@@ -72,7 +108,7 @@ def person(f,X,Y,k,who='sam',pose='stand',flip=False,P=FIRE,off=(-10,8),blanket=
     arm(*q['ar'][0],S(-22 if pose!='brace_reach' else 34),False)
     if mug:x,h=q['ar'][0][1];cel(f,rect(x+20,-h-26,44,50,5),'#a8a4b8','#5c5674','#1a1224',4,off=(-10,0));f.c.drawPath(oval(x+42,-h-26,22,6),pt('#2a1620'));air(f,x+42,-h-70,44,'#ffe0c0',.25)
     f.restore()
-def moss(f,X,Y,k,pose='stand',flip=False,P=FIRE,off=(-10,8),hrot=0):    # shoulder 0.62 m = 248 units
+def moss(f,X,Y,k,pose='stand',flip=False,P=FIRE,off=(-10,8),hrot=0,ears=.35,jaw=None,eye='#ffb52e',lid=0.,glow=0.,hd=(0,0),tail=0.,breath=0.):    # shoulder 0.62 m = 248 units
     _in(f,X,Y,k*{'sit':.86,'lie':.84}.get(pose,1),flip);B,BS,F_,FS,L,rim=P['blk'],P['blkS'],P['fur'],P['furS'],P['blkS'],P['rim'];paw=lambda x,c=F_:cel(f,blob([(x-13,-16),(x+12,-20),(x+32,-8),(x+32,0,1),(x-14,0,1)]),c,FS,L,3)
     if pose=='lie':
         cel(f,blob([(-150,-40),(-230,-20),(-290,-34),(-286,-6),(-210,2),(-140,0)]),B,BS,L,4,off=off,rim=rim)
@@ -88,7 +124,9 @@ def moss(f,X,Y,k,pose='stand',flip=False,P=FIRE,off=(-10,8),hrot=0):    # should
         for x in(76,-112):limb(f,[(x,-150),(x+(2 if x>0 else 22),-84),(x+(4 if x>0 else -4),-14)],[24,13,11],mix(F_,'#1a0a20',.4),FS,L);paw(x+(4 if x>0 else -4),mix(F_,'#1a0a20',.4))
         cel(f,blob([(118,-292),(60,-258),(-60,-242),(-150,-238),(-176,-190),(-150,-124),(-90,-132),(0,-104),(70,-104),(122,-150),(150,-230)]),B,BS,L,5,off=off,rim=rim);cel(f,blob([(140,-236),(128,-160),(76,-106,1),(20,-108),(70,-160),(104,-226)]),F_,FS,L,3,off=off)
         limb(f,[(-134,-176),(-122,-96),(-142,-50),(-136,-14)],[36,20,12,11],B,BS,L,off=off,rim=rim);paw(-136);limb(f,[(96,-170),(104,-90),(102,-14)],[30,16,13],B,BS,L,off=off,rim=rim);limb(f,[(103,-90),(102,-14)],[15,13],F_,FS,L,off=off);paw(102);hx,hy=150,-306
-    cel(f,blob([(hx-46,hy+30),(hx-4,hy+48),(hx+26,hy+34),(hx+30,hy+50),(hx-6,hy+68),(hx-52,hy+50)]),P['red'],P['redS'],P['redL'],3.5,off=off);dog(f,P,hx,hy,.29,rot=hrot,body=False,open_=pose=='bark',off=(-30,18));f.c.drawPath(oval(hx+4,hy+66,7,8),pt('#e8b850'));f.restore()
+    hx+=hd[0];hy+=hd[1]-breath*3
+    if hd!=(0,0):limb(f,[(hx-hd[0]-44,hy-hd[1]+84),(hx-hd[0]*.5-38,hy-hd[1]*.5+58),(hx-22,hy+32)],[46,46,44],B,BS,None,off=off)
+    cel(f,blob([(hx-46,hy+30),(hx-4,hy+48),(hx+26,hy+34),(hx+30,hy+50),(hx-6,hy+68),(hx-52,hy+50)]),P['red'],P['redS'],P['redL'],3.5,off=off);doghead(f,P,hx,hy,.29,hrot,(-30,18),(1. if pose=='bark' else 0.) if jaw is None else jaw,ears,eye,lid,glow);f.c.drawPath(oval(hx+4,hy+66,7,8),pt('#e8b850'));f.restore()
 def lineup(f):
     f.c.clear(0xff4a3a6a);k=520;P=FIRE
     for i,(p,w) in enumerate((('stand','sam'),('lean','sam'),('sit','june'),('brace_reach','sam'),('run_reach','june'))):person(f,(200,620,1040,300,820)[i],1120 if i<3 else 2060,k,w,p,P=P)

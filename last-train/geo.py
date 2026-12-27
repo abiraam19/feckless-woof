@@ -74,8 +74,9 @@ class Space:
 def heading(x,y,z,deg):      # train-local (l forward, y up, w to its left) -> world. deg 0 = facing +x (right), -90 = toward the camera (-z), 90 = away
     c,q=math.cos(math.radians(deg)),math.sin(math.radians(deg));return lambda l,h,w:(x+l*c-w*q,y+h,z+l*q+w*c)
 NV,DR,BR_,RD,GR='#34406c','#1c2040','#d8a648','#b03a36','#6f6a80'
-def train3d(S,T,cars=1,door=False,lit='#ffd27a',lamp=True,pal={},white=False,parts=None):
+def train3d(S,T,cars=1,door=False,lit='#ffd27a',lamp=True,pal={},white=False,parts=None,wheel=None,coal=1.):
     """the engine: front of the plow at l=0, everything behind it is negative l; rail top y=0. white=True: plain white scale model (for projection). returns lamp screen position
+    wheel = metres rolled so far (turns wheels and rods). coal = how full the tender is, 0..1.
     parts: subset of plow chassis boiler cab tender car. Pieces of one section are painted in a fixed order worked out from where the camera is, so they never flicker."""
     base=dict(boiler=NV,cab='#3a4676',roof='#7a3038',red=RD,brass=BR_,dark=DR,car='#7c2f3a',steel=GR,coal='#17121f');c=lambda k:('#b4b0c0' if k in('dark','coal') else '#e9e6ee') if white else pal.get(k,base[k]);on=lambda k:parts is None or k in parts
     f=S.f;dist=lambda l,y,w:float(np.linalg.norm(v3(*T(l,y,w))-S.c.p));O=v3(*T(0,0,0));ax=[v3(*T(*e))-O for e in((1,0,0),(0,1,0),(0,0,1))];cl,ch,cw=[float((S.c.p-O)@a) for a in ax];ns=1 if cw>0 else -1      # camera in train space; ns = near side
@@ -107,10 +108,11 @@ def train3d(S,T,cars=1,door=False,lit='#ffd27a',lamp=True,pal={},white=False,par
             F=font(name,100);w=F.measureText(s);M=skia.Matrix();M.setPolyToPoly([skia.Point(0,0),skia.Point(w,0),skia.Point(w,76),skia.Point(0,76)],[skia.Point(z[0],z[1]) for z in q]);f.c.save();f.c.concat(M);f.c.drawString(s,0,74,F,pt(S.fogged(col,q[0][2])));f.c.restore()
         S.add(o(),dr)
     def whl(l,r,side,k='red',n=10,rot=.3):      # spoked wheel, side = -1 / +1
+        rot=rot-(wheel or 0)/r
         w=side*(.62 if r<.6 else .68);D=o();cir=lambda rr,ww:[T(l+rr*math.cos(t),r+rr*math.sin(t),ww) for t in np.linspace(0,2*math.pi,22,endpoint=False)];face=w+(.13*side if (cw-w)*side>0 else 0);back=2*w+.13*side-face
         def dr():
             r0=S.path(cir(r,face))
-            if not r0:return
+            if not r0 or not S.path(cir(r*.27,face)) or not S.path(cir(r*.13,face)) or not S.path(cir(r*.86,face)) or S.c.pr(T(l,r,face))[2]<.4:return
             m=r0[2];g=lambda q:S.fogged(q,m);z=S.c.k/m
             for i in range(4):
                 p=S.path(cir(r,back+(face-back)*i/3));p and(f.e.drawPath(p[0],pt('#000000')),f.c.drawPath(p[0],pt(g(mix(c('steel'),'#0a0420',.5)))),f.c.drawPath(p[0],ln(g(inkc),lw(m))) if i==0 else None)
@@ -127,10 +129,15 @@ def train3d(S,T,cars=1,door=False,lit='#ffd27a',lamp=True,pal={},white=False,par
             if nn@(v3(cl,ch,cw)-v3(0,.12,0))>0:[edge3([(-.95*t,.16,s*1.25*t),(-.62-.33*t,1.01,s*1.25*t)],c('dark') if not white else '#a8a4b6',.055) for t in(.1,.28,.46,.64,.82,.97)];edge3([(0,.12,0),(-.95,.18,s*1.25)],'#c8c2d8' if not white else '#a8a4b6',.07)
         X((-1.25,.75,-1.4),(-.95,1.15,1.4),'red')
         if cl>-.95:[quad([(-.945,.82,w-.08),(-.945,.82,w+.08),(-.945,1.08,w+.08),(-.945,1.08,w-.08)],c('brass'),line=False) for w in(-1.2,1.2)]
+    def rods(rod):
+        if wheel is None:X((-6.5,.52,ns*.9-.05),(-3.3,.66,ns*.9+.05),rod);X((-4.95,.60,ns*1.0-.04),(-2.7,.74,ns*1.0+.04),rod);return
+        a=-wheel/.7;px,py=.3*math.cos(a),.3*math.sin(a);X((-6.55+px,.62+py,ns*.9-.05),(-3.35+px,.78+py,ns*.9+.05),rod);q=ns*1.01
+        for l in(-6.4,-4.95,-3.5):quad([(l+px+.11*math.cos(z),.7+py+.11*math.sin(z),ns*.96) for z in np.linspace(0,6.28,12,endpoint=False)],c('brass'))
+        x0,y0,x1,y1=-4.95+px,.7+py,-3.05+px,.87;X((-3.4,.8,ns*1.0-.03),(-2.65,.94,ns*1.0+.03),'steel');quad([(x0-.09,y0-.08,q),(x1,y1-.055,q),(x1,y1+.055,q),(x0-.09,y0+.08,q)],rod)
     def chassis():
         [whl(l,r,-ns,n=8 if r<.6 else 12) for l,r in sorted(((-1.95,.42),(-3.5,.7),(-4.95,.7),(-6.4,.7)),key=lambda q:-abs(q[0]-cl))];X((-8.0,.72,-.55),(-1.2,1.05,.55),'red');X((-2.7,.55,-ns*1.05-.24),(-1.75,1.2,-ns*1.05+.24),'steel')
         [whl(l,r,ns,n=8 if r<.6 else 12) for l,r in sorted(((-1.95,.42),(-3.5,.7),(-4.95,.7),(-6.4,.7)),key=lambda q:-abs(q[0]-cl))]
-        rod='#d8d4e4' if not white else '#cfcbd8';X((-6.5,.52,ns*.9-.05),(-3.3,.66,ns*.9+.05),rod);X((-4.95,.60,ns*1.0-.04),(-2.7,.74,ns*1.0+.04),rod);X((-2.7,.55,ns*1.05-.26),(-1.75,1.2,ns*1.05+.26),'steel');quad([(-2.6,.62,ns*1.315),(-1.85,.62,ns*1.315),(-1.85,.74,ns*1.315),(-2.6,.74,ns*1.315)],c('brass'),line=False)
+        rod='#d8d4e4' if not white else '#cfcbd8';rods(rod);X((-2.7,.55,ns*1.05-.26),(-1.75,1.2,ns*1.05+.26),'steel');quad([(-2.6,.62,ns*1.315),(-1.85,.62,ns*1.315),(-1.85,.74,ns*1.315),(-2.6,.74,ns*1.315)],c('brass'),line=False)
     def boiler():
         X((-6.4,1.42,-1.32),(-1.35,1.5,1.32),'dark');tub((-6.4,2.3,0),(-1.35,2.3,0),.82,.82,'boiler','dark',22);[tub((l-.05,2.3,0),(l+.05,2.3,0),.845,.845,'brass',n=22,ends=False) for l in sorted((-2.75,-4.4,-6.0),key=lambda q:-abs(q-cl))]
         def top(l):
@@ -156,10 +163,13 @@ def train3d(S,T,cars=1,door=False,lit='#ffd27a',lamp=True,pal={},white=False,par
         if abs(cw)>1.3 and not white:
             [quad([(l,y,w),(l+.05,y,w),(l+.05,y+.05,w),(l,y+.05,w)],'#c9b48a',line=False) for l in np.arange(-12.9,-8.7,.35) for y in(1.08,2.47)]
             for a,b,y0,y1,t in((-12.6,-11.3,1.35,2.2,.06),(-10.3,-9.2,1.3,2.25,-.05)):quad([(a,y0,w*1.01),(b,y0+t,w*1.01),(b-.04,y1+t,w*1.01),(a+.05,y1,w*1.01)],'#7c6a62');[quad([(l,y,w*1.02),(l+.07,y,w*1.02),(l+.07,y+.07,w*1.02),(l,y+.07,w*1.02)],'#c9b48a',line=False) for l in(a+.1,b-.17) for y in(y0+.1,y1-.14)]
-        X((-12.8,2.6,-1.15),(-8.8,2.8,1.15),'coal');X((-12.1,2.8,-.8),(-9.5,3.0,.8),'coal');r=random.Random(5)
-        L=[(r.uniform(-12.6,-9.0),r.uniform(-1.0,1.0),r.uniform(.14,.26),r.random()*3) for _ in range(46)]
+        
+        if coal>=.99:X((-12.8,2.6,-1.15),(-8.8,2.8,1.15),'coal');X((-12.1,2.8,-.8),(-9.5,3.0,.8),'coal')
+        else:quad([(-12.85,2.61,-1.15),(-8.75,2.61,-1.15),(-8.75,2.61,1.15),(-12.85,2.61,1.15)],'#07050e')
+        r=random.Random(5)
+        L=[(r.uniform(-12.6,-9.0),r.uniform(-1.0,1.0),r.uniform(.14,.26),r.random()*3) for _ in range(46)][:max(0,int(46*coal))]
         for l,w_,s,a in sorted(L,key=lambda q:-dist(q[0],3,q[1])):
-            y=2.78+.22*max(0,1-abs(l+10.8)/1.5)*(abs(w_)<.8);c_,s_=math.cos(a),math.sin(a);S.box((-s,-s*.6,-s),(s,s*.9,s*.8),'#2a2436' if not white else c('coal'),lambda x,yy,z,l=l,w_=w_,y=y:T(l+x*c_-z*s_,y+yy+.25*x,w_+x*s_+z*c_),d=o())
+            y=2.78-.25*(1-coal)+.22*max(0,1-abs(l+10.8)/1.5)*(abs(w_)<.8);c_,s_=math.cos(a),math.sin(a);S.box((-s,-s*.6,-s),(s,s*.9,s*.8),'#2a2436' if not white else c('coal'),lambda x,yy,z,l=l,w_=w_,y=y:T(l+x*c_-z*s_,y+yy+.25*x,w_+x*s_+z*c_),d=o())
     if on('car'):
         for i in range(cars):
             g0=-13.6-12.2*i;sect(g0-5.7);[whl(g0+l,.44,-ns,n=8) for l in(-1.3,-2.5,-9.0,-10.2)];X((g0-11.3,.85,-1.2),(g0-.2,1.1,1.2),'dark');[whl(g0+l,.44,ns,n=8) for l in(-1.3,-2.5,-9.0,-10.2)];X((g0-11.5,1.1,-1.4),(g0,3.55,1.4),'car');w=ns*1.41
