@@ -30,8 +30,8 @@ mus.add(bow(57,cB3-cB,.8,.5,500),cB,.13);mus.add(bow(63,cB3-T('b2')+.2,1,.3,600)
 # Tuesday: the real street
 bed(amb,cB3,cC,120,900,.075,.8,.6,.05,.5)
 for a,h in((.3,4200),(.42,4700),(1.0,3900),(1.12,4300)):fx.add(sn(h,tt(.09))*env(.09,.02,.05),cB3+a,.05,.5)
-t=tt(hit-cB3);c=hit-cB3;fx.add(flt(sum(np.sin(2*np.pi*np.cumsum(52*(1+.5*t/c))/SR*k)/k for k in range(1,12)),'low',900)*(t/c)**2,cB3,.24)
-t=tt(.55);fx.add((sn(1,np.cumsum(980+140*np.sin(2*np.pi*31*t))/SR)+.7*sn(1,np.cumsum(1430+90*np.sin(2*np.pi*23*t))/SR)+nz(.55,900,4000))*env(.55,.05,.08),hit-.55,.20)
+t=tt(hit-cB3);c=hit-cB3;fx.add(flt(sum(np.sin(2*np.pi*np.cumsum(52*(1+.5*t/c))/SR*k)/k for k in range(1,12)),'low',900)*(t/c)**2,cB3,.15)
+t=tt(.55);fx.add((sn(1,np.cumsum(980+140*np.sin(2*np.pi*31*t))/SR)+.7*sn(1,np.cumsum(1430+90*np.sin(2*np.pi*23*t))/SR)+nz(.55,900,4000))*env(.55,.30,.06),hit-.55,.085)
 t=tt(1.6);dry.add(np.tanh(2.2*(nz(1.6,90,5500)*np.exp(-t*11)+.9*sn(62,t)*np.exp(-t*8))),hit,.85);[dry.add(sn(rg.uniform(2200,6200),tt(.3))*np.exp(-tt(.3)*22),hit+.08+rg.uniform(0,.7),.07,rg.uniform(-.7,.7)) for _ in range(22)]
 fx.add(nz(cC-hit-.5,2500,8000)*env(cC-hit-.5,.3,.5),hit+.5,.05);t=tt(1.3);fx.add(sn(2900,t)*.3*np.exp(-t*2),hit+.45,.10);mus.add(drone(34,cC-hit+.4,.1,.8),hit,.42)
 # bakery
