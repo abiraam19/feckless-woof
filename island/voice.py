@@ -9,7 +9,7 @@ a,_=sf.read(ref,dtype='float32');cond,pt,xv,pf=enc.run(None,{'audio_values':a[No
 from faster_whisper import WhisperModel
 asr=WhisperModel('base.en',compute_type='int8',cpu_threads=2)
 NUM={'10000':'ten thousand','90':'ninety','8000':'eight thousand','3000':'three thousand','100':'one hundred','1200':'twelve hundred','1500':'fifteen hundred','1850':'eighteen fifty','1925':'nineteen twenty five','1985':'nineteen eighty five','bc':'b c','1':'one','2':'two','3':'three','7':'seven','14':'fourteen','21':'twenty one','30':'thirty'}
-nrm=lambda s:' '.join(NUM.get(v,v) for v in re.sub(r'[^a-z0-9 ]','',s.lower().replace('-',' ')).split()).split()
+nrm=lambda s:' '.join(NUM.get(v,v) for v in re.sub(r'[^a-z0-9 ]','',re.sub(r'(\d)\s*,\s*(\d)',r'\1\2',s.lower().replace('mega city','megacity').replace('-',' '))).split()).split()
 import difflib
 def gen(text,ex,seed,T=.75):
     r=np.random.default_rng(seed);ii=np.array([tok.encode(text).ids],np.int64);pos=np.where(ii>=6561,0,np.arange(ii.shape[1])[None]-1)
