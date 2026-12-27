@@ -19,14 +19,27 @@ def gen(text,ex,seed,T=.75):
         if t==6562:break
         e=emb.run(None,{'input_ids':np.array([[t]],np.int64),'position_ids':np.array([[i+1]],np.int64),'exaggeration':np.array([ex],np.float32)})[0];m=np.concatenate([m,[[1]]],1).astype(np.int64);kv=dict(zip(kv,q[1:]))
     g=[t for t in g[1:] if t<6561];return dec.run(None,{'speech_tokens':np.concatenate([pt,np.array([g],np.int64)],1),'speaker_embeddings':xv,'speaker_features':pf})[0][0]
+BO=float(os.environ.get('BOOST','0'));TK=int(os.environ.get('TAKES','2'))
+def expr(x,sr=24000):
+    """expressiveness: pitch movement (semitones) + loudness movement (dB/4)"""
+    n=int(.04*sr);F=[];E=[]
+    for a in range(0,len(x)-n,n//3):
+        y=x[a:a+n]*np.hanning(n);e=np.sqrt((y**2).mean())
+        if e<.012:continue
+        c=np.fft.irfft(np.abs(np.fft.rfft(y,4*n))**2)[:n];lo,hi=sr//300,sr//60;k=lo+np.argmax(c[lo:hi]);E.append(20*np.log10(e))
+        if c[k]>.55*c[0]:F.append(sr/k)
+    if len(F)<8:return 0
+    st=12*np.log2(np.array(F)/np.median(F));st=st[abs(st)<10];return float(st.std()+np.std(E)/4)
+def hear(x,id):
+    p=f'{out}/{id}.tmp{w}.wav';sf.write(p,x,24000);sg,_=asr.transcribe(p,word_timestamps=True,beam_size=2,language='en');W=[(v.word.strip(),round(v.start,2),round(v.end,2)) for y in sg for v in y.words];os.remove(p);return W
 for i,(id,ex,gap,text) in enumerate([l for l in L if l[0]!='r1']):
     if i%n!=w or(ids and id not in ids):continue
-    best=None;t0=time.time()
-    for s in range(4):
-        x=gen(text,ex,100*s+i);k=np.where(np.abs(x)>.012)[0]
+    C=[];t0=time.time();old=f'{out}/{id}.wav'
+    if os.path.exists(old):x,_=sf.read(old,dtype='float32');C.append((1.,expr(x),x,json.load(open(old[:-3]+'json')),'old'))
+    for s in range(TK+2):
+        if s>=TK and any(c[0]>.94 for c in C):break
+        x=gen(text,ex+BO,900+100*s+i,.85);k=np.where(np.abs(x)>.012)[0]
         if len(k)<2000:continue
-        x=x[max(0,k[0]-600):k[-1]+1800];sf.write(f'{out}/{id}.tmp{w}.wav',x,24000);sg,_=asr.transcribe(f'{out}/{id}.tmp{w}.wav',word_timestamps=True,beam_size=2,language='en');W=[(v.word.strip(),round(v.start,2),round(v.end,2)) for y in sg for v in y.words]
-        sc=difflib.SequenceMatcher(None,nrm(text),nrm(' '.join(v[0] for v in W))).ratio();d=len(x)/24000
-        if best is None or sc>best[0]+.02:best=(sc,x,W,d)
-        if sc>.97:break
-    os.remove(f'{out}/{id}.tmp{w}.wav');sf.write(f'{out}/{id}.wav',best[1],24000);json.dump(best[2],open(f'{out}/{id}.json','w'));print(id,round(best[0],2),f'{best[3]:.2f}s wps {len(text.split())/best[3]:.2f} took {time.time()-t0:.0f}s |',' '.join(v[0] for v in best[2]),flush=True)
+        x=x[max(0,k[0]-600):k[-1]+1800];W=hear(x,id);C.append((difflib.SequenceMatcher(None,nrm(text),nrm(' '.join(v[0] for v in W))).ratio(),expr(x),x,W,s))
+    ok=[c for c in C if c[0]>.94] or [max(C,key=lambda c:c[0])];b=max(ok,key=lambda c:c[1]);sf.write(old,b[2],24000);json.dump(b[3],open(old[:-3]+'json','w'))
+    print(id,'match',round(b[0],2),'expr',round(b[1],2),'from',[round(c[1],2) for c in C],'take',b[4],f'{len(b[2])/24000:.1f}s {time.time()-t0:.0f}s |',' '.join(v[0] for v in b[3]),flush=True)

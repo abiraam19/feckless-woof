@@ -1,0 +1,7 @@
+node_modules/
+out/
+mix.wav
+*.mp4
+node_modules
+vo/*.tmp*
+__pycache__/

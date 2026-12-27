@@ -139,7 +139,7 @@ window.render=t=>{cam(t);backdrop(t);
  post(t);
  const pn=(a,b,p,dx,dy,s,s2,c)=>pin(p,dx,dy,s,s2,env(t,a,b,.3),c);
  pn(w('h2',7),E.h2+.4,[-.45,5.45,-1.95],130,-230,'???','which one?',RED);pn(w('a1',3),w('a1',4),[-2.35,5.75,-5.95],120,210,'VALVES SHUT','',CY);pn(w('a1',5),E.a1+.3,[-3.5,5.3,-3.8],90,-220,'INVENTORY','every single can');pn(w('a2',5),E.a2+.4,[-3.9,5.6,-6.4],130,240,'4 GALLONS A DAY','for four people',CY);
- pn(w('b2',5),w('b2',6),[-1.4,5,-1.7],150,-220,'WORK','8 hours');pn(w('b2',6),w('b2',7),[-1.3,5.4,-2],150,240,'EAT','together');pn(w('b2',7),E.b2+.1,[-4.4,5.3,-1.3],130,-230,'SLEEP','lights out');
+ pn(w('b2',5),w('b2',6),[-1.4,5,-1.7],150,-220,'WORK','8 hours');pn(w('b2',6),w('b2',7),[-1.3,5.4,-2],150,240,'EAT','together');pn(w('b2',7),E.b2+.1,[-4.4,5.3,-1.3],150,250,'SLEEP','lights out');
  pn(T.c1+.8,E.c1+.2,[-4.8,5.6,.8],120,250,'NO AIRFLOW','fans stalled',RED);pn(w('c2',7),w('c2',8)-.05,[-2.3,5.5,-1.6],-60,-230,'HEADACHES','',ACC);pn(w('c2',9)-.15,E.c2+.3,[-.6,5.5,-1.6],120,-230,'CONFUSION','',RED);pn(w('c3',3),E.c3+.3,[-4.7,5.6,hAt(-4.7,5.6)+.9],150,170,'BLOCKED','debris in the vent',RED);
  pn(w('d1',4),E.d1+.3,[4.1,Y1,.9],-120,250,'HOLDS THE DOOR','');pn(CLR,CLR+1.3,[-4.7,5.6,hAt(-4.7,5.6)+.9],150,180,'CLEAR','air is flowing',GR);
  pn(w('e1',6),E.e1+.4,[1.5,5.5,-1.98],-150,-230,'THE BITE','hidden 14 days',RED);pn(SEAL+.2,E.e2+.4,[.43,Y1,-1.2],-150,300,'QUARANTINE','no exceptions',RED);
