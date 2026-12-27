@@ -13,7 +13,7 @@ def W(k,s,n=0):
     print('no word',k,s);return (l['a']+l['b'])/2
 src=open(H+'/../tilt-shift/thriller.py').read();exec(src[src.index('rg=np.random'):src.index('# ---------------- voice')])
 LT=open(H+'/../last-train/sound.py').read();exec(LT[LT.index('HIT=[]'):LT.index('# ================= the film')])
-Z=json.load(open(H+'/out/shots.json'));C=Z['CUE'];KN=Z['KN'];ST=[s[1] for s in Z['SH']]
+Z=json.load(open(H+'/out/shots.json'));C=Z['CUE'];KN=Z['KN'];SH={n:(a,z) for n,a,z in Z['SH']};ST=[s[1] for s in Z['SH']]
 # ================= score: D minor, one unbroken bed that tightens all night
 END=D-.35
 dread(0,END,-19,36.7,.6,.35);air(0,END,-27,60,420,.4,.4)
@@ -45,10 +45,10 @@ a=ST[5];clack(a+.1,-18,900);wind(a,ST[8],-29)
 a=ST[6];clack(a+.95,-15,1150,-.3);[clack(a+1.5+i*.45,-22,1500+i*150,.3*(-1)**i) for i in range(3)]
 a=C['al'];suck(a,.7,-13);thud(a,-10,1.6,80,30);metal(a+.05,1.4,-19,466)
 a=ST[8];z=ST[9];whoosh(a-.2,.6,-13,400,5000);wind(a,z,-17);[breath(a+.45+i*.8,.7,-20,True,(-1)**i*.4) for i in range(int((z-a-.6)/.8))]
-a=ST[9];bang(a,-12);growl(a+.35,1.6,-10);growl(C['tm']-.6,1.2,-13,-.3);bark(a+1.55,-11);bark(a+1.85,-10)
+a=ST[9];bang(a,-12);growl(a+.35,1.6,-13);growl(C['tm']-.6,1.2,-13,-.3);bark(a+1.55,-11);bark(a+1.85,-10)
 a=C['tm'];thud(a-.05,-11);whine(C['tr']+.9,.7,-22);metal(C['tr']-.1,2,-21,311)
 a=ST[11];[clack(a+.15+i*.4,-17,500+i*90) for i in range(3)];[breath(a+.5+i*.5,.42,-22,bool(i%2),0,1.2) for i in range(3)];thud(C['no'],-9,1.5)
-a=ST[12];creak(a-.05,.7,-10,20,90);horde(a+.05,a+2.05,-9);wind(a,a+2,-15);growl(a+.5,1.2,-13,.3);braam(a,-12,25,2);swell(a+.6,a+1.95,-12);bang(a+1.95,-4);clack(a+2.03,-7,240);thud(a+1.95,-6,2.2)
+a=ST[12];creak(a-.05,.7,-10,20,90);horde(a+.05,a+2.05,-14);wind(a,a+2,-20);growl(a+.5,1.2,-17,.3);braam(a,-16,25,2);swell(a+.6,a+1.95,-14);bang(a+1.95,-4);clack(a+2.03,-7,240);thud(a+1.95,-6,2.2)
 for i,q in enumerate(KN):
     if T('h')-.22+q<C['st']-.3:x=T('h')-.22+q;[bang(x+d,-11-i*.8,0,'hall',.7) for d in(0,.17)];clack(x,-14,230)
 moan(T('h')+1.1,1.1,-22,150)

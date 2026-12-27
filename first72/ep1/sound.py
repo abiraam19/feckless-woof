@@ -13,7 +13,7 @@ def W(k,s,n=0):
     print('no word',k,s);return (l['a']+l['b'])/2
 src=open(H+'/../../tilt-shift/thriller.py').read();exec(src[src.index('rg=np.random'):src.index('# ---------------- voice')])
 LT=open(H+'/../../last-train/sound.py').read();exec(LT[LT.index('HIT=[]'):LT.index('# ================= the film')])
-Z=json.load(open(H+'/out/shots.json'));C=Z['CUE'];KN=Z['KN'];ST=[s[1] for s in Z['SH']]
+Z=json.load(open(H+'/out/shots.json'));C=Z['CUE'];KN=Z['KN'];SH={n:(a,z) for n,a,z in Z['SH']};ST=[s[1] for s in Z['SH']]
 # ================= score: A minor, a clock that never stops
 END=D-.35
 dread(0,END,-20,41.2,.4,.35);air(0,END,-28,60,420,.4,.4)

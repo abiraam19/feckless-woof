@@ -9,6 +9,7 @@ PASS=[
 ('p07',A,'ashamed, angry, pained, voice breaking',[('g',"They checked his arms. Nothing. They put him outside anyway.")]),
 ('p08',A,'grieving, close to tears, very slow, voice cracking',[('h',"He knocked for an hour. Then... he stopped.")]),
 ('p09',A,'nervous, whispering fast, paranoid',[('i',"By three, they were checking each other. Arms. Necks. Ankles. Nobody asked me to take off my glove.")]),
-('p10',A,'pleading, guilty, trembling, desperate, then dark and hungry',[('j',"I wanted to tell them. I did! But I was so... hungry.")]),
+('p10',A,'pleading, desperate, voice breaking, close to tears, slow',[('j',"I wanted to tell them. I really did!")]),
+('p10b',A,'dark, slow, ravenous whisper, trembling with hunger, long pauses',[('jj',"But I was so... so... hungry.")]),
 ('p11',A,'hollow, numb, cold, slow',[('k',"Six of us went in. One of us walked out.")]),
 ('p12',A,'calm, chilling, gentle, almost smiling',[('l',"There's another shelter down the road. They have room... for one more.")])]
