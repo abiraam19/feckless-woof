@@ -81,7 +81,7 @@ room=irv(1.5,3.6);hall=irv(3.4,1.5,120,5000)
 M=mus.x+rev(mus.x,hall,.30);X=fx.x+rev(fx.x,room,.14);A=amb.x;Y=dry.x+rev(dry.x,hall,.16)
 e=np.sqrt(uniform_filter1d((vo**2).mean(1),9600).clip(0));dk=np.clip(e/.045,0,1);dk=uniform_filter1d(dk,7200)[:,None]
 rms=lambda x:np.sqrt((x**2).mean())
-M=M*(1-.55*dk);X=np.tanh(X)*(1-.50*dk);A=A*(1-.35*dk)
+M=.60*M*(1-.50*dk);X=.72*np.tanh(X)*(1-.45*dk);A=1.15*A*(1-.30*dk);Y=.80*Y;vo=1.18*vo
 m=M+X+A+Y+vo+rev(vo,irv(.5,9),.05)
 for a,b in SIL:m*=np.interp(np.arange(len(m))/SR,[a-.012,a,b-.01,b],[1,0,0,1])[:,None]
 m=m[:N];f=int(.03*SR);m[-f:]*=np.linspace(1,0,f)[:,None];m/=np.abs(m).max()
