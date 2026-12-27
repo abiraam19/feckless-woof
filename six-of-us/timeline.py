@@ -1,0 +1,28 @@
+"""Cleans each voice clip (keeps every word's full ending, tightens odd silences inside sentences) into dub2/, then times the film."""
+import json,os,numpy as np,soundfile as sf,script as M
+from scipy.ndimage import uniform_filter1d as uf
+H=os.path.dirname(os.path.abspath(__file__));os.makedirs(H+'/dub2',exist_ok=True)
+GAP=dict(p01=.55,p02=.5,p03=.5,p04=.65,p05=.55,p06=.55,p07=.7,p08=1.0,p09=.6,p10=1.15,p11=.7,p12=3.3)
+FIX=dict(p02=[("who's.",'whose.')])
+KEEP=.42;t=.12;L=[];seg=[]
+for pid,ref,_,ls in M.PASS:
+    W=[]
+    for w in json.load(open(f'{H}/dub/{pid}.json'))['words']:
+        if w[0][0] in ',.':W[-1]=[W[-1][0]+w[0],W[-1][1],w[2]]
+        else:W.append(list(w))
+    for i,w in enumerate(W):
+        for a,b in FIX.get(pid,[]):
+            if w[0]==a and (a!='it' or i==1):w[0]=b
+    x,sr=sf.read(f'{H}/dub/{pid}.wav');e=np.sqrt(uf(x**2,int(.02*sr)).clip(0));q=e<np.percentile(e,95)*.04;on=np.flatnonzero(~q);a0=max(0,on[0]-int(.03*sr));z0=min(len(x),on[-1]+int(.16*sr))
+    d=np.flatnonzero(np.diff(np.r_[0,q.astype(int),0]));cuts=[]
+    for a,b in zip(d[::2],d[1::2]):
+        if a>on[0] and b<on[-1] and (b-a)/sr>KEEP+.05:m=(a+b)//2;h=int(((b-a)/sr-KEEP)/2*sr);cuts.append((m-h,m+h))
+    out=[];p=a0;f=int(.008*sr)
+    for a,b in cuts+[(z0,z0)]:
+        y=x[p:a].copy()
+        if out:y[:f]*=np.linspace(0,1,f)
+        y[-f:]*=np.linspace(1,0,f);out.append(y);p=b
+    y=np.concatenate(out);k=int(.09*sr);y[-k:]*=np.linspace(1,0,k)**1.5;sf.write(f'{H}/dub2/{pid}.wav',y,sr)
+    mp=lambda s:max(0,(min(s*sr,z0)-a0-sum(min(max(s*sr-a,0),b-a) for a,b in cuts))/sr);W=[(w[0],mp(w[1]),mp(w[2])) for w in W];dur=len(y)/sr
+    seg.append(dict(p=pid,s=0,e=dur,at=t));L.append(dict(id=ls[0][0],text=' '.join(w[0] for w in W),a=round(t,3),b=round(t+dur-.1,3),w=[round(t+w[1],3) for w in W],e=[round(t+w[2],3) for w in W],t=[w[0] for w in W]));t+=dur-.1+GAP[pid]
+O=dict(dur=round(t,2),seg=seg,lines=L);json.dump(O,open(H+'/timeline.json','w'));open(H+'/timeline.js','w').write('const TL='+json.dumps(O));print('dur',round(t,2))
