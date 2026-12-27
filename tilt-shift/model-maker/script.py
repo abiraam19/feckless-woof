@@ -28,16 +28,16 @@ L=[("h1","He built a perfect model of his town."),
 ("z1","Would you have turned around? Tell me in the comments."),
 ("z2","And follow, before it moves again.")]
 PASS=[
-("P1",["h1","h2"],"low, intriguing, leaning in close, telling a secret"),
+("P1",["h1","h2"],"intrigued, warm, telling a friend a strange true story"),
 ("P2",["a1","a2"],"warm, curious storyteller, a little fond of him"),
 ("P3",["b1","b2","b3"],"calm, puzzled, then quietly chilled"),
 ("P4",["c1","c2"],"grave, unsettled, slower"),
-("P5",["d1","d2"],"sympathetic, then uneasy, voice dropping"),
+("P5",["d1","d2"],"sympathetic, gentle, then a little uneasy"),
 ("P6",["e1","e2"],"hushed, tense, almost whispering"),
 ("P7",["e3","e4"],"hushed, frightened, slow and deliberate"),
 ("P8",["f1","f2","f3"],"tense, building dread, breath held"),
 ("P9",["g1","g2","g3"],"very quiet, horrified, slowly realizing"),
-("P10",["k1","k2","k3"],"barely above a whisper, terrified, long pauses"),
+("P10",["k1","k2","k3"],"quiet, nervous, slow, speaking softly"),
 ("P11",["m1"],"low, cold, dark"),
 ("P12",["z1","z2"],"conversational, intrigued, with a dark smile")]
 # silence after a line, in seconds (inside a passage it is added to the natural pause)
