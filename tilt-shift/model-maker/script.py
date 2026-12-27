@@ -1,0 +1,45 @@
+# The Model Maker. Voice 2, the True Crime Host. (line id, text); passages are recorded in one breath.
+VOICE='2-true-crime-host.wav'
+L=[("h1","He built a perfect model of his town."),
+("h2","Then the model started moving first."),
+("a1","Walter Finch spent forty years in his basement, building it."),
+("a2","Every roof. Every tree. Every neighbor."),
+("b1","On Monday, he found a tiny red car, flipped on its side."),
+("b2","He never touched it."),
+("b3","On Tuesday, the real one crashed. Same car. Same corner."),
+("c1","On Wednesday, the little bakery was burned black."),
+("c2","By Thursday night, so was the real one."),
+("d1","So Walter tried to fix it. He glued. He painted. He locked the basement door."),
+("d2","But every morning, something had moved."),
+("e1","So he sat up all night, and watched."),
+("e2","At three oh seven, every little streetlight went out."),
+("e3","When they came back on, there was someone new."),
+("e4","A figure he never made. Tall. Thin. No face."),
+("f1","He blinked. It was on Main Street."),
+("f2","He blinked again. Alder Lane."),
+("f3","Again. And it was standing at his own front door."),
+("g1","Walter leaned in, and looked through his own tiny window."),
+("g2","And there he was. A little man, bent over a little town."),
+("g3","And right behind his chair..."),
+("k1","The stairs creaked."),
+("k2","Walter didn't turn around."),
+("k3","He looked up."),
+("m1","And something looked back."),
+("z1","Would you have turned around? Tell me in the comments."),
+("z2","And follow, before it moves again.")]
+PASS=[
+("P1",["h1","h2"],"low, intriguing, leaning in close, telling a secret"),
+("P2",["a1","a2"],"warm, curious storyteller, a little fond of him"),
+("P3",["b1","b2","b3"],"calm, puzzled, then quietly chilled"),
+("P4",["c1","c2"],"grave, unsettled, slower"),
+("P5",["d1","d2"],"sympathetic, then uneasy, voice dropping"),
+("P6",["e1","e2"],"hushed, tense, almost whispering"),
+("P7",["e3","e4"],"hushed, frightened, slow and deliberate"),
+("P8",["f1","f2","f3"],"tense, building dread, breath held"),
+("P9",["g1","g2","g3"],"very quiet, horrified, slowly realizing"),
+("P10",["k1","k2","k3"],"barely above a whisper, terrified, long pauses"),
+("P11",["m1"],"low, cold, dark"),
+("P12",["z1","z2"],"conversational, intrigued, with a dark smile")]
+# silence after a line, in seconds (inside a passage it is added to the natural pause)
+START=.25
+GAP=dict(h2=1.9,a1=.05,a2=.75,b1=.1,b2=.9,b3=1.7,c1=.35,c2=1.7,d1=.35,d2=1.9,e1=1.6,e2=2.3,e3=.35,e4=1.9,f1=.75,f2=.75,f3=1.9,g1=.35,g2=.4,g3=3.3,k1=1.7,k2=1.3,k3=4.6,m1=5.4,z1=.2,z2=2.1)

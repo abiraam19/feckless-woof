@@ -1,0 +1,47 @@
+# The Lighthouse Keeper's Rules. Voice 3, the Weathered Survivor, first person. V1 is the thing at the door.
+VOICE='3-weathered-survivor.wav'
+L=[("h1","Rule one. Never let the light go out."),
+("h2","Rule four. If it knocks, it isn't the crew."),
+("a1","They left me on this rock in November. Ninety nights, alone."),
+("a2","Just me, the lamp, and four rules nailed to the door."),
+("b1","The first weeks were easy. Wind. Waves. The light going round and round."),
+("c1","Rule two. Count the stairs. There are ninety-nine."),
+("c2","On night thirty, I counted one hundred."),
+("d1","Rule three. Never look at the water after midnight."),
+("d2","I looked."),
+("d3","No ships. No moon. But something was swimming in circles, right where the light ends."),
+("e1","Then the storm came. And on night sixty, the light went out."),
+("f1","That's when I heard it."),
+("f2","Three knocks. Slow. Polite."),
+("x1","Open up. We've come to take you home."),
+("g1","It was my brother's voice."),
+("g2","My brother drowned when I was nine."),
+("k1","I didn't open it. I ran. Ninety-nine steps. One hundred. One hundred and one."),
+("k2","I struck a match."),
+("k3","And when the lamp caught, I finally saw it."),
+("m1","The light was never for the ships."),
+("m2","It was the only thing holding that back."),
+("n1","That was forty years ago. I'm old now, and my hands shake."),
+("n2","So I'm leaving this list for you."),
+("n3","Rule one. Never let the light..."),
+("z1","Would you open the door?"),
+("z2","Follow, and I'll tell you rule five.")]
+PASS=[
+("P1",["h1","h2"],"grave, slow, a warning from experience"),
+("P2",["a1","a2"],"weary, remembering, matter of fact"),
+("P3",["b1"],"calm, wistful, almost fond"),
+("P4",["c1","c2"],"steady, then quietly disturbed"),
+("P5",["d1","d2","d3"],"low, ashamed, then haunted"),
+("P6",["e1"],"grim, building, then hollow"),
+("P7",["f1","f2"],"hushed, frightened, slow"),
+("V1",["x1"],"A drowned man at the door, slow, soft, gentle, breathy whisper, unnaturally calm, deep male voice"),
+("P8",["g1","g2"],"shaken, voice breaking, very quiet"),
+("P9",["k1","k2"],"urgent, out of breath, counting in fear"),
+("P10",["k3"],"awed, terrified, slow"),
+("P11",["m1","m2"],"low, grave, certain"),
+("P12",["n1","n2"],"tired, tender, old"),
+("P13",["n3"],"grave, slow, a warning, trailing off"),
+("P14",["z1","z2"],"quiet, dark, inviting")]
+# silence after a line, in seconds (inside a passage it is added to the natural pause)
+START=.3
+GAP=dict(h1=.25,h2=2.0,a1=.15,a2=.7,b1=1.3,c1=.8,c2=1.8,d1=.5,d2=.9,d3=1.7,e1=3.0,f1=2.6,f2=1.3,x1=1.4,g1=.5,g2=2.2,k1=1.0,k2=1.5,k3=3.4,m1=.35,m2=2.6,n1=.2,n2=.7,n3=5.0,z1=.5,z2=2.2)

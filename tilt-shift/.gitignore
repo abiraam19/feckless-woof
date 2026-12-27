@@ -1,0 +1,6 @@
+out/
+build/
+overlay/
+*.wav
+!*/dub/*.wav
+__pycache__/
