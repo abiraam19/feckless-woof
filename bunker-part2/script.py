@@ -33,7 +33,7 @@ PASS=[
 ("P4",["b1","b2"],"uneasy at first, then steadying himself","Day three. The shock wears off, and the panic sets in. So you build a routine. Work, eat, sleep. Same time, every day."),
 ("P5",["c1","c2","c3"],"worried, breathing harder, growing alarm","Day seven. The air feels heavy. Carbon dioxide is climbing. First come the headaches, then confusion. The air intake is blocked. Somebody has to go outside."),
 ("P6",["d1","d2","d3"],"very quiet, almost whispering, holding his breath","Two go up. One holds the door. Move slowly. No lights. Not a sound. Clear the vent, and don't look back."),
-("P7",["d4"],"panicked, shouting, urgent","They heard you! Run! Run!"),
+("P7",["d4"],"terrified, urgent, raising his voice, out of breath","They heard you! Run! Run!"),
 ("P8",["e1","e2"],"shaken, grim, painful decision, voice nearly breaking","Day fourteen. He's been hiding a bite since day one. Lock him in the medical bay. No exceptions. Not even family."),
 ("P9",["f1","f2"],"tired, urgent, then defeated","Day twenty-one. The water tank is leaking. Close the valve, patch the pipe. You just lost a month of water."),
 ("P10",["g1","g2"],"hushed, disbelief, a little hope","Day thirty. The radio crackles to life. A voice says, it's safe to come out."),
