@@ -44,4 +44,4 @@ PASS=[
 ("P14",["z1","z2"],"quiet, dark, inviting")]
 # silence after a line, in seconds (inside a passage it is added to the natural pause)
 START=.3
-GAP=dict(h1=.25,h2=2.0,a1=.15,a2=.7,b1=1.3,c1=.8,c2=1.8,d1=.5,d2=.9,d3=1.7,e1=3.0,f1=2.6,f2=1.3,x1=1.4,g1=.5,g2=2.2,k1=1.0,k2=1.5,k3=3.4,m1=.35,m2=2.6,n1=.2,n2=.7,n3=5.0,z1=.5,z2=2.2)
+GAP=dict(h1=.25,h2=2.0,a1=.15,a2=.7,b1=1.3,c1=.8,c2=1.8,d1=.5,d2=.9,d3=1.7,e1=3.0,f1=2.6,f2=1.3,x1=1.4,g1=.5,g2=2.2,k1=1.0,k2=1.5,k3=3.4,m1=.35,m2=2.6,n1=.2,n2=.7,n3=4.35,z1=.5,z2=2.2)
