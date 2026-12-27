@@ -154,5 +154,11 @@ amb(T['p1'],T['z1'],150,900,.17);whoosh(T['p1']-.4,.7,.4);[ding(m,T['p2']+.02+i*
 ir=r.normal(size=(int(1.4*SR),2))*np.exp(-tt(1.4)*4)[:,None];ir/=np.sqrt((ir**2).sum(0));rv=lambda x,g:g*np.stack([fftconvolve(x[:,c] if x.ndim>1 else x,ir[:,c])[:N] for c in(0,1)],1)
 fx+=rv(fx,.16);mus+=rv(mus,.2);e=np.sqrt(fftconvolve(vo**2,np.ones(9600)/9600,'same').clip(0));dk=1-.6*np.clip(e/.07,0,1);dk=np.convolve(dk[::480],np.ones(13)/13,'same');dk[:7]=dk[7];dk=np.interp(np.arange(N),np.arange(len(dk))*480,dk)[:,None]
 lv=lambda x,db:x*10**(db/20)/np.sqrt((x**2).mean())
-A=lv(mus,-24.5)*dk;B=np.tanh(lv(fx,-22.5)*2)/2*(.5+.5*dk);m=A+B+vo[:,None]+rv(vo,.045);m=np.tanh(m*1.15);sf.write('mix.wav',m/np.abs(m).max()*.89,SR)
+A=lv(mus,-24.5)*dk;B=np.tanh(lv(fx,-22.5)*2)/2*(.5+.5*dk);m=A+B+vo[:,None]+rv(vo,.045);m=np.tanh(m*1.15);m/=np.abs(m).max()
+from scipy.signal import resample_poly
+from scipy.ndimage import minimum_filter1d,uniform_filter1d
+import tempfile,os
+p=tempfile.mktemp('.wav');sf.write(p,m*.8,SR);I=[l for l in subprocess.run(['ffmpeg','-hide_banner','-nostats','-i',p,'-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr.splitlines() if l.strip().startswith('I:')][-1];os.remove(p)
+m=m*.8*10**((-14-float(I.split()[1]))/20)  # -14 LUFS, then a true-peak limiter at -3 dB
+u=np.abs(resample_poly(m,4,1,axis=0)).max(1);k=u[:len(u)//4*4].reshape(-1,4).max(1);gn=np.minimum(1,10**(-3/20)/np.maximum(k,1e-9));w6=int(.006*SR);gn=uniform_filter1d(minimum_filter1d(gn,2*w6+1),w6);sf.write('final.wav',m*gn[:,None],SR,subtype='PCM_24')
 q=e>.05;db=lambda x,k:round(20*np.log10(np.sqrt((x[k]**2).mean())),1);print('under speech: voice',db(vo,q),'music',db(A,q),'fx',db(B,q),'| gaps: music',db(A,~q),'fx',db(B,~q),'nan',bool(np.isnan(m).any()))
