@@ -1,0 +1,4 @@
+out/
+dub/*.wav
+dub2/
+__pycache__/
