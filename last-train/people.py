@@ -160,7 +160,7 @@ def s2(f):
     f.c.drawRect(skia.Rect.MakeWH(W,H),skia.Paint(Shader=lin(0,1700,0,H,((0,'#0a0612',0),(.45,'#0a0612',.80),(1,'#0a0612',.96)))))
     # lever and firebox door low in frame
     f.c.drawPath(blob([(1190,2500),(1160,2200),(1080,1900)],False),ln('#1a0c18',44));f.c.drawPath(blob([(1190,2500),(1160,2200),(1080,1900)],False),ln('#8a5a4a',24));cel(f,oval(1078,1880,42,42),'#c8342c','#701a2c','#2a0c18',5)
-    d=rect(80,2300,620,420,60);pass;f.c.drawPath(d,ln('#1a0c18',36))
+    pass
     for i in range(26):r=random.Random(i);x,y=r.uniform(30,700),r.uniform(1300,2300);light(f,oval(x,y,r.uniform(3,7),r.uniform(3,7)),'#ffb040')
     caption(f,[['This','is','Moss.','He','hears'],['them','before','I','do.']],2)
 def s7(f):
