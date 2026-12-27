@@ -22,5 +22,5 @@ PASS=[ # passage id, voice, style, lines
 ('P14',SAM,'warm, reflective, exhausted, quietly emotional',[('m1','We made it. Three of us, by the fire. Full tender. Full speed.'),('m2','I used to think we were looking for somewhere safe.'),('m3',"There isn't one. There's just the next mile.")]),
 ('P15',SAM,'whispering, dread returning',[('n1','Then Moss lifted his head.'),('n2','And behind us, in the dark, I heard another whistle.')]),
 ('P16',SAM,'low, direct, speaking straight to the viewer',[('n3','Would you have slowed down for her? Follow, for part two.')])]
-GAP=dict(a1=.5,a2=.45,a3=1.3,b2=.35,b3=.3,b4=.3,b5=.9,c1=.5,c2=.4,c3=.4,c4=.8,d1=.4,d2=.4,d3=.8,e1=.7,e2=.5,e3=.8,e4=1.6,f1=.4,f2=1.1,g1=.6,g2=.6,g3=.6,g4=.9,h1=.4,h2=2.7,i1=.4,i2=.35,j1=.4,j2=.35,j3=1.1,k1=.3,k2=.6,k3=1.3,l1=.3,l2=.7,l3=1.2,m1=.6,m2=.4,m3=1.2,n1=.7,n2=1.5,n3=2.6)
+GAP=dict(a1=.5,a2=.45,a3=1.3,b2=.35,b3=.3,b4=.3,b5=1.5,c1=.5,c2=.4,c3=.4,c4=.8,d1=.4,d2=.4,d3=.8,e1=.7,e2=.5,e3=.8,e4=1.6,f1=.4,f2=1.1,g1=.6,g2=.6,g3=.6,g4=.9,h1=.4,h2=2.7,i1=.4,i2=.35,j1=.4,j2=.35,j3=1.1,k1=.3,k2=.6,k3=1.8,l1=.6,l2=.7,l3=1.2,m1=.6,m2=.4,m3=1.7,n1=.7,n2=1.5,n3=2.6)
 START=.9
