@@ -105,7 +105,7 @@ bleat(T['h3']-.42,.9);bleat(E['h3']+.02,.7,360,.5,.3);ding(86,T['h3']+.02,.2)
 # era turns: whoosh, chime, buildings landing in a rising scale
 S=[0,2,4,7,9,12,14,16,19,21,24]
 for i,e in enumerate(ES):
-    whoosh(T[e]-.45,.7,.6);add(fx,boom(46,1.3),T[e]+.02,.9);n=NB[i];sp=min(4.2,(T[ES[i+1]] if i<10 else T['p1'])-T[e]-1.2)
+    whoosh(T[e]-.68,.66,.6);add(fx,boom(46,1.3),T[e]-.2,.9);n=NB[i];sp=min(4.2,(T[ES[i+1]] if i<10 else T['p1'])-T[e]-1.2)
     for j in range(n):at=T[e]+.2+j/n*sp;pop(55+S[j%11],.3,at,(j%3-1)*.6);j%3==0 and thud(at,.35)
     if e!='d1':ding(79,T[e]+.05,.13)
 # 8000 BC
@@ -124,7 +124,7 @@ thud(wd('c2',0),1);thud(wd('c2',1),1.5);add(fx,nz(.7,500,7000)*np.exp(-tt(.7)*6)
 amb(T['d1'],T['e1'],900,9000,.16)
 for a,g in((T['d1']+.35,1.6),(T['d1']+1.5,1.1)):add(fx,boom(31,2.4),a,g);add(fx,nz(2,60,900)*np.exp(-tt(2)*2.2),a,g*.6);add(fx,nz(.2,1500,12000)*np.exp(-tt(.2)*22),a,g*.5)
 for i in range(22):add(fx,nz(.2,120,2600)*np.exp(-tt(.2)*24),T['d1']+.1+r.random()*1.5,.5,r.random()*1.4-.7)
-t=tt(.9);add(fx,f(saw(1,np.cumsum(np.linspace(220,95,len(t)))/SR),'low',1100)*en(.9,.03,.2),wd('d1',6)-.05,.35)
+t=tt(.9);add(fx,f(saw(1,np.cumsum(np.linspace(220,95,len(t)))/SR),'low',1100)*en(.9,.03,.2),E['d1']+.02,.35)
 # castles
 thud(wd('e1',4),1.6);add(fx,boom(48,1),wd('e1',4),1);[ (add(fx,bell(93+i*4,.7),wd('e1',5)+.05+i*.13,.3,(-1)**i*.4),add(fx,nz(.12,3000,12000)*np.exp(-tt(.12)*35),wd('e1',5)+.05+i*.13,.4)) for i in range(3)]
 d=.95;t=tt(d);s=saw(1,np.cumsum(95+60*np.sin(np.pi*t/d)+8*sn(23,t))/SR)+r.normal(size=len(t))*.5;add(fx,(f(s,'band',[250,700])+f(s,'band',[900,1600])*.6)*np.sin(np.pi*t/d)**.6,wd('e1',6)-.12,1.3);add(fx,nz(.9,300,3000)*en(.9,.2,.4),wd('e1',6)+.05,.35)
@@ -135,7 +135,7 @@ amb(T['f1'],T['g1'],200,1300,.17);[ding(81,T['f1']+.35+i*.42,.35,.4) for i in ra
 # steam
 horn(wd('g1',2)-.3,[622,740,932],.35,.35);horn(wd('g1',2)+.1,[622,740,932],.9,.35);x=wd('g1',5)-.2;i=0
 while x<T['k1']-.2:add(fx,nz(.11,500,5000)*np.exp(-tt(.11)*26),x,.42*(1 if i%4==0 else .6),.5*np.sin(i/7));x+=.115;i+=1
-for i in range(4):add(fx,nz(.17,400,2300)*np.sin(np.pi*tt(.17)/.17)**.6,wd('g1',9)+.12+i*.23,.55,(-1)**i*.4)
+for i in range(4):add(fx,nz(.17,400,2300)*np.sin(np.pi*tt(.17)/.17)**.6,E['g1']+.02+i*.23,.55,(-1)**i*.4)
 # electric
 c=wd('k1',5);amb(T['k1'],c,2500,5200,.03)
 add(fx,nz(.03,1000,9000)*np.exp(-tt(.03)*200),c,2.2);add(fx,nz(.03,700,6000)*np.exp(-tt(.03)*160),c+.05,1.6);t=tt(1.4);add(fx,f(saw(120,t),'low',900)*en(1.4,.02,1),c+.1,.2);[pop(67+S[i%11],.3,c+.15+i*.08,(i%3-1)*.6) for i in range(14)];horn(T['k1']+.5,[349,440],.2,.2,.5);horn(wd('k1',8)+.4,[349,440],.16,.18,-.5);horn(wd('k1',8)+.62,[349,440],.3,.18,-.5)
@@ -154,7 +154,10 @@ amb(T['p1'],T['z1'],150,900,.17);whoosh(T['p1']-.4,.7,.4);[ding(m,T['p2']+.02+i*
 ir=r.normal(size=(int(1.4*SR),2))*np.exp(-tt(1.4)*4)[:,None];ir/=np.sqrt((ir**2).sum(0));rv=lambda x,g:g*np.stack([fftconvolve(x[:,c] if x.ndim>1 else x,ir[:,c])[:N] for c in(0,1)],1)
 fx+=rv(fx,.16);mus+=rv(mus,.2);e=np.sqrt(fftconvolve(vo**2,np.ones(9600)/9600,'same').clip(0));dk=1-.6*np.clip(e/.07,0,1);dk=np.convolve(dk[::480],np.ones(13)/13,'same');dk[:7]=dk[7];dk=np.interp(np.arange(N),np.arange(len(dk))*480,dk)[:,None]
 lv=lambda x,db:x*10**(db/20)/np.sqrt((x**2).mean())
-A=lv(mus,-24.5)*dk;B=np.tanh(lv(fx,-22.5)*2)/2*(.5+.5*dk);m=A+B+vo[:,None]+rv(vo,.045);m=np.tanh(m*1.15);m/=np.abs(m).max()
+kd=np.ones(N)  # opening words of each era, and "so much coughing", stay clear of effects
+for a,b in [(T[e]-.06,wd(e,3)) for e in ES]+[(wd('g1',5),E['g1']+.03),(wd('d1',6)-.08,E['d1'])]:kd[int(a*SR):int(b*SR)]=.22
+kd=np.convolve(kd[::480],np.ones(9)/9,'same');kd[:5]=kd[5];kd[-5:]=kd[-6];kd=np.interp(np.arange(N),np.arange(len(kd))*480,kd)[:,None]
+A=lv(mus,-24.5)*dk;B=np.tanh(lv(fx,-22.5)*2)/2*(.5+.5*dk)*kd;m=A+B+vo[:,None]+rv(vo,.045);m=np.tanh(m*1.15);m/=np.abs(m).max()
 from scipy.signal import resample_poly
 from scipy.ndimage import minimum_filter1d,uniform_filter1d
 import tempfile,os
