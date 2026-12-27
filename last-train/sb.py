@@ -232,7 +232,7 @@ def forest(f,t,d,K):
 def _room(f):grad(f,((0,'#05040f'),(.35,'#0e0b20'),(1,'#050410')))
 def supplies(f,t,d,K):
     back(f,_room,'room');tq,tw,tc_=K('f1',3),K('f1',7),K('f1',12);t2=K('f2');pw=ss(.12,.2,t)*(0 if .26<t<.33 else 1);kd=K('f2',4)+.35;die=1. if t>=kd else .4*ss(K('f2',1),kd,t);fk=(1-die)*(1-.35*(die>0)*(int(t*24)%5 in(0,2)));L=pw*max(.0,fk)
-    a=.10*math.sin(t*.35-.7);x0,z0_=4.5-.7,-21+.3;R=(5.4+a*14,13.2-.1*t,-22+.14*t);c=Cam(R,(-.2,.3,-1.7),62.5-.4*t,cy=1200);S=Space(f,c,sun=(.1,.9,-.35),fog=('#15122a',16,110),dark=.42,line='#4a4660');T=heading(5.5,0,6.6,57)
+    a=.10*math.sin(t*.35-.7);x0,z0_=4.5-.7,-21+.3;R=(5.4+a*14,13.2-.1*t,-22+.14*t);c=Cam(R,(1.15,.3,-1.7),68.5-.4*t,cy=1270);S=Space(f,c,sun=(.1,.9,-.35),fog=('#15122a',16,110),dark=.42,line='#4a4660');T=heading(5.5,0,6.6,57)
     amb=lambda col:mix('#0c0a18',col,.16+.84*L);S.box((-14,-.9,-16),(14,-.25,15),amb('#3a3650'),d=80);PX,PY=660,190
     if L>0:
         e=[c.pr(p) for p in((-9,-.25,-13),(9,-.25,-13),(9,-.25,11),(-9,-.25,11))]
@@ -243,6 +243,7 @@ def supplies(f,t,d,K):
     cr=lerp(-18.8,-16.2,ss(.8,d,t));zz=T(cr,0,0)
     for i in range(4):rr=(2.9-i*.7)*(1+.04*math.sin(t*5-i));S.face([(zz[0]+rr*math.cos(u),-.22,zz[2]+rr*math.sin(u)) for u in np.linspace(0,2*math.pi,36,endpoint=False)],mix('#12060c',mix('#5a1830','#ff3a3a',.25+i*.22),.15+.85*L),glow=mix('#000000',mix('#200008','#a01818',i/3),L),cull=False,flat=True,d=77-i*.1,line=False)
     rail(S,T,-19,3.5,0,col=amb('#e9e6ee'),tie=amb('#8a869c'))
+    for x_,z_,h_,q_ in((-6.9,-8.2,2.0,1),(-7.6,-11.6,2.5,4),(3.4,-11.8,2.2,6),(-6.0,-12.4,1.8,8),(5.3,-9.4,1.9,9),(-5.6,6.8,2.4,10),(-7.8,4.2,2.6,11),(-2.4,8.4,2.2,12)):S.pine(x_,z_,h_,cols=(amb('#c9c6d4'),amb('#8c88a0')),seed=q_)
     train3d(S,T,0,white=True)
     D=dist(S,T(-10.8,2,0))-1.2;w=-1.33;ql=lambda a,b,y0,y1,col,g,d=0:S.face([T(a,y0,w),T(b,y0,w),T(b,y1,w),T(a,y1,w)],col,glow=g,cull=False,flat=True,d=D-d,line=False)
     fill=ss(.35,1.0,t);cv=lerp(fill,.17,ss(tc_,tc_+1.0,t));wv=lerp(fill,.25,ss(tw,tw+.9,t));bl=lambda v:1 if v>.3 or int(t*5)%2 else .55

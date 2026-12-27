@@ -214,7 +214,9 @@ def valve(f,t,d,K):      # word 6 'Two' cuts outside; word 11 'straight' is the 
         fx,fy,ro,wx,wy=hold(176+a);ex,ey=hx-60-30*p,hy+940+30*p;seg(f,[(hx-330,hy+520),(hx-250,hy+760),(ex,ey),((ex+wx)/2,(ey+wy)/2+26),(wx,wy)],[150,140,122,92,64]);grip(f,fx,fy,1.32,ro)
         L=[]
         for i in range(12):q=(t*1.7+i/12)%1;L.append((x+(i%3-1)*q*230,y-90-q*560,(10+95*q)*p*(1-.5*q),i))
-        p>.15 and puffs(f,sorted(L,key=lambda q:q[1]),gl=.2)
+        L=[]
+        for i in range(26):q=(t*1.5+i/26)%1;L.append((x+math.sin(i*2.4)*(20+q*210),y-70-q*720,(40+190*q)*p*(1-.25*q),(1-q)**.7*min(1,q*6)))
+        for q in L if p>.1 else ():air(f,q[0],q[1],q[2],'#fff4e8',.42*q[3]*min(1,p*1.6),1.,.35)
         for i in range(7):b=random.Random(int(t*12)*7+i).uniform(0,6.28);f.c.drawLine(x+320*math.cos(b),y+320*math.sin(b),x+(360+90*p)*math.cos(b),y+(360+90*p)*math.sin(b),ln('#ffe0b0',7,.7*p))
         f.restore();return
     on=sb>=0;sh=4+(34*math.exp(-sb*1.3) if on else 0);zoom(f,1.05+.05*(t-c)/(d-c)+(.05*math.exp(-sb*5) if on else 0),560,1180,sh*math.sin(t*47),sh*math.sin(t*59+1));valvebg(f);C=CV
@@ -239,13 +241,14 @@ def valve(f,t,d,K):      # word 6 'Two' cuts outside; word 11 'straight' is the 
             X_=4.6*(1-math.exp(-1.9*ag));L.append((n[0]+X_*k0,n[1]+(sp*(.05+.19*X_)-.05*X_-.22*ag*ag)*k0,(.09+.30*ag+.05*X_)*k0,sd,q))
         puffs(f,[q[:4] for q in sorted(L,key=lambda q:-q[4])],gl=.40);l_=min(1.5,sb*14)*k0
         for z_,a_ in((f.c,.9),(f.e,.8)):z_.drawPath(poly([(n[0]-6,n[1]-12),(n[0]+l_,n[1]-.20*k0),(n[0]+l_,n[1]+.22*k0),(n[0]-6,n[1]+12)]),pt('#ffffff',a_))
+        [air(f,n[0]+l_*u_,n[1],r_*k0,'#ffffff',.95,.8,.3) for u_,r_ in((.75,.34),(1.,.55),(1.2,.42))]
     else:puffs(f,[(n[0]+(t*1.9+i/5)%1*70,n[1]-(t*1.9+i/5)%1*90,(6+26*((t*1.9+i/5)%1))*(1-.6*((t*1.9+i/5)%1)),i) for i in range(5)],gl=.2)
     for b in B:
         if sb>b[4]:body(*b)
     G=[];r=random.Random(8);m_=.42+.58*max(0,min(1,sb*1.6))
     for i in range(84):      # steam rolling along the ground
         q=(t*.32+r.random())%1;z_=r.uniform(-5.6,-2.8);w=C.pr((-5.0+r.choice((-1,1))*(.3+q*4.2),0,z_));G.append((w[0],w[1]-.10*C.k/w[2],.30*C.k/w[2]*m_*math.sin(q*math.pi)**.6,i*1.7,z_))
-    puffs(f,[q[:4] for q in sorted(G,key=lambda q:-q[4])],'#4a3c74','#8a7ab8','#d8ccec',.12)
+    for q in sorted(G,key=lambda q:-q[4]):air(f,q[0],q[1],q[2]*2.6,'#cfc4f0',.16+.22*m_,.62,.12)
     for x,y,kk,i,fl in((1120,3420,680,33,True),(210,3380,640,38,False)):u=max(0,sb-.3-.3*(i==38));dead(f,x+12*math.sin(t*3+i)-(-1 if fl else 1)*260*u*u,y+14*math.sin(t*5+i)+420*u*u-60*min(1,(t-c)),kk,i,'climb' if u>0 else 'reach',fl,'#fff0e0','#120b20')
     f.restore()
     if 0<=sb<.17:f.c.drawRect(skia.Rect.MakeWH(W,H),pt('#fff4e0',.9*(1-sb/.17)))

@@ -16,7 +16,7 @@ class Key:
     def __init__(s,t0):s.t0=t0
     def __call__(s,l,i=0):w=LN[l]['w'];return w[min(i,len(w)-1)]-s.t0
     def e(s,l):return LN[l]['b']-s.t0
-CAPY=dict(fire=2050,family=2050,tower=2120,dawn=2120)     # caption height per shot when the default (1990) would cover something
+CAPY=dict(map3d=2110,fire=2050,family=2050,tower=2120,dawn=2120)     # caption height per shot when the default (1990) would cover something
 # captions: up to 4 words / 22 letters per page, breaking at punctuation
 PG=[]
 WEAK=set('the a an and of to we she so i in at on her his is are was who by when this there two one just for then into quarter got it they dead steam hundred'.split())
