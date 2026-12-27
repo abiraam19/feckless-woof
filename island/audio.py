@@ -157,5 +157,5 @@ amb(T['p1'],T['z1'],150,900,.17);whoosh(T['p1']-.4,.7,.4);[ding(m,T['p2']+.02+i*
 ir=r.normal(size=(int(1.4*SR),2))*np.exp(-tt(1.4)*4)[:,None];ir/=np.sqrt((ir**2).sum(0));rv=lambda x,g:g*np.stack([fftconvolve(x[:,c] if x.ndim>1 else x,ir[:,c])[:N] for c in(0,1)],1)
 fx+=rv(fx,.16);mus+=rv(mus,.2);e=np.sqrt(fftconvolve(vo**2,np.ones(9600)/9600,'same').clip(0));dk=1-.6*np.clip(e/.07,0,1);dk=np.convolve(dk[::480],np.ones(13)/13,'same');dk[:7]=dk[7];dk=np.interp(np.arange(N),np.arange(len(dk))*480,dk)[:,None]
 lv=lambda x,db:x*10**(db/20)/np.sqrt((x**2).mean())
-A=lv(mus,-27)*dk;B=np.tanh(lv(fx,-22.5)*2)/2*(.5+.5*dk);m=A+B+vo[:,None]+rv(vo,.045);m=np.tanh(m*1.15);sf.write('mix.wav',m/np.abs(m).max()*.89,SR)
+A=lv(mus,-24.5)*dk;B=np.tanh(lv(fx,-22.5)*2)/2*(.5+.5*dk);m=A+B+vo[:,None]+rv(vo,.045);m=np.tanh(m*1.15);sf.write('mix.wav',m/np.abs(m).max()*.89,SR)
 q=e>.05;db=lambda x,k:round(20*np.log10(np.sqrt((x[k]**2).mean())),1);print('under speech: voice',db(vo,q),'music',db(A,q),'fx',db(B,q),'| gaps: music',db(A,~q),'fx',db(B,~q),'nan',bool(np.isnan(m).any()))
