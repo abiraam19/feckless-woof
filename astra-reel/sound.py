@@ -29,7 +29,7 @@ while x<END-.1:
     elif b in(0,4):put(kick(),x,-16,'mus');bass(R,x,-17,.4)
     if full or b%2==0:pluck(c[(0,2,1,3,2,1,3,2)[b]]+(12 if n%32>=16 else 0),x,-21 if full else -23,.35*(-1)**n)
     x+=.25;n+=1
-for i in range(int(D/4)+1):R,c=CH[i%4];pad(max(0,i*4-.5),min(D,i*4+4.5),-23,(R+12,)+c,1300,.8,.8)
+for i in range(int(D/4)+1):R,c=CH[i%4];pad(max(0,i*4-.5),min(D,i*4+4.5),-19.5,(R+12,)+c,1300,.8,.8)
 for i,m_ in enumerate((60,64,67,72,76)):tine(m_,END+i*.05,-19)
 thud(END,-13,1.2,90,33)
 def land(x,db=-13,h=600,p=0):thud(x,db,.35,150,60);clack(x,db-1,h,p)

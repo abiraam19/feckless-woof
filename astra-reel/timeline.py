@@ -3,7 +3,7 @@ import json,os,numpy as np,soundfile as sf,script as M
 from scipy.ndimage import uniform_filter1d as uf
 H=os.path.dirname(os.path.abspath(__file__));os.makedirs(H+'/dub2',exist_ok=True)
 GAP=dict(p01=.5,p02=.5,p03=.5,p04=.5,p05=.5,p06=.6,p07=.6,p08=2.4)
-FIX=dict(p02=[('its','it')],p01=[('1966','1966.'),('and','An')])
+FIX=dict(p03=[('One,','One.'),('text,','text.')],p04=[('2.','Two.'),('8','eight')],p05=[('3.','Three.')],p06=[('Four,','Four.'),('78.','78%.')],p02=[('its','it')],p01=[('1966','1966.'),('and','An')])
 KEEP=.30;t=.12;L=[];seg=[]
 for pid,ref,_,ls in M.PASS:
     W=[]
