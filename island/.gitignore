@@ -5,3 +5,4 @@ mix.wav
 node_modules
 vo/*.tmp*
 __pycache__/
+final.wav
