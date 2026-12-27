@@ -44,8 +44,8 @@ def white(f,fn):     # draws fn as plain white plaster
 # ------------------------------------------------------------ hook
 def _night(f):grad(f,((0,'#070620'),(.25,'#1a1450'),(.42,'#4a2470'),(.52,'#a03a80'),(.56,'#d8607e')));PL.stars(f,140,900,3);moon(f,1090,240,70);PL.cloud(f,300,860,900,'#3a2a70','#a04a86',4)
 def hook(f,t,d,K):
-    t3=K('a3');tr=t3+.35;tp=max(tr+.5,K.e('a3')+.28);z=lerp(10.2,6.6,cl(t/tr)) if t<tr else 6.6*(1-((t-tr)/(tp-tr))**1.8);s=-z;am=.022*(1-ss(0,.7,t))+.014+.05*cl((14-z)/14)+.05*ss(tr,tr+.8,t);sh=shake(t,am)
-    back(f,_night,'night',sh[0]*300,sh[1]*300);c=Cam((2.35,.82+sh[1],-.25*(1-ss(0,.6,t))),(.55+sh[0],2.75+.5*ss(tr,tr+1,t),11),62,cy=1290,roll=sh[0]*8);S=Space(f,c,sun=(.5,.5,-.7),fog=('#5a2a6a',16,75),dark=.5);hz=S.ground('#5a3270','#2c1c4c',near='#140c26');T=heading(0,0,z,-90);W0=heading(0,0,0,-90)
+    t3=K('a3');tr=t3+.35;tp=max(tr+.5,K.e('a3')+.28);z=lerp(10.2,6.6,cl(t/tr)) if t<tr else 6.6*(1-((t-tr)/(tp-tr))**1.8);s=-z;am=.022*(1-ss(0,.7,t))+.014+.014*ss(1.5,t3,t)+.05*cl((14-z)/14)+.05*ss(tr,tr+.8,t);sh=shake(t,am)
+    back(f,_night,'night',sh[0]*300,sh[1]*300);c=Cam((2.35,.82+sh[1],-.25*(1-ss(0,.6,t))),(.55+sh[0],2.75+.5*ss(tr,tr+1,t),11),62-8*ss(1.2,t3,t)*(1-ss(tr,tp,t)),cy=1290,roll=sh[0]*8);S=Space(f,c,sun=(.5,.5,-.7),fog=('#5a2a6a',16,75),dark=.5);hz=S.ground('#5a3270','#2c1c4c',near='#140c26');T=heading(0,0,z,-90);W0=heading(0,0,0,-90)
     P=[c.scr(q) for q in clip([c.view((x,-.2,zz)) for x,zz in((-3,60),(3,60),(3,.3),(-3,.3))],.3)];wash(f,poly(P),((0,'#8a5068'),(.25,'#6a3c5c'),(1,'#1c1230')),0,1300,0,2868,blur=26)
     r=random.Random(2)
     for _ in range(260):x,zz=r.uniform(-2.3,3.3),1.2+r.random()**2*16;q=c.pr((x,-.18,zz));w=.05*c.k/q[2]*r.uniform(.5,1.2);f.c.drawPath(oval(q[0],q[1],w,w*.6),pt(r.choice(('#a86a78','#2a1a3a','#c88a80')),.55))
@@ -64,6 +64,9 @@ def hook(f,t,d,K):
         else:S.stand((x,y,zz),lambda f,X,Y,k,i=i,fl=fl,pose=pose:dead3(f,X,Y,k,i+11,pose,fl>0,rim='#ffb45a',ph=tw*.7+i*.3))
     if t<2.3:      # one of them, right in our face
         u=out(-.3,.42,tw,1.2);v=ss(1.5,2.2,t);S.stand((lerp(3.1,2.36,u)+1.3*v,-.12-.05*math.sin(tw*9),1.72-.22*u),lambda f,X,Y,k:(f.save(),f.move(X,Y,1,lerp(14,-7,u)+3*math.sin(tw*7)),dead3(f,0,0,k,90,'reach',True,'#ffb45a','#241a38',ph=tw*.8),f.restore()),d=-.5)
+    h0,h1=K.e('a1')+.1,t3-.15
+    if h0<t<h1+.5:      # a second one, from the other side, lower
+        u=out(h0,h0+.5,tw,1.3);v=ss(h1-.1,h1+.45,t);S.stand((lerp(.85,1.42,u)-1.0*v,-.62-.05*math.sin(tw*9),1.8-.15*u),lambda f,X,Y,k:(f.save(),f.move(X,Y,1,lerp(-14,8,u)+4*math.sin(tw*8)),dead3(f,0,0,k,92,'reach',False,'#ffb45a','#241a38',ph=tw*.8),f.restore()),d=-.5)
     for i,(x,zz) in enumerate(((1.72,1.7),(2.3,1.95))):      # hands coming up out of the ditch
         u=out(.7+i*.8,1.3+i*.8,tw,1.5)*(1-ss(tr+.3,tr+.8,t))
         if u>.02:S.stand((x,-2.75+.62*u+.05*math.sin(tw*6+i),zz),lambda f,X,Y,k,i=i:dead3(f,X,Y,k,95+i,'climb',i%2==0,'#ffb45a','#241a38'),d=-.6)
@@ -83,14 +86,28 @@ def hook(f,t,d,K):
         u=cl((t-a+.05)/.2);k=1+1.6*(1-u)**3;q=shake(t,14*(1-ss(a+.1,a+.6,t)));f.save();f.move(W/2+q[0],520+q[1]);f.move(0,-500*ss(b,b+.25,t)**2*2.2,k);title(f,'LAST TRAIN',0,0,220);f.restore()
 # ------------------------------------------------------------ run: the whole train at speed
 def _moonsky(f):grad(f,((0,'#060522'),(.3,'#161250'),(.5,'#3a2478'),(.62,'#7a3c8c')));PL.stars(f,170,1100,7);moon(f,980,420,105);PL.cloud(f,420,700,900,'#2c2468','#8a5aa0',4);ridge(f,1330,90,('#2c2264','#4a2c70'),4,depth=60)
+def nearby(f,c,s):        # grass, bushes, posts and reaching dead streaking past right in front of the lens
+    r=random.Random(12)
+    for i in range(3):
+        x=(i*9.+3-s)%27-10;q=c.pr((x,-.2,-7.4))
+        if q[2]>1 and -900<q[0]<W+900:dead3(f,q[0],q[1],c.k/q[2],i+31,'reach',i%2==0,'#8a9aff','#100c28',ph=i*.3)
+    for z,n,L,h,col,bl in((-8.3,26,16.,.75,'#0c0826',7),(-9.4,20,10.,.72,'#060414',15)):
+        P=skia.Paint(Color4f=rgb(col),AntiAlias=True,MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,bl));k=c.k/(c.view((c.p[0],0,z))[2] or 1);p=skia.Path()
+        for i in range(n):
+            x=(i*L/n+r.random()*.4-s*(1 if z<-9 else 1))%L-L*.35+1.5;q=c.pr((x,-.3,z));k=c.k/max(.6,q[2]);b=i%5==0;w=(.75 if b else .32)*k;hh=h*(1.25 if b else 1)*r.uniform(.7,1.15)*k
+            if b:p.addPath(blob([(q[0]-w,q[1]+200),(q[0]-w*.9,q[1]-hh*.5),(q[0]-w*.3,q[1]-hh),(q[0]+w*.4,q[1]-hh*.9),(q[0]+w,q[1]-hh*.35),(q[0]+w,q[1]+200)]))
+            else:
+                for j in range(7):a=q[0]+w*(j/3.-1);t_=a-hh*.35-r.uniform(0,.15)*k;p.addPath(poly([(a-.035*k,q[1]+60),(t_,q[1]-hh*r.uniform(.65,1.1)),(a+.035*k,q[1]+60)]))
+        f.c.drawPath(p,P);f.e.drawPath(p,pt('#000000'));f.c.drawRect(skia.Rect.MakeLTRB(0,c.pr((c.p[0]-3,-.25,z))[1]-10,W,H),P) if z<-9 else None
+    x=(5.-s)%14-7;q=c.pr((x,-.3,-8.8));k=c.k/max(.6,q[2])
+    if q[2]>.8:P=skia.Paint(Color4f=rgb('#0a0722'),MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,14));f.c.drawRect(skia.Rect.MakeLTRB(q[0]-.09*k,q[1]-1.9*k,q[0]+.09*k,q[1]+90),P);f.c.drawRect(skia.Rect.MakeLTRB(q[0]-.38*k,q[1]-1.75*k,q[0]+.38*k,q[1]-1.35*k),P)
 def run(f,t,d,K):
-    s=16*t+4;sh=shake(t,.02);back(f,_moonsky,'moonsky');u=t/max(d,.1);c=Cam((9.5-2*u,2.3+sh[1],-13.5),(-4.6+sh[0],3.4,1),64,cy=1290);S=Space(f,c,sun=(.55,.7,-.5),fog=('#3a2a78',18,75),dark=.5);S.ground('#33246a','#1c1244',near='#0c0820');T=heading(1.5,0,0,0)
+    s=16*t+4;sh=shake(t,.02);back(f,_moonsky,'moonsky');u=t/max(d,.1);c=Cam((8.4-2*u,1.5+sh[1],-11.8),(-3.7+sh[0],3.0,1),65,cy=1330);S=Space(f,c,sun=(.55,.7,-.5),fog=('#3a2a78',18,75),dark=.5);S.ground('#33246a','#1c1244',near='#0c0820');T=heading(1.5,0,0,0)
     rail(S,T,-34,16,s%.62,tie='#33264a',col='#b8b0e8');train3d(S,T,1,wheel=s);r=random.Random(4)
     for i in range(26):L=78;x=(r.uniform(0,L)-s)%L-50;S.pine(x,r.choice((6,9,13,18))+r.random()*3,r.uniform(14,21),cols=('#30266e','#120e34'),seed=i)
-    for i in range(5):L=34;x=(i*6.8+r.random()*3-s)%L-16;S.pine(x,-6.2-r.random()*1.5,r.uniform(1.4,2.6),-.2,('#0e0a28','#05040f'),i+60)
     for i in range(6):L=46;x=(i*7.7+r.random()*4-s)%L-26;S.stand((x,-.1,3.4+r.random()*1.5),lambda f,X,Y,k,i=i:dead(f,X,Y,k,i+3,'reach',i%2,'#8a9aff','#141030'))
     sm=c.pr(T(-2.1,4.4,0));k=c.k/sm[2]/200;S.add(sm[2]+.3,lambda:puff(f,sm[0],sm[1],t+3,20,1.3,-900*k,-430*k,40*k,230*k,'#3a3478','#b8a8e0',.6));w=c.pr(T(-2.2,.4,-1.4));S.add(w[2]-1.5,lambda:puff(f,w[0],w[1],t+3,14,.7,-520*k,-40*k,16*k,110*k,'#8a86c0','#e0d8ff',.45,3))
-    S.draw();p=c.pr(T(-1.1,3.26,0));beam(f,p[0],p[1],p[0]+900,p[1]+60,p[0]+900,p[1]+420,'#ffe9a0',.6);r=random.Random(int(t*24))
+    S.draw();p=c.pr(T(-1.1,3.26,0));beam(f,p[0],p[1],p[0]+900,p[1]+60,p[0]+900,p[1]+420,'#ffe9a0',.6);nearby(f,c,s);r=random.Random(int(t*24))
     for _ in range(16):y=r.uniform(1150,2700);x=r.uniform(-200,W);[q.drawLine(x,y,x+r.uniform(160,520),y+4,ln('#c8c0ff',r.uniform(2,5),a)) for q,a in((f.c,.22),(f.e,.05))]
 # ------------------------------------------------------------ exploded
 def _grid(f):TR.grid(f)
@@ -257,41 +274,43 @@ def supplies(f,t,d,K):
         lab(tc_,'COAL','40 miles left',80,850,g(-11.6,2.08,-1.35),end='r',col='#ffb03a',size=74);lab(tw,'WATER','a quarter tank',790,1640,g(-9.2,1.2,-1.35),end='l',up=True,size=74);u=ss(1.0,1.4,t);u>.5 and text(f,'3 miles behind us',90,1790,62,'#ffc0b0','l',glow='#80201a');f.c.restore();f.e.restore();f.restore()
 # ------------------------------------------------------------ the wheels, close: braking (brake) and pulling away (wheels)
 def _low(f):grad(f,((0,'#0a0828'),(.3,'#221a58'),(.55,'#4a2c74'),(.7,'#6a3a70')));PL.stars(f,60,700,9)
-def close(f,t,trav,spin,cam,look,fov,fx,warm='#5a3a68',sh=.01,seed=0):
-    back(f,_low,'low');q=shake(t,sh);c=Cam((cam[0],cam[1]+q[1],cam[2]),(look[0]+q[0],look[1]+q[1],look[2]),fov,cy=1130);S=Space(f,c,sun=(.55,.6,-.7),fog=('#2a1c50',9,45),dark=.5);S.ground(warm,'#2c1c44',near='#0c0818');T=heading(0,0,0,0)
+def close(f,t,trav,spin,cam,look,fov,fx,warm='#5a3a68',sh=.01,seed=0,l0=-26,l1=4):
+    back(f,_low,'low');q=shake(t,sh);c=Cam((cam[0],cam[1]+q[1],cam[2]),(look[0]+q[0],look[1]+q[1],look[2]),fov,cy=1340);S=Space(f,c,sun=(.55,.6,-.7),fog=('#2a1c50',9,45),dark=.5);S.ground(warm,'#2c1c44',near='#0c0818');T=heading(0,0,0,0)
     r=random.Random(3)
     for i in range(12):L=60;x=(i*5+r.random()*3-trav)%L-34;S.pine(x,7+r.random()*8,r.uniform(12,18),cols=('#2a2060','#0e0a28'),seed=i)
-    P=[c.scr(z) for z in clip([c.view(p) for p in((-40,-.2,-2.6),(9,-.2,-2.6),(9,-.2,2.4),(-40,-.2,2.4))],.3)];wash(f,poly(P),((0,'#4a3058'),(1,'#1c1230')),0,1200,0,2700,blur=14)
+    P=[c.scr(z) for z in clip([c.view(p) for p in((-40,-.2,-3.4),(30,-.2,-3.4),(30,-.2,2.4),(-40,-.2,2.4))],.3)];wash(f,poly(P),((0,'#4a3058'),(1,'#1c1230')),0,1200,0,2700,blur=14)
     for i in range(150):
         L=16;x=(r.uniform(0,L)-trav)%L-11;z=r.uniform(-2.7,-.9);p=c.pr((x,-.17,z))
         if p[2]>.5:w=.05*c.k/p[2]*r.uniform(.5,1.2);f.c.drawPath(oval(p[0],p[1],w,w*.55),pt(r.choice(('#7a5470','#241638','#9a6c78')),.7))
-    rail(S,T,-26,4,trav%.62,tie='#3a2646',col='#e0d0f0');train3d(S,T,0,wheel=spin);S.draw();fx(c,T)
+    rail(S,T,l0,l1,trav%.62,tie='#3a2646',col='#e0d0f0');train3d(S,T,0,wheel=spin,lamp=cam[0]>-3);S.draw();fx(c,T)
 def brake(f,t,d,K):
     a=K('g4',5);v0,v1=11.,2.2;b=1.5;u=max(0,t-a);D=v0*t if t<a else v0*a+(v0*u-(v0-v1)*u*u/(2*b) if u<b else (v0+v1)/2*b+v1*(u-b));on=ss(a,a+.12,t)*(1-ss(a+b-.1,a+b+.5,t))
     def fx(c,T):
         if on>0:
             for l,s in((-3.5,1),(-4.95,2),(-6.4,3)):p=c.pr(T(l-.05,.02,-.8));k=c.k/p[2]/420;air(f,p[0],p[1],240*k,'#ffb050',.6*on,light=.8);sparks(f,p[0],p[1],t+s,120*on,1.1*k,(-3.05,-2.2),1100,s)
         p=c.pr(T(-2.2,.5,-1.3));k=c.k/p[2]/420;puff(f,p[0],p[1],t+3,8,1.0,-420*k,-160*k,40*k,260*k,'#5a5080','#d8c8e8',.45)
-    m=ss(0,d,t);close(f,t,D,D,lp((-.5,.75,-4.4),(-1.3,.62,-3.7),m),(-4.9,1.15,-.6),64,fx,sh=.012+.03*on)
+    m=ss(0,d,t);close(f,t,D,D,lp((-1.5,.52,-3.1),(-2.2,.42,-2.7),m),(-4.9,.95,-.6),62,fx,sh=.012+.03*on)
 def wheels(f,t,d,K):
     a=K('l3',7);sl=9*(t if t<a else a)*(1 if t<a else 1);u=max(0,t-a);tr=.10*min(t,a)+(1.2*u+2.6*u*u);sp=.10*min(t,a)+8.5*min(t,a)-1.1*math.sin(min(t,a)*4)+(1.2*u+2.6*u*u);rel=ss(a,a+.25,t)
     def fx(c,T):
         for l,s in((-3.5,1),(-4.95,2),(-6.4,3)):
             p=c.pr(T(l,.02,-.8));k=c.k/p[2]/420
             if t<a+.1:air(f,p[0],p[1],200*k,'#ffb050',.5,light=.6);sparks(f,p[0],p[1],t+s,80,k,(-3.0,-2.3),800,s)
-        p=c.pr(T(-1.9,.6,-1.35));k=c.k/p[2]/420;puff(f,p[0],p[1],t+3,10+8*rel,1.1,(260+300*rel)*k,-260*k,50*k,(260+200*rel)*k,'#6a6090','#f0e4f4',.55+.15*rel)
-        if rel>0:p=c.pr(T(-4.0,.3,-1.6));puff(f,p[0],p[1],u,14,1.2,-500*k,-420*k,60*k,420*k,'#6a6090','#f4e8f4',.5*(1-ss(.8,1.8,u)),9)
-    m=ss(a,d,t);close(f,t,tr,sp,lp((-1.2,.62,-3.7),(1.4,1.15,-6.6),m),lp((-4.9,1.15,-.6),(-4.8,1.75,-.4),m),lerp(62,66,m),fx,sh=.02+.012*rel)
+        p=c.pr(T(-2.2,.6,-1.45));k=max(.9,c.k/p[2]/300);puff(f,p[0],p[1],t+3,12+8*rel,1.2,(330+260*rel)*k,-330*k,70*k,(330+260*rel)*k,'#6a6090','#f0e4f4',.55+.15*rel)
+        if rel>0:p=c.pr(T(-5.0,.3,-1.5));puff(f,p[0],p[1],u,16,1.3,620*k,-260*k,80*k,560*k,'#6a6090','#f4e8f4',.5*(1-ss(.8,1.8,u)),9)
+    m=ss(a,d,t);close(f,t,tr,sp,lp((-8.7,.48,-2.15),(-10.4,1.0,-2.9),m),lp((-3.,1.05,-.95),(-2.,1.75,-.9),m),lerp(64,68,m),fx,sh=.02+.012*rel)
 # ------------------------------------------------------------ on the roof
 def _yard(f):grad(f,((0,'#06051c'),(.3,'#1a1248'),(.5,'#4a2068'),(.6,'#a03860')));PL.stars(f,140,900,12);moon(f,640,560,190,'#ffd9b0');PL.cloud(f,900,760,800,'#3a2464','#c86a80',6);ridge(f,1330,60,('#2c1c54','#4a2454'),8,depth=80)
 def roof(f,t,d,K):
-    hk=[K('l1',4),K('l1',4)+.42];sh=shake(t,.02+.05*max([math.exp(-7*(t-h)) for h in hk if t>=h] or [0]));tt=two(t);c=Cam((.55+sh[0],5.25+sh[1],-12.3),(.0,4.45,-18),58-6*t/max(d,.1),cy=1180);back(f,_yard,'yardsky');S=Space(f,c,sun=(.2,.6,-.8),fog=('#5a2458',10,60),dark=.5);S.ground('#4a2458','#24143e',near='#0c0818');T=heading(0,0,0,90)
+    hk=[K('l1',4),K('l1',4)+.42];sh=shake(t,.02+.05*max([math.exp(-7*(t-h)) for h in hk if t>=h] or [0]));tt=two(t);c=Cam((.25+sh[0],5.3+sh[1],-10.75),(.0,4.45,-17),58-6*t/max(d,.1),cy=1180);back(f,_yard,'yardsky');S=Space(f,c,sun=(.2,.6,-.8),fog=('#5a2458',10,60),dark=.5);S.ground('#4a2458','#24143e',near='#0c0818');T=heading(0,0,0,90)
     r=random.Random(6)
     for i in range(16):S.pine((-1)**i*(7+r.random()*14),-24-r.random()*22,r.uniform(13,20),cols=('#33205a','#120c2c'),seed=i)
     for a,b in(((-9,0,-30),(-5,4.6,-20)),((5,0,-36),(10,5.4,-26))):S.box(a,b,'#3a2650');S.box((a[0]-.3,b[1],a[2]-.3),(b[0]+.3,b[1]+.3,b[2]+.3),'#2a1a3c')
     for i in range(16):x=(-1)**i*(2.4+r.random()*3.5);S.stand((x,-.1,-15-r.random()*15),lambda f,X,Y,k,i=i:dead(f,X,Y,k,i+60,'reach',i%2==0,'#ff9a7a','#1a1030'))
     train3d(S,T,1,parts=('tender','car'),wheel=0,coal=1.);[S.box((-.32,3.82,z-.9),(.32,3.88,z+.85),'#6a4a58',d=dist(S,(0,3.85,z))-.5) for z in np.arange(-24.5,-13.8,1.9)]
     for i,(x,z,v,p) in enumerate(((-.55,-20.0,1.5,'reach'),(.62,-22.6,1.7,'reach'),(-.1,-24.4,1.2,'walk'))):z+=v*tt;S.stand((x+.07*math.sin(tt*9+i),3.83+.05*abs(math.sin(tt*8+i)),z),lambda f,X,Y,k,i=i,p=p:(f.save(),f.move(X,Y,1,6*math.sin(tt*8+i)),dead3(f,0,0,k,i+70,p,i%2==0,'#ffb080','#20142e',ph=tt*1.3+i*.4),f.restore()),d=-6)
-    for i in range(3):
-        x=(-1.35,1.4,-1.3)[i];z=(-16.4,-18.5,-21)[i];y=lerp(2.9,3.55,ss(i*.3,1.0+i*.3,t));S.stand((x*1.12,y-.9,z),lambda f,X,Y,k,i=i:dead(f,X,Y,k,i+80,'climb',i%2,'#ffb080','#20142e'),d=14)
+    for i,(x,z,u,v) in enumerate(((-.62,-13.25,2.0,2.3),(.72,-13.2,1.75,1.98),(.12,-13.3,1.62,1.9))):      # hands over the front edge; one of them is nearly up
+        S.stand((x+.03*math.sin(tt*11+i),lerp(u,v,ss(i*.35,1.1+i*.35,tt))+.03*math.sin(tt*9+i),z),lambda f,X,Y,k,i=i:dead3(f,X,Y,k,83+i,'climb',i%2==0,'#ffb080','#20142e'),d=-8)
+    for i in range(6):
+        x=(-1.38,1.4)[i%2];z=-15.3-i*1.15;y=lerp(2.9,3.6,ss(i*.15,.8+i*.15,tt));S.stand((x*1.12,y-.9,z),lambda f,X,Y,k,i=i:dead(f,X,Y,k,i+80,'climb',i%2,'#ffb080','#20142e'),d=14)
     S.draw()
