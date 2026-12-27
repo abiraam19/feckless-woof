@@ -1,15 +1,24 @@
-import json,os,script as M
-H=os.path.dirname(os.path.abspath(__file__));GAP=dict(p01=.8,p02=.9,p03=1.1,p04=1.,p05=.9,p06=1.4,p07=1.1,p08=1.1,p09=1.,p10=.9,p11=1.,p12=1.6)
-t=.12;L=[];seg=[];mock=[]
+"""Cleans each voice clip (keeps every word's full ending, tightens odd silences inside sentences) into dub2/, then times the film."""
+import json,os,numpy as np,soundfile as sf,script as M
+from scipy.ndimage import uniform_filter1d as uf
+H=os.path.dirname(os.path.abspath(__file__));os.makedirs(H+'/dub2',exist_ok=True)
+GAP=dict(p01=.5,p02=.5,p03=.55,p04=.55,p05=.55,p06=.75,p07=.65,p08=.55,p09=.5,p10=.5,p11=.6,p12=1.9)
+KEEP=.30;t=.12;L=[];seg=[]
 for pid,ref,_,ls in M.PASS:
-    f=f'{H}/dub/{pid}.json';txt=ls[0][1]
-    if os.path.exists(f):W=json.load(open(f))['words']
-    else:mock.append(pid);ws=txt.split();W=[(w,.05+i*.36,.05+i*.36+.3) for i,w in enumerate(ws)]
-    M_=[]
-    for w in W:
-        if w[0][0]==',':M_[-1]=[M_[-1][0]+w[0],M_[-1][1],w[2]]
-        else:M_.append(list(w))
-    W=M_
-    s=max(0,W[0][1]-.06);e=W[-1][2]+.12;at=t
-    seg.append(dict(p=pid,s=s,e=e,at=at));L.append(dict(id=ls[0][0],text=' '.join(w[0] for w in W),a=round(at,3),b=round(at+W[-1][2]-s,3),w=[round(at+w[1]-s,3) for w in W],e=[round(at+w[2]-s,3) for w in W],t=[w[0] for w in W]));t=at+W[-1][2]-s+GAP[pid]
-json.dump(dict(dur=round(t,2),seg=seg,lines=L),open(H+'/timeline.json','w'));print('dur',round(t,2),'mock',mock)
+    W=[]
+    for w in json.load(open(f'{H}/dub/{pid}.json'))['words']:
+        if w[0][0]==',':W[-1]=[W[-1][0]+w[0],W[-1][1],w[2]]
+        else:W.append(list(w))
+    x,sr=sf.read(f'{H}/dub/{pid}.wav');e=np.sqrt(uf(x**2,int(.02*sr)).clip(0));q=e<np.percentile(e,95)*.04;on=np.flatnonzero(~q);a0=max(0,on[0]-int(.03*sr));z0=min(len(x),on[-1]+int(.16*sr))
+    d=np.flatnonzero(np.diff(np.r_[0,q.astype(int),0]));cuts=[]
+    for a,b in zip(d[::2],d[1::2]):
+        if a>on[0] and b<on[-1] and (b-a)/sr>KEEP+.05:m=(a+b)//2;h=int(((b-a)/sr-KEEP)/2*sr);cuts.append((m-h,m+h))
+    out=[];p=a0;f=int(.008*sr)
+    for a,b in cuts+[(z0,z0)]:
+        y=x[p:a].copy()
+        if out:y[:f]*=np.linspace(0,1,f)
+        y[-f:]*=np.linspace(1,0,f);out.append(y);p=b
+    y=np.concatenate(out);k=int(.09*sr);y[-k:]*=np.linspace(1,0,k)**1.5;sf.write(f'{H}/dub2/{pid}.wav',y,sr)
+    mp=lambda s:max(0,(min(s*sr,z0)-a0-sum(min(max(s*sr-a,0),b-a) for a,b in cuts))/sr);W=[(w[0],mp(w[1]),mp(w[2])) for w in W];dur=len(y)/sr
+    seg.append(dict(p=pid,s=0,e=dur,at=t));L.append(dict(id=ls[0][0],text=' '.join(w[0] for w in W),a=round(t,3),b=round(t+dur-.1,3),w=[round(t+w[1],3) for w in W],e=[round(t+w[2],3) for w in W],t=[w[0] for w in W]));t+=dur-.1+GAP[pid]
+json.dump(dict(dur=round(t,2),seg=seg,lines=L),open(H+'/timeline.json','w'));print('dur',round(t,2))

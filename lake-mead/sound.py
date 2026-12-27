@@ -31,6 +31,21 @@ def groove(a,z,db,roots=(33,33,36,31),full=1,cl=1,bs=1):
         x+=BT/2;n+=1
 def imp(at,db=-9,k=.8):thud(at,db,1.6,120,34);clack(at,db-5,420);hit(at,k)
 def bed(a,z,db,r=(33,40,45,48)):pad(a,z,db,r,900,.4,.4)
+# one unbroken music track under the whole film; scenes only change its level, slowly
+_groove=groove;_pad=pad
+def groove(*a,**k):pass
+def bed(*a,**k):pass
+def cut(*a,**k):pass
+_air,_dread,_strings,_buzz=air,dread,strings,buzz
+def air(a,z,db,lo=45,hi=420,fi=.3,fo=.04,*r):_air(a,min(D,z+.35),db,lo,hi,fi,max(fo,.5),*r)
+def dread(a,z,db,h=46,fi=1.5,fo=.05):_dread(a,min(D,z+.4),db,h,fi,.7)
+def strings(a,z,db,ms,fi=.5,fo=.35,*r):_strings(a,min(D,z+.4),db,ms,fi,.7,*r)
+def buzz(a,z,db,h=120,fi=.1,fo=.02):_buzz(a,z+.3,db,h,fi,.5)
+_groove(0,D-1.3,-14,(33,33,36,31))
+for i in range(int(D/4)+1):
+    r={33:(33,45,52,57,60),36:(36,43,52,55,60),31:(31,43,50,55,59)}[(33,33,36,31)[i%4]];_pad(max(0,i*4-.5),min(D,i*4+4.5),-19.5,r,950,.9,.9)
+thud(D-1.25,-13,1.2,90,33);tine(69,D-1.25,-17);tine(76,D-1.2,-20)
+LV=dict(hook=.85,west=.85,turb=1.,two=.6,rise=.95,cross=.9,snow=.75)
 # hook
 g=W('a','gone');thud(.02,-7,2.2);braam(.03,-10,24,2.6);hit(.03,.7);swell(.3,g-.03,-13,36);wind(0,g,-24);[heart(x,-15) for x in np.arange(.5,g-.4,.8)];suck(g,.6,-12);scare(g,-12,1.2);imp(g+.02,-5,1.);braam(g,-8,21,2.);cut(E('a')+.12,S('map')[0]-.02)
 # map
@@ -71,4 +86,8 @@ slide(nw+.6,(64,67,69,72),2.,-16)
 a,z=S('cross');c=W('k','crosses');p=W('k','april');whoosh(a-.2,.5,-13);dread(a,z,-17,33,.6);strings(a,z,-20,(45,52,53,57),.8,.1,2000,.5,2.);[tick(x,-17,1700) for x in np.arange(a,p,.25)];[heart(x,-13) for x in np.arange(a+.2,p-.2,.7)];swell(c-.6,p,-14,38);imp(c,-9,.5);imp(p,-5,1.);braam(p,-9,20,2.);cut(E('k')+.3,S('snow')[0]+.05)
 a,z=S('snow');b=W('l','bet');wind(a+.05,z,-21);heart(a+.3,-13);heart(a+1.1,-13);[tine(m,b+i*.16,-14,p=.3) for i,m in enumerate((88,84,81))];tine(93,first('l','snow'),-12);thud(first('l','snow'),-10);slide(E('l')-.1,(57,56,52),1.2,-17);swell(z-.9,z,-13,38)
 print('placed',round(time.time()-t00),'s')
-B_=LT[LT.index('# ================= voices'):].replace("/tmp/lt-","/tmp/lm-");exec(B_)
+tl=np.arange(len(B['mus']))/SR;lvl=np.interp(tl,[v for n,(a,b) in SH.items() for v in(a+.01,b-.01)],[LV.get(n,1.) for n in SH for _ in(0,1)]);B['mus']*=(uniform_filter1d(lvl,int(.9*SR))*np.interp(tl,[0,.05,D-1.1,D-.05],[0,1,1,0]))[:,None]
+B_=LT[LT.index('# ================= voices'):].replace("/tmp/lt-","/tmp/lm-");
+for o,n in(("/dub/","/dub2/"),("duck(M,.20,.60)",".8*duck(M,.20,.55)"),("TGT=6.5","TGT=8.2"),("np.clip(sp,0,1),6000","np.clip(sp,0,1),24000"),("G,int(.12*SR)","G,int(.7*SR)"),(",.12,1.8)",",.36,1.1)")):assert o in B_,o;B_=B_.replace(o,n)
+exec(B_)
+w=np.array([20*np.log10(np.sqrt((X[int(a*SR):int((a+.25)*SR)]**2).mean())+1e-9) for a in np.arange(0,D-1.6,.05)]);print('music and effects bed: quietest quarter second',round(w.min(),1),'at',round(w.argmin()*.05,2),'median',round(np.median(w),1),'per 2 s:',[round(float(np.median(w[i:i+40]))) for i in range(0,len(w),40)],'quarter seconds under -25:',int((w<-25).sum()))
