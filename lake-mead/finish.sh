@@ -5,4 +5,4 @@ ffmpeg -hide_banner -nostats -i out/lake-mead-reel-4k.mp4 -vf "scale=270:-2,blac
 ffmpeg -y -v error -i out/lake-mead-reel-4k.mp4 -vf "fps=1/2.7,scale=216:-2,tile=8x4" -frames:v 1 out/final.jpg
 /tmp/claude-0/s/114017275567/scratchpad/tvenv/bin/python -c "
 from faster_whisper import WhisperModel
-print(' '.join(s.text for s in WhisperModel('small.en',compute_type='int8').transcribe('out/lake-mead-reel-4k.mp4')[0]))"
+print(' '.join(s.text for s in WhisperModel('small.en',compute_type='int8').transcribe(__import__('librosa').load('out/mix.wav',sr=16000)[0])[0]))"
