@@ -15,11 +15,12 @@ def mos(x,sr):
 m=VoxCPM.from_pretrained(md,load_denoiser=False,optimize=False);sr=m.tts_model.sample_rate;out=f'{HERE}/dub';os.makedirs(out,exist_ok=True);print('ready',flush=True)
 P=list(enumerate(script.PASS))
 if way=='rev':P=P[::-1]
+if way not in('fwd','rev'):P=[p for w in way.split(',') for p in P if p[1][0]==w]
 for n,(pid,ref,style,L) in P:
     if os.path.exists(f'{out}/{pid}.json') or (way=='rev' and os.path.exists(f'{HERE}/farm/STOP')):continue
     text=' '.join(l[1] for l in L);want=nrm(text);best=None
     for k in range(3):
-        if best and best[0]>3.3:break
+        if best and best[0]>3.1:break
         torch.manual_seed(1000+n*10+k);t0=time.time();x=np.asarray(m.generate(text=f'({style}){text}',reference_wav_path=f'{HERE}/../voices/{ref}',cfg_value=2.0,inference_timesteps=10),np.float32)
         x,_=librosa.effects.trim(x,top_db=45,frame_length=2048,hop_length=512);x=np.concatenate([np.zeros(1200,np.float32),x,np.zeros(4800,np.float32)])
         sg,_=asr.transcribe(librosa.resample(x,orig_sr=sr,target_sr=16000),word_timestamps=True,beam_size=3,language='en');W=[(v.word.strip(),round(v.start,3),round(v.end,3)) for y in sg for v in y.words]
