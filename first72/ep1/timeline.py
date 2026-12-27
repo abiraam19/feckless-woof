@@ -2,9 +2,10 @@
 import json,os,numpy as np,soundfile as sf,script as M
 from scipy.ndimage import uniform_filter1d as uf
 H=os.path.dirname(os.path.abspath(__file__));os.makedirs(H+'/dub2',exist_ok=True)
-GAP=dict(p01=.5,p02=.5,p03=.55,p04=.7,p05=1.0,p06=.55,p07=.6,p08=1.1,p09=.75,p10=.75,p11=3.3)
-FIX={}
-KEEP=.42;t=.12;L=[];seg=[]
+GAP=dict(p01=.6,p02=.65,p03=.65,p04=.9,p05=1.9,p06=.7,p07=.8,p08=1.5,p09=.85,p10=1.,p11=4.)
+FIX=dict(p02=[('Our','Hour')],p03=[('nurse,','nurse.'),('night,','night.'),('fever,','fever.'),('gray','grey')],p04=[('2.14,','2:14,')],p05=[('2.19,','2:19...')],p07=[('tap,','tap.'),('bathtub,','Bathtub.'),('sink,','Sink.'),('pots,','Pots.')],p09=[('in','In'),('closet.','closet,'),('Her','her')])
+HOLD=dict(p01=.6,p02=.62,p03=.55,p04=.62,p05=.95,p06=.55,p07=.4,p08=.75,p09=.62,p10=.7,p11=.8)      # breathing room between sentences
+KEEP=1.0;t=.12;L=[];seg=[]
 for pid,ref,_,ls in M.PASS:
     W=[]
     for w in json.load(open(f'{H}/dub/{pid}.json'))['words']:
@@ -13,7 +14,18 @@ for pid,ref,_,ls in M.PASS:
     for i,w in enumerate(W):
         for a,b in FIX.get(pid,[]):
             if w[0]==a and (a!='it' or i==1):w[0]=b
-    x,sr=sf.read(f'{H}/dub/{pid}.wav');e=np.sqrt(uf(x**2,int(.02*sr)).clip(0));q=e<np.percentile(e,95)*.04;on=np.flatnonzero(~q);a0=max(0,on[0]-int(.03*sr));z0=min(len(x),on[-1]+int(.16*sr))
+    x,sr=sf.read(f'{H}/dub/{pid}.wav');
+    for a,b in reversed(list(zip(W,W[1:]))):
+        if a[0][-1] in '.!,' and (a[0][-1]!=',' or b[1]-a[2]>.2):
+            c=int(a[2]*sr);z=max(c+int(.05*sr),int(b[1]*sr)+int(.06*sr));p=np.sqrt(uf(x[c-int(.04*sr):z]**2,int(.03*sr)).clip(0));m=c-int(.04*sr)+int(p.argmin())
+            if p.min()>.03*np.abs(x).max():continue
+            g=np.flatnonzero(p<.05*np.abs(x).max());n=int(max(0,HOLD[pid]*(1 if a[0][-1]!=',' else .7)-len(g)/sr)*sr)
+            if n>0:
+                th=b[1]-1e-6
+                f=int(.01*sr);y1=x[:m].copy();y2=x[m:].copy();y1[-f:]*=np.linspace(1,0,f);y2[:f]*=np.linspace(0,1,f);x=np.concatenate([y1,np.zeros(n),y2])
+                for w in W:
+                    if w[1]>=th:w[1]+=n/sr;w[2]+=n/sr
+    e=np.sqrt(uf(x**2,int(.02*sr)).clip(0));q=e<np.percentile(e,95)*.04;on=np.flatnonzero(~q);a0=max(0,on[0]-int(.03*sr));z0=min(len(x),on[-1]+int(.16*sr))
     d=np.flatnonzero(np.diff(np.r_[0,q.astype(int),0]));cuts=[]
     for a,b in zip(d[::2],d[1::2]):
         if a>on[0] and b<on[-1] and (b-a)/sr>KEEP+.05:m=(a+b)//2;h=int(((b-a)/sr-KEEP)/2*sr);cuts.append((m-h,m+h))

@@ -38,7 +38,7 @@ while x<END-.5:
     if not calm(x):heart(x,-15+3*x/D)
     x+=.62 if T('f')-.2<x<C['be'] else (.7 if x>T('j') else 1.3)
 x=T('f')-.1;i=0      # the chase: low strings and drums until the water
-while x<C['be']:bass((33,33,36,33,38,33,36,40)[i%8],x,-14,.2);(i%4==0) and drum(x,-12);(i%2==1) and put(hat(),x,-24,'mus',.2);x+=.25;i+=1
+while x<C['be']:bass((33,33,36,33,38,33,36,40)[i%8],x,-17,.2);(i%4==0) and drum(x,-15);(i%2==1) and put(hat(),x,-24,'mus',.2);x+=.25;i+=1
 swarm(C['pu'],C['mv'],-24,(64,65,66,71),.6,1.4,.05);choir(T('h'),T('i')+.4,-22,(45,52,57,60),1,1.2);swarm(T('k')-.4,C['END']-.1,-22,(64,65,71,72,78),1.2,1.,.1)
 # ================= the film, sound by sound
 def tone(a,d,f,db):t=tt(d);put(np.sin(pi2*f*t)*env(d,.004,.02),a,db,'room')
@@ -52,14 +52,14 @@ a=ST[1];static(a-.1,a+.55,-13);clack(a,-13,900);static(a+.5,ST[2],-29)
 a=ST[2];air(a,ST[3],-17,60,260,.1,.1);[cough(C['co']+.15+i*.9,-10+i,.15) for i in range(2) if C['co']+.15+i*.9<ST[3]-.3];tine(84,a+.2,-22)
 a=ST[3];[cough(a+.1+i*.42,-15-(i%3)*2,(-1)**i*.6) for i in range(max(3,int((ST[4]-a)/.42)-1))];tone(a+.3,.35,880,-24);tone(a+.68,.45,700,-24)
 a=ST[4];[step(a+.1+i*.42,-17,0,False) for i in range(int((ST[5]-a)/.42))];buzz(a,ST[5],-33,120)
-a=ST[5];[tick(a+i/9,-14,1200+i*70,-.5+i*.1) for i in range(11)];thud(a+1.15,-10)
+a=ST[5];[tick(a+i/13,-14,1200+i*70,-.5+i*.1) for i in range(11)];thud(a+.85,-10)
 a=ST[6];swell(a,ST[7],-15);tone(a+.55,.12,1900,-17);tone(a+.72,.12,1900,-17);thud(a,-12,.7)
 a=ST[7];suck(a+.2,.4,-15);metal(a+.2,1.3,-17,622);thud(a+.18,-9,1.6)
 a=ST[8];s_=W('d','stopped');[tone(a+.15+i*.62,.1,980,-15) for i in range(int((s_-.45-a)/.62)+1)];tone(s_-.25,ST[9]-s_+.3,980,-20)
 a=ST[9];[put(nz(.12,2500,8000)*env(.12,.02,.05),a+.18+i*.17,-17,'room',.2) for i in range(6)]
 a=ST[10];whoosh(a+.05,1.1,-14,900,7000);breath(a+1.2,.8,-21)
 a=ST[11];buzz(a,ST[12],-29,120,.05,.05);heart(a+.7,-10);m_=C['mv'];suck(m_-.05,.6,-9);scare(m_-.05,-6,2.4);whoosh(m_-.05,.5,-10,900,7000);moan(m_+.2,1.2,-13,80);creak(m_-.1,.8,-12,20,80)
-a=ST[12];bang(a,-7);[step(a+.05+i*.2,-10,(-1)**i*.3,False) for i in range(max(2,int((ST[13]-a)/.2)))];horde(a,ST[13]+.1,-14);[breath(a+.1+i*.4,.36,-18,bool(i%2)) for i in range(3)]
+a=ST[12];bang(a,-7);[step(a+.05+i*.2,-10,(-1)**i*.3,False) for i in range(max(2,int((ST[13]-a)/.2)))];horde(a,ST[13]+.1,-18);[breath(a+.1+i*.4,.36,-18,bool(i%2)) for i in range(3)]
 a=ST[13];growl(a+.1,1.3,-15);[tick(C['fi']+i*.23,-14,2600,(-1)**i*.5) for i in range(4)];[tine(88+i%3*2,C['fi']+.3+i*.16,-22,0,(-1)**i*.5) for i in range(5)]
 a=ST[14];bang(a+.02,-5);[(clack(a+.42+i*.28,-9,800-i*90,.2),thud(a+.44+i*.28,-14,.3,150,60)) for i in range(3)];[breath(a+.5+i*.55,.45,-19,bool(i%2)) for i in range(3)];[thud(a+1+i*.4,-14,.5) for i in range(2)]
 for i in (15,16,17,18):squeal(ST[i]-.05,.22,-22);run_(ST[i],ST[i+1],-15,(1,.7,1.1,1.4)[i-15]);whoosh(ST[i]-.12,.25,-15)
@@ -70,7 +70,7 @@ a=ST[22];metal(a+.1,2,-19,349);suck(C['ip']+.9,.5,-15);thud(C['ip']+.9,-10,1.8);
 a=ST[23];static(a,T('j'),-22);[breath(a+.3,.7,-20,False)]
 a=T('j');static(a-.15,a+.05,-14);static(a,T('k')-.1,-29);tine(64,C['gd']+.35,-17);braam(C['gd']+.2,-16,28,1.8)
 a=T('k');static(a-.15,a+.05,-14);static(a,C['END'],-28);growl(C['wn']-.1,1.4,-13,.4);horde(C['wn'],C['ma'],-16);swell(a,C['ma']-.12,-13)
-a=C['ma'];suck(a+.56,.5,-10);bang(a+.6,-3,.2);scare(a+.61,-4,2.2);put(nz(.7,2500,12000)*np.exp(-tt(.7)*7)*wob(.7,.2,1,60),a+.61,-10,'room',.3);braam(a+.62,-9,25,2.4)
+a=C['ma'];suck(a+.56,.5,-10);bang(a+.6,-8,.2);scare(a+.61,-7,2.2);put(nz(.7,2500,12000)*np.exp(-tt(.7)*7)*wob(.7,.2,1,60),a+.61,-16,'room',.3);braam(a+.62,-12,25,2.4)
 a=C['END']+.35;static(a-.05,a+.35,-12);thud(a,-8);static(a,END,-27);tick(a+.45,-11,900);thud(a+.95,-9)
 B_=LT[LT.index('# ================= voices'):].replace("/tmp/lt-","/tmp/f1-")
 for o_,n_ in(("/dub/","/dub2/"),("duck(M,.20,.60)",".8*duck(M,.20,.55)"),("TGT=6.5","TGT=8.2"),("np.clip(sp,0,1),6000","np.clip(sp,0,1),24000"),("G,int(.12*SR)","G,int(.7*SR)"),(",.12,1.8)",",.36,1.1)")):assert o_ in B_,o_;B_=B_.replace(o_,n_)
