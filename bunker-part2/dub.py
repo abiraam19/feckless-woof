@@ -18,8 +18,8 @@ for n,(pid,ids,style,text) in enumerate(PASS):
     if only and pid not in only:continue
     want=nrm(' '.join(T[i] for i in ids));best=None
     if os.path.exists(f'{out}/{pid}.json'):b=json.load(open(f'{out}/{pid}.json'));best=(b['score'],)
-    for k in range(takes+1):
-        if k>=takes and best and best[0]>-1:break
+    for k in range(takes+2):
+        if best and (best[0]>float(os.environ.get('GOOD','4.0')) or (k>=takes and best[0]>0)):break
         torch.manual_seed(1000+n*10+k+int(os.environ.get('SEED','0')));t0=time.time()
         if pid=='P11':x=m.generate(text=f'({RADIO}){text}',cfg_value=2.0,inference_timesteps=10)
         else:x=m.generate(text=f'({style}){text}',reference_wav_path=ref,cfg_value=2.0,inference_timesteps=10)

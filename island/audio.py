@@ -1,6 +1,5 @@
 """Voice, period music (one band per era) and sound effects, all synthesised, keyed to timeline.json."""
 import numpy as np,soundfile as sf,subprocess,json
-from concurrent.futures import ThreadPoolExecutor
 from scipy.signal import butter,sosfilt,fftconvolve
 J=json.load(open('timeline.json'));SR=48000;D=J['dur'];N=int(D*SR);T={x['id']:x['a'] for x in J['lines']};E={x['id']:x['b'] for x in J['lines']};W={x['id']:x['w'] for x in J['lines']};r=np.random.default_rng(7)
 wd=lambda i,n:W[i][min(n,len(W[i])-1)];tt=lambda d:np.arange(int(d*SR))/SR;sn=lambda h,t:np.sin(2*np.pi*h*t);hz=lambda m:440*2**((m-69)/12);saw=lambda h,t:(t*h)%1*2-1
@@ -10,11 +9,9 @@ def en(d,a,z):t=tt(d);return np.clip(np.minimum(t/a,(d-t)/z),0,1)
 mus=np.zeros((N,2));fx=np.zeros((N,2));vo=np.zeros(N)
 def add(b,x,at,g=1,p=0):
     i=max(0,int(at*SR));x=x[:max(0,N-i)];b[i:i+len(x),0]+=x*g*np.sqrt(1-p);b[i:i+len(x),1]+=x*g*np.sqrt(1+p)
-def voice(L):
-    pol='highpass=f=70,equalizer=f=160:t=q:w=1:g=2,equalizer=f=3600:t=q:w=1:g=3,acompressor=threshold=0.14:ratio=2.4:attack=6:release=120:makeup=1.5'
-    return L,np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f"vo/{L['id']}.wav",'-af',f"aresample=48000,rubberband=tempo={L['k']}:formant=preserved,{pol}",'-ac','1','-f','f32le','-'],capture_output=True,check=True).stdout,np.float32)
-for L,x in ThreadPoolExecutor(3).map(voice,J['lines']):
-    x=x/np.sqrt(np.mean(x[np.abs(x)>.02]**2))*.16;a=int(L['a']*SR);x=x[:N-a];vo[a:a+len(x)]+=np.tanh(x*1.6)/1.6
+for p in J['passages']:  # natural take: no pitch or speed changes, light polish only
+    x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f"{J['dir']}/{p['id']}.wav",'-af','aresample=48000,highpass=f=75,equalizer=f=4200:t=q:w=1:g=1.5,acompressor=threshold=0.12:ratio=2:attack=12:release=180:makeup=1.2','-ac','1','-f','f32le','-'],capture_output=True,check=True).stdout,np.float32)
+    x=x/np.sqrt(np.mean(x[np.abs(x)>.02]**2))*.15;x=np.where(np.abs(x)>.6,np.sign(x)*(.6+.35*np.tanh((np.abs(x)-.6)/.35)),x);q=int(p['at']*SR);x=x[:N-q];vo[q:q+len(x)]+=x
 # ---------- instruments
 def pluck(m,d=.9,b=.5,dec=5):t=tt(d);h=hz(m);return sum(sn(h*k,t)*b**(k-1)*np.exp(-t*(dec+k*1.6)) for k in range(1,7))*np.clip(t/.002,0,1)
 def flute(m,d,br=.12):t=tt(d);h=hz(m);v=h*t+.004*h*np.sin(2*np.pi*5.2*t)/5.2*np.clip(t*3,0,1);return (np.sin(2*np.pi*v)+.18*np.sin(4*np.pi*v)+br*nz(d,h,h*3))*en(d,.06,.1)

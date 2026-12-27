@@ -21,3 +21,20 @@ L=[("h1",.8,.35,"Ten thousand years. One tiny island. Ninety seconds!"),
 ("p2",.8,.6,"And yes. The goat made it."),
 ("z1",.9,.3,"So, which year would you live in? Tell me in the comments!"),
 ("z2",.8,1.0,"Follow for the next ten thousand.")]
+RADIO=""
+PASS=[
+("P1",["h1","h2","h3"],"playful, excited, grinning, hooking the listener, quick","Ten thousand years. One tiny island. Ninety seconds! Don't blink! This little campfire is about to become a megacity. Oh, and keep your eye on the goat."),
+("P2",["a1","a2"],"amused storyteller, then suddenly thrilled","Eight thousand BC. One family, one fire, and absolutely no plan. Then somebody drops a seed, and boom! Farming!"),
+("P3",["b1","b2"],"impressed, then comically horrified","Three thousand BC. Mud bricks, boats, and big ideas. Oh no. They invented taxes."),
+("P4",["c1","c2"],"grand and excited, then cheeky","The year one hundred. The Romans move in! Roads! Temples! Hot baths! Suddenly, everybody smells amazing."),
+("P5",["d1"],"slow, dramatic, then a sheepish little laugh","And then, it all falls apart. Oops."),
+("P6",["e1","e2"],"excited like a kid, then deadpan, then disappointed","The year twelve hundred. Castles! Knights! Dragons? No. Just knights. And the hot baths? Gone. Completely gone."),
+("P7",["f1"],"adventurous, full of wonder","Fifteen hundred. Big ships, bigger dreams, and the whole world sails into the harbor."),
+("P8",["g1"],"loud, energetic, then joking","Eighteen fifty. Full steam ahead! Trains, chimneys, and so much coughing."),
+("P9",["k1"],"hushed, amazed","Nineteen twenty-five. Somebody flips a switch, and the night disappears."),
+("P10",["m1"],"hyped, laughing at himself","Nineteen eighty-five! Neon lights, traffic jams, and truly terrible hair."),
+("P11",["n1"],"dry, a little sad","Today. Glass towers everywhere, and nobody is looking up."),
+("P12",["o1"],"hopeful, building to pure excitement","And tomorrow? The forest comes back, and the cars learn how to fly!"),
+("P13",["p1","p2"],"warm, touched, then a smile","Ten thousand years. Same island. Same sunset. And yes. The goat made it."),
+("P14",["z1","z2"],"friendly, curious, inviting","So, which year would you live in? Tell me in the comments! Follow for the next ten thousand."),
+]
