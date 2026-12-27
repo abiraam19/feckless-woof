@@ -1,14 +1,14 @@
 """Re-dub: records whole passages (not single lines) in one designed narrator voice, 2+ takes, keeps the best.
 usage: dub.py <model_dir> <ref.wav> <ref_text> <scorer.onnx> <out_dir> <takes> [passage ids]"""
 import sys,os,json,re,time,difflib
-os.environ.setdefault('HF_HUB_DISABLE_XET','1')
+os.environ.setdefault('HF_HUB_DISABLE_XET','1');os.environ.setdefault('OMP_WAIT_POLICY','PASSIVE');os.environ.setdefault('KMP_BLOCKTIME','0')
 import torch,numpy as np,soundfile as sf,librosa,onnxruntime as ort
 from faster_whisper import WhisperModel
 from voxcpm import VoxCPM
 from script import L,PASS,RADIO
 torch.set_num_threads(4);md,ref,rtext,scorer,out,takes=sys.argv[1:7];takes=int(takes);only=sys.argv[7].split(',') if len(sys.argv)>7 else None
 os.makedirs(out,exist_ok=True);T={l[0]:l[-1] for l in L}
-asr=WhisperModel('small.en',compute_type='int8',cpu_threads=4);S=ort.InferenceSession(scorer)
+asr=WhisperModel('small.en',compute_type='int8',cpu_threads=2);q=ort.SessionOptions();q.intra_op_num_threads=2;q.add_session_config_entry('session.intra_op.allow_spinning','0');S=ort.InferenceSession(scorer,q)
 NUM={'1':'one','2':'two','3':'three','4':'four','7':'seven','14':'fourteen','21':'twenty one','30':'thirty'}
 def nrm(s):return ' '.join(NUM.get(v,v) for v in re.sub(r'[^a-z0-9 ]','',s.lower().replace('-',' ').replace("it's",'its')).split()).split()
 def mos(x,sr):
