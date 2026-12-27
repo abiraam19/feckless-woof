@@ -72,7 +72,7 @@ for s in J['seg']:
             o=np.zeros(len(x)+w);h=w//2;win=np.hanning(w)
             for i in range(0,len(x)-w,h):c=int(i);q=x[c:c+w];z=np.interp(np.arange(w)*r,np.arange(w),q,right=0);o[i:i+w]+=z*win
             return o[:len(x)]
-        l=shift(x,.70);l2=shift(x,.985);l=l/max(1e-6,np.sqrt((l**2).mean()))*np.sqrt((x**2).mean());y=np.stack([.80*x+.55*l,.80*x+.55*np.roll(l,300)+.2*l2],1);y=flt(y,'low',5200)*.95;tail=np.zeros((int(2.2*SR),2));y=np.concatenate([y,tail]);y=y+rev(y,irv(2.4,2.2,250,3500),.45)
+        l=shift(x,.70);l2=shift(x,.985);l=l/max(1e-6,np.sqrt((l**2).mean()))*np.sqrt((x**2).mean());y=np.stack([.80*x+.55*l,.80*x+.55*np.roll(l,300)+.2*l2],1);y=flt(y,"low",5200)*1.5;tail=np.zeros((int(2.2*SR),2));y=np.concatenate([y,tail]);y=y+rev(y,irv(2.4,2.2,250,3500),.45)
     i=int(s['at']*SR);n=min(len(y),len(vo)-i);vo[i:i+n]+=y[:n]
 SIL=[]  # (start,end) absolute silence, voice included in the design
 exec(open(f'{H}/{F}/cues.py').read())
