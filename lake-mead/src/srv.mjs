@@ -1,0 +1,2 @@
+import http from 'http';import fs from 'fs';const R='/tmp/bf/lm',N='/root/lemo-opuscar/node_modules';
+http.createServer((q,s)=>{let p=decodeURI(q.url.split('?')[0]);const f=p.startsWith('/nm/')?N+p.slice(3):R+p;fs.readFile(f,(e,d)=>{if(e){s.writeHead(404);return s.end()}const x=f.split('.').pop();s.writeHead(200,{'content-type':{js:'text/javascript',html:'text/html',png:'image/png',jpg:'image/jpeg'}[x]||'application/octet-stream'});s.end(d)})}).listen(8123)
