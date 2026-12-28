@@ -46,7 +46,7 @@ for i,n in enumerate((69,65,62,64,57,62)):piano(n,C['sixty']+.1+i*.9,-17,.2*(-1)
 # ================= the film, sound by sound
 rain(0,C['deadE']+.35,-26,1);rain(S('alone')-.05,S('bridge'),-27);rain(S('bridge'),cut,-19,1,.03);rain(S('pace')-.1,S('ring'),-30);rain(S('ring'),S('wall'),-22,1);rain(S('wall'),S('hears'),-26);rain(S('hears'),S('only'),-22,1);rain(S('only'),HA,-26,0,.05);rain(HA+.1,S('stopped'),-36);rain(S('stopped'),S('glass'),-24,1);rain(S('glass'),S('ringed'),-29);rain(S('ringed'),S('off'),-23,1);rain(S('off'),six,-29);rain(S('end')-.05,END,-20,1,1.6)
 braam(.03,-12,36.7,2.);dz=C['dead']
-clip('ring_vibe',0,-13,fo=.3,z=max(1.6,S('city')+.3)) if NEW else (ringer(.02,.9,-14,0,0),ringer(1.5,dz+.25,-21,0,0),[buzzer(.05+i*1.5,-20) for i in range(2)]);NEW and clip('city_phones',S('city')-.25,-17,'room',0,z=C['deadE']-S('city')+.1,fo=.7);[ringer(.3+i*.13,dz+.35+((i*7)%14)*.075,-24-(i%4)*1.2,.9*(-1)**i*(.3+.07*(i%10)),i+1,'room' if i%2 else 'hall',2600 if i%3==0 else 0) for i in range(14)];[buzzer(.5+i*.7,-24,(-1)**i*.6) for i in range(5) if .5+i*.7<dz-.3]
+clip('ring_vibe',0,-13,fo=.3,z=max(1.6,S('city')+.3)) if NEW else (ringer(.02,.9,-14,0,0),ringer(1.5,dz+.25,-21,0,0),[buzzer(.05+i*1.5,-20) for i in range(2)]);NEW and clip('city_phones',S('city')-.25,-21,'room',0,z=C['deadE']-S('city')+.1,fo=.7);[ringer(.3+i*.13,dz+.35+((i*7)%14)*.075,-24-(i%4)*1.2,.9*(-1)**i*(.3+.07*(i%10)),i+1,'room' if i%2 else 'hall',2600 if i%3==0 else 0) for i in range(14)];[buzzer(.5+i*.7,-24,(-1)**i*.6) for i in range(5) if .5+i*.7<dz-.3]
 [clack(dz+.3+i*.09,-21,500+i*40,(-1)**i*.6) for i in range(10)];thud(C['deadE']+.02,-6,2.6,80,26)
 a=C['msg'];buzzer(a-.1,-15,.1);tine(81,a+.02,-14);tine(86,a+.16,-14);tone(C['m0']-.42,.26,1000,-19)
 static(C['m0']-.12,cut,-33);[step(S('bridge')+i*.42,-20,.15*(-1)**i,True) for i in range(int((cut-S('bridge'))/.42))]
@@ -63,7 +63,7 @@ x=NOW+.15;i=0      # more and more feet
 while x<HA:k=(x-NOW)/(HA-NOW);step(x,-21-(i%3)*2+2*k,.8*((i*37%20)/10-1),True);x+=.40-.27*min(1,k*1.5)+.03*(i%3);i+=1
 horde(C['woman'],HA,-30 if NEW else -24);NEW and clip('horde',C['woman']-.2,-21,'room',0,z=HA-C['woman']+.3,fo=.35);[moan(C['woman']+.3+i*1.25,1.1,-20+(i%2),66+i*5%14,(-1)**i*.6) for i in range(8) if C['woman']+1.4+i*1.25<HA]
 breath(S('only')+.6,.5,-19,True,.1);breath(S('only')+1.7,.5,-18,False,.1);[step(S('tub')+.05+i*.33,-14,.1*(-1)**i,False) for i in range(int(max(1,(C['drop']+.2-S('tub'))/.33)))]
-whoosh(C['drop']+.25,.45,-15,300,1800);clip('splash',sp,-6,fo=.4,s0=SPL) if NEW else splash(sp,-5);bubbles(sp+.35,sp+1.25,-19);ringer(sp+.05,sp+.6,-25,.1,0,'room',500);static(sp+.55,sp+.8,-22);thud(HA,-7,2.2,80,26)
+whoosh(C['drop']+.25,.45,-15,300,1800);(clip('splash',sp-.03,-4,fo=.6),thud(sp,-12,.9,120,45)) if NEW else splash(sp,-5);bubbles(sp+.35,sp+1.25,-19);ringer(sp+.05,sp+.6,-25,.1,0,'room',500);static(sp+.55,sp+.8,-22);thud(HA,-7,2.2,80,26)
 a=C['hands'];[thud(a-.05+i*.17,-15-i%2*2,.5,150,60) for i in range(5)];creak(a+.8,.7,-19,260,190);creak(C['listen']-.1,.8,-22,240,170);breath(C['listen']+.9,.6,-21,True,.1)
 o=C['r0']-.62;clack(o,-9,1300);static(o,o+.45,-10);tune_(o+.08,.9,-18);static(o+.4,ck,-31);buzz(o,ck,-34,120)
 [step(S('radio')+.12+i*.44,-20,-.2,False) for i in range(4)];static(C['off']-.2,C['off']-.03,-16);moan(S('ringed')+.4,1.2,-23,70,-.5);[thud(S('ringed')+.3+i*.5,-19,.5,150,60) for i in range(2)]
