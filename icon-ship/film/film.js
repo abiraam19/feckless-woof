@@ -13,7 +13,7 @@ const bars=(a)=>(d,t)=>d.querySelectorAll('i').forEach((q,i)=>q.style.width=q.da
 // 1 ---- real photo of the ship
 const ph=await photo(PH.hero.src);
 mk('photo',{},c=>{const ia=ph.image.width/ph.image.height,z={value:1},o={value:new T.Vector2()};const mt=new T.ShaderMaterial({uniforms:{x:{value:ph},z,o,ia:{value:ia}},vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,1.,1.);}',fragmentShader:'varying vec2 v;uniform sampler2D x;uniform float z,ia;uniform vec2 o;void main(){vec2 u=(v-.5)*vec2(.5625/ia,1.)*z+o;vec3 c=texture2D(x,u).rgb;c*=1.-.45*smoothstep(.62,1.,v.y);gl_FragColor=vec4(c,1.);}',depthTest:false});const q=new T.Mesh(new T.PlaneGeometry(2,2),mt);q.frustumCulled=false;S.add(q);
- c.h1('TWENTY|DECKS TALL',.15);c.put(PH.hero.by,'src',540,1590,.2);
+ c.h1('TWENTY|DECKS TALL',-1);c.put(PH.hero.by,'src',540,1590,-1);
  return t=>{const e=t/4.5;z.value=mix(PH.hero.z0,PH.hero.z1,out(e));o.value.set(mix(PH.hero.x0,PH.hero.x1,out(e)),PH.hero.y);c.view(1,[0,0,0])}});
 
 // 2 ---- the ship in an open tank of sea: 30 feet of it is under water; it wobbles, then lifts apart
@@ -28,7 +28,7 @@ mk('tank',{shadow:13},c=>{const b=bg('sky'),I=icon(S,{people:36});const D=16,x0=
  const dl=[[7.75,0,zf],[7.75,-.37,zf]].map(p=>p);
  c.h1('ONLY 30 FEET|UNDERWATER',th-.1,so-.1);c.h1('WHY DOESN’T IT|FALL OVER?',so+.05,cut-.15);c.h1('LET’S CUT|IT OPEN',cut-.05);
  c.tag([7.2,-.3,.3],760,1330,'30 ft deep<small>9.25 metres</small>','c',th,so);
- c.tag(()=>[2.4,I.D.position.y+2.5,0],300,560,'Glass dome','',cut+.75);c.tag(()=>[-1.2,I.M.position.y+1.4,1],250,905,'Cabins','y',cut+.9);c.tag(()=>[1.6,.4,1],270,1290,'Engines and water plant','c',cut+1.05);
+ c.tag(()=>[2.4,I.D.position.y+2.5,0],300,560,'Glass dome','',cut+.35);c.tag(()=>[-1.2,I.M.position.y+1.4,1],250,905,'Cabins','y',cut+.5);c.tag(()=>[1.6,.4,1],270,1290,'Engines and water plant','c',cut+.65);
  return t=>{b.uniforms.t.value=t;wt.offset.set(t*.012,0);const lean=t<fall-.35?0:k(t,fall-.35,.45)*-.21*Math.cos((t-fall-.1)*3.4)*Math.exp(-Math.max(0,t-fall-.1)*.55)*(1-k(t,cut-.5,.45));I.R.rotation.x=lean+Math.sin(t*1.1)*.006;I.R.position.y=Math.sin(t*1.3)*.02;
   const e=back((t-cut-.05)/1.0);I.M.position.y=e*.95;I.U.position.y=e*2.05;I.D.position.y=e*2.35;
   const z=k(t,cut-.3,1.1);c.view(mix(4.75-.02*t,5.7,z),[.1,mix(.7,1.35,z),0],62+Math.sin(t*.3)*2,mix(15,24,z),-.1);
