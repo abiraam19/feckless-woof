@@ -3,7 +3,7 @@ import json,os,numpy as np,soundfile as sf,script as M
 from scipy.ndimage import uniform_filter1d as uf
 H=os.path.dirname(os.path.abspath(__file__));os.makedirs(H+'/dub2',exist_ok=True)
 GAP=dict(n1=.85,e1=1.75,n2=.75,n3=.55,n4=1.55,r1=1.35,n5=4.3)
-FIX=dict(n1=[('6,','six,'),('6','six')],e1=[('don\'t—','don\'t'),('don\'t-','don\'t')],n2=[('1','One'),('2','Two')],n3=[('Mr.','Mister'),('2','two')],n5=[('6','Six'),('66','Sixty-six')])
+FIX=dict(n1=[('6,','six,'),('once,','once.'),('then','Then'),('left','left.'),('and','And')],e1=[("don't—","don't"),("don't-","don't")],n2=[('again,','again.'),('and','And'),('ring,','ring.'),('two','Two')],n3=[('Mr.','Mister'),('hours,','hours.'),('but','But')],n4=[('anyway,','anyway.'),('and','And'),('stopped,','stopped.'),('hands','Hands'),('glass,','glass.'),('listening.','Listening.')],r1=[('off!','off.')],n5=[('6','Six'),('66','Sixty-six'),('go!','go.')])
 HOLD=dict(n1=.6,e1=.4,n2=.6,n3=.6,n4=.6,r1=.75,n5=.7)
 EXTRA=dict(n1={'dead.':1.45,'once.':.8},n2={'him.':1.35,'ring.':1.4,'what?':.8},n3={'phone.':1.5,'her.':.5},n4={'anyway.':1.75,'stopped.':1.2,'glass.':.9},r1={'Mara.':.9,'you.':1.0})
 KEEP=2.6;t=.12;L=[];seg=[]
