@@ -75,8 +75,8 @@ wind(S('phone'),C['end'],-34);[thud(C['ring']-.2+i*.34,-13-i,.4,120,60,'hall') f
 z=S('wait');sprinters(z,z+.95,-13);swell(z,z+.95,-15);drum(z+1.,-10);[slip(z+1.05+i*.12,-19-i*1.5,.5*(-1)**i) for i in range(5)];breath(z+1.5,.8,-17,False,-.1);heart(C['k']+.9,-17);dread(z+1.2,C['talk']-.2,-25,34.6,.6,.6);choir(C['own'],C['talk'],-26,(38,45,50),.8,.8)
 # ================= through the steel
 chords(C['talk']-.4,C['at214'],-22,1,3.0,2);eli(C['talk']+.3,-18,.95,7);piano(65,C['house']+.1,-16,.2,4);piano(69,C['house']+.6,-17,.2,4);[bare(S('home')+i*.24,-29,.2*(-1)**i) for i in range(int((S('talk')-S('home'))/.24))]
-strings(C['at214'],C['lE']+.9,-25,(50,53),.6,1.2,1100);[tick(x,-23,1500) for x in np.arange(C['at214'],C['lE']-.2,.5)];piano(38,C['lE']+.05,-15,0,6);breath(C['lE']+.1,1.,-22,False)
+strings(C['at214'],C['lE']+.9,-25,(50,53),.6,1.2,1100);[tick(x,-23,1500) for x in np.arange(C['at214'],C['lE']-.2,.5)];piano(38,C['lE']+.05,-15,0,6);breath(C['lE']+.1,1.,-22,False);creak(C['lE']+1.05,.35,-17,50,150);drum(C['lE']+1.1,-14)
 # five seconds of nothing. then three
 [knock(C['knock']+i*.5,-11-i*.3) for i in range(3)];breath(C['knock']+1.45,.5,-17,True);[piano(m,C['knock']+1.75+i*.42,-17,.1,5) for i,m in enumerate((69,65,62))]
 chords(C['end']-.4,END,-21,2,3.4,1);T=C['go'];[tick(T+i,-20,1500,.2*(-1)**i) for i in range(int(END-T))];drum(C['end'],-13);braam(C['go'],-13,34.6,3.4);heart(END-2.2,-15);heart(END-1.3,-14)
-finish(silent=[(C['stop']+.55,C['gE']+1.85),(C['gE']+2.5,C['hear']-.05),(C['lE']+1.6,C['then']-.05),(C['then']+1.,C['three']-.05)])
+finish(silent=[(C['stop']+.55,C['gE']+1.85),(C['gE']+2.5,C['hear']-.05),(C['lE']+2.15,C['then']-.05),(C['then']+1.,C['three']-.05)])
