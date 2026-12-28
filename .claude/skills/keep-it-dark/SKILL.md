@@ -10,7 +10,7 @@ Stories told like a painted picture book, but moving. The scene is 3D (three.js)
 ## First use
 `KIT` is this skill's folder. Needs Node with Playwright and Chromium, ffmpeg, and Python with numpy, scipy and soundfile.
 ```bash
-KIT="<this skill's folder>"; mkdir -p my-film/kit my-film/ep1 && cp -r "$KIT"/kit/. my-film/kit/ && cp "$KIT"/example/{index.html,motion.html,mock.js,motion.js,sound.py,script.py} my-film/ep1/
+KIT="<this skill's folder>"; mkdir -p my-film/kit my-film/ep1 && cp -r "$KIT"/kit/. my-film/kit/ && cp "$KIT"/example/{index.html,motion.html,motion2.html,mock.js,motion.js,motion2.js,plan2.js,sound.py,sound2.py,script.py} my-film/ep1/
 cd my-film && npm install three@0.180 && export THREE_DIR="$PWD/node_modules/three"
 PAGE=index.html SCALE=.5 node kit/render.cjs ep1 ep1/out/look "0-6"                  # six example pictures
 PAGE=motion.html SCALE=.4 node kit/render.cjs ep1 ep1/out/look "1,6.3,9.6,11"       # moments of the example film, in seconds
@@ -27,6 +27,7 @@ The example `sound.py` places two voice lines, `dub/a.wav` and `dub/b.wav` (text
 | `kit/ink.js` | `stage(canvas, scale).draw(scene, {t, ex, vig, bloom, hat, fade, sat, dark})`: the ink-and-paint picture. Painted textures `T.metal/siding/wood/snow/paper/brick/cloth/knit`, `sky`, `snowfall`, `beam`, `glow` |
 | `kit/machine.js` | The Lamplighter. `machine().pose({at, yaw, pitch, roll, feet, look, open, on, warm, lure, arms, snow, beam})`, `.stand(x, z, yaw)`, `.gait(t, {period, stride, yaw, at})`, `.eyeAt` |
 | `kit/people.js` | `person('nell' \| 'pip')`, `.pose({at, yaw, hip, spine, head, hands, feet, face, blink, look})`, `.walk(phase, run)`, `.hand(i)`; designs in `CAST`; `torch()` |
+| `kit/world.js` | `ruin` (a house of loose pieces: `.hand()` breaks the window and wall, `.foot()` crushes it), `fenceRun`, `snowRoad` (keeps every footprint), `walker` (planned footsteps), `clouds`, `solids` + `audit` (the collision check) |
 | `kit/town.js` | `house`, `pine`, `car`, `ground`, `fence`, `pole`, `wire`, `bedroom` (always the same room), `street` (always the same street, plan in `STREET`) |
 | `kit/sound.py` | Steps, groans, servos, wind, heart, drone, riser, horn, bells, voice, true silences and the final loudness (-14 LUFS) |
 
@@ -48,9 +49,16 @@ About 27 m tall, three legs, each with thigh, shin and four-toed foot; a shell o
 ## The machine's sound comes from the picture
 Never place a footstep by ear. The page reports every landing with its real distance and side (`window.CUE.STEPS`, `BODY`), the renderer saves them in `out/shots-<page>.json`, and `sound.py` reads that file.
 - `step(m, t, d, pan)`: a 21 to 37 Hz boom through the ground at once, the crunch through the air a little later. Far away: quieter, duller, more echo. Under 46 m plates ring, snow rains down and glass shivers.
-- `joints()` whine before a foot lands, `motor()` hums at 55, 75, 107 and 142 Hz with the distance of the body, `call()` is its voice (138, 184 and 275 Hz over a growl), with `drop` for another machine answering.
+- `joints()` whine before a foot lands, `motor()` is the hum (one steady 55 Hz tone with overtones at 110, 164.5, 220, 440.5 and 882.5 Hz) following the distance of the body, `crash()` breaks a window, a wall or a whole house, `call()` is its voice (138, 184 and 275 Hz over a growl), with `drop` for another machine answering.
 - Rhythm: three beats 0.95 s apart, then a pause of 1.7 s. When it runs, a beat every 0.46 s (`run=1`).
 - When the camera cuts, the distance is measured from the new camera, so the sound always fits the shot.
+
+## Map first, always
+Read `WORLD.md` (the rules of the world) before planning any scene. Then:
+1. Write the plan file (`example/plan2.js`): every footstep, the body path, what breaks and when, in metres on the street plan. The machine only does what stands in the plan.
+2. Draw the map and run the check: `PAGE=motion2.html SCALE=.3 EVAL=check,map node kit/render.cjs ep1 ep1/out/map`. It prints every spot where a part of the machine is inside something solid, with time and place.
+3. Correct the plan until it says `CLEAN`. Never render a film before that, and never widen a tolerance to get there: move the foot, or let the thing break.
+4. Damage and footprints depend on story time only, so every later shot, and every later episode that loads the same plan, shows them.
 
 ## Making an episode
 1. Script first. Two minutes is about 270 words. One rule, one mistake, one consequence, one open question. Get it approved.
