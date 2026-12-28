@@ -64,3 +64,10 @@ What reviewers kept asking for:
 - Each window or room angle once. Swap repeats for a close-up, a view from outside or an over-shoulder shot.
 - Faces behind glass need dark, clear glass (`win` in kit/world.js), not a pale tint.
 - Keep people whole in the frame, crowds close enough to see faces, phones hand-sized.
+
+## Episode 4 additions (kit)
+- `bridge().weather('storm'|'night', {t, d, at, rain:0..1.6, fl:lightning, city:0..1 (block by block), radio:(i,z)=>0..1 (car radios), pack:[x,y,z], lit:[x,y,z], lk (phone light), hide:(x,z)=>bool, nodoor})`; `block().weather('storm')` is the rainy night street.
+- In `ep4/film.js`: `clear(shot)` removes the cars between camera and people; `crowd(turn)` heads snap round; `chase()` climbs over cars, over the rail and down with splashes.
+- Work with stand-in timing (`ep4/guess.py`) while the voices record; `ep4/go.sh` waits for the last voice and renders.
+### Continuity facts after Episode 4
+Hour 24, clock 48:00:00, 2:14 AM, rain has stopped. Mara is halfway over the bridge, barefoot, still has the can of peaches. Eli's phone is in the river; his orange backpack lies on the bridge beside her. He led the dead onto the bridge; where he is now is unknown. The bridge's dead went over the rail; the wrecks stay. Mr. Hale does not follow sound: he looks at her, and took one step. The whole city across the river is dark.
