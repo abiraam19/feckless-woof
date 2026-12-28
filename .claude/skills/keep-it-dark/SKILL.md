@@ -19,7 +19,9 @@ PAGE=motion.html node kit/render.cjs ep1 ep1/out/f 152-304 & PAGE=motion.html no
 python3 ep1/sound.py                                                                  # writes ep1/out/mix.wav
 ffmpeg -framerate 30 -i ep1/out/f/%05d.jpg -i ep1/out/mix.wav -c:v libx264 -crf 16 -preset slow -pix_fmt yuv420p -c:a aac -b:a 256k -shortest -movflags +faststart ep1/out/film.mp4
 ```
-The example `sound.py` places two voice lines, `dub/a.wav` and `dub/b.wav` (texts in `script.py`). Record your own or delete the two `voice(...)` lines. Without a graphics card a 1080p frame takes one to three seconds.
+A complete two-minute episode is in `episode/` ("One Lamp", 32 shots). Copy it next to `kit` as its own folder and look at it with `bash sheet.sh` (two pictures of every shot) or `bash sheet.sh open light fold` (only these shots); `film.sh` renders everything in chunks, `sound.py` mixes it (needs the recorded lines in `dub/<id>.wav` with word times in `dub/<id>.json`), `join.sh out.mp4` puts picture and sound together. Start a new episode from a copy of this folder.
+
+The small example's `sound.py` places two voice lines, `dub/a.wav` and `dub/b.wav` (texts in `script.py`). Record your own or delete the two `voice(...)` lines. Without a graphics card a 1080p frame takes one to three seconds.
 
 ## The parts
 | File | What it gives |
@@ -27,15 +29,15 @@ The example `sound.py` places two voice lines, `dub/a.wav` and `dub/b.wav` (text
 | `kit/ink.js` | `stage(canvas, scale).draw(scene, {t, ex, vig, bloom, hat, fade, sat, dark})`: the ink-and-paint picture. Painted textures `T.metal/siding/wood/snow/paper/brick/cloth/knit`, `sky`, `snowfall`, `beam`, `glow` |
 | `kit/machine.js` | The Lamplighter. `machine().pose({at, yaw, pitch, roll, feet, look, open, on, warm, lure, arms, snow, beam})`, `.stand(x, z, yaw)`, `.gait(t, {period, stride, yaw, at})`, `.eyeAt` |
 | `kit/people.js` | `person('nell' \| 'pip')`, `.pose({at, yaw, hip, spine, head, hands, feet, face, blink, look})`, `.walk(phase, run)`, `.hand(i)`; designs in `CAST`; `torch()` |
-| `kit/world.js` | `ruin` (a house of loose pieces: `.hand()` breaks the window and wall, `.foot()` crushes it), `fenceRun`, `snowRoad` (keeps every footprint), `walker` (planned footsteps), `clouds`, `solids` + `audit` (the collision check) |
-| `kit/town.js` | `house`, `pine`, `car`, `ground`, `fence`, `pole`, `wire`, `bedroom` (always the same room), `street` (always the same street, plan in `STREET`) |
+| `kit/world.js` | `ruin` (a house of loose pieces with an upstairs bedroom and a kitchen below, `.room(a, b, e)` and `.low(a, b, e)` give places in them: `.hand()` breaks the window and wall, `.foot()` crushes it), `fenceRun`, `snowRoad` (keeps every footprint), `walker` (planned footsteps), `clouds`, `solids` + `audit` (the collision check) |
+| `kit/town.js` | `house`, `pine`, `car`, `truck` (high enough to lie under), `ground`, `fence`, `pole`, `wire`, `bedroom` (always the same room), `street` (always the same street, plan in `STREET`) |
 | `kit/sound.py` | Steps, groans, servos, wind, heart, drone, riser, horn, bells, voice, true silences and the final loudness (-14 LUFS) |
 
 Units are metres, y is up, people and machine look towards +z. Everything depends on `t` only, so any frame can be drawn alone.
 
 ## The look
 - **Ink:** every outline is drawn, thick and slightly uneven, and boils at 8 drawings a second. Never leave it out; thin far lines are handled by `fade`.
-- **Colour:** night is blue (`#0a1630` to `#34486a`), snow is light blue and never pure white. Orange means fire, lamps, home. Machine white is the brightest thing in the picture. Coats are the only strong colours: red for Nell, teal for Pip.
+- **Colour:** night is blue (`#0a1630` to `#34486a`), snow is light blue and never pure white. Orange means fire, lamps, home. The machine's light is **orange-yellow (`#ffb648`), never white**, and it never washes a picture out: a red coat stays red and a blue truck stays blue in the beam. The drawing step keeps the hue of bright colours; if something still turns pale or yellow, lower the light (`beam.i`, or the point light near the people), not the colour of the thing. Coats are the only strong colours: red for Nell, teal for Pip.
 - **Faces:** round white head, two black ovals, two brows, one mouth. No nose, no shine in the eyes. Fear is brows up in the middle plus an open mouth.
 - **Light tells the story:** one strong source per shot (beam, torch, candle), soft blue fill, dark edges. Keep `ex` near 1.25; if the machine turns grey, lower `halo`.
 - **Tall pictures:** put the machine in the top half and people in the lower third above y 1500. Show whole bodies. A frame 1080 wide sees very little sideways: move the camera back before you widen the lens.
@@ -59,6 +61,11 @@ Read `WORLD.md` (the rules of the world) before planning any scene. Then:
 2. Draw the map and run the check: `PAGE=motion2.html SCALE=.3 EVAL=check,map node kit/render.cjs ep1 ep1/out/map`. It prints every spot where a part of the machine is inside something solid, with time and place.
 3. Correct the plan until it says `CLEAN`. Never render a film before that, and never widen a tolerance to get there: move the foot, or let the thing break.
 4. Damage and footprints depend on story time only, so every later shot, and every later episode that loads the same plan, shows them.
+
+## People are the story
+- Half of an episode is life without the machine: food, games, a joke, a question nobody answers, whispers in the dark. The fear grows because the machine comes at the same minute every night (12:14 AM) and people count its beats.
+- People who hide must be truly hidden: flat under the truck, inside a cellar, behind a wall. The machine sees everything that is only beside something.
+- People leave footprints too (`prints`), and they stay.
 
 ## Making an episode
 1. Script first. Two minutes is about 270 words. One rule, one mistake, one consequence, one open question. Get it approved.

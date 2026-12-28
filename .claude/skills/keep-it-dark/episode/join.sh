@@ -1,0 +1,2 @@
+cd "$(dirname "$0")"; ls out/seg/?????.mp4 | sed "s/out\/seg\//file '/;s/$/'/" > out/seg/list.txt; D=$(python3 -c "import json;print(json.load(open('timeline.json'))['D'])")
+ffmpeg -v error -y -f concat -safe 0 -i out/seg/list.txt -i out/mix.wav -t $D -c:v libx264 -preset medium -crf 18 -maxrate 14M -bufsize 28M -profile:v high -pix_fmt yuv420p -r 30 -c:a aac -b:a 256k -movflags +faststart "$1"; ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,nb_frames -of csv "$1"
