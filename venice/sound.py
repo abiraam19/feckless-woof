@@ -29,7 +29,7 @@ def zap(at,d,db):t=tt(d);put((np.sign(np.sin(pi2*110*t))*.5+nz(d,1500,9000))*uni
 def riser(z,d,db):swell(z-d,z,db,60)
 BT=.5;ST=.125;CH=[(38,(62,66,69,74)),(35,(59,62,66,71)),(31,(59,62,67,71)),(33,(57,61,64,69))];PEN=(62,64,66,69,71,74,76,78,81,83,86)
 E_=lambda n:next(iter(sorted(n)))
-wd,ct,td,dk=a_('wood'),W('city','city')-.35,a_('tide'),a_('dusk');sm=W('tide','storm');gt=W('tide','rise')-.5;END=D-1.6
+wd,ct,td,dk=a_('wood'),W('city','city')-.35,a_('tide'),a_('dusk');sm=W('tide','storm');gt=W('tide','rise')-1.1;END=D-1.6
 def wood(at,db,h=300,p=0):t=tt(.3);put(modes(.3,(h,h*2.3,h*4.1),26,.04)+.5*nz(.3,200,2500)*np.exp(-t*60),at,db,'room',p)
 def ker(n,at,db,p=0):t=tt(.9);f=mh(n);put((np.sin(pi2*f*t)*np.exp(-t*5)+.4*np.sin(pi2*f*2.76*t)*np.exp(-t*14)+.15*np.sin(pi2*f*5.4*t)*np.exp(-t*30))*env(.9,.002,.1),at,db,'mus',p)
 # hook: logs hammered like piano keys on a sixteenth grid
@@ -69,9 +69,9 @@ q_=W('wood','then')
 for n in range(24):wood(q_-.3+n*.035,-26,420+(n%5)*50,.6*np.sin(n))
 for l in range(3):
     for n in range(9):land(q_+.45+l*.75+n*.065,-20,300+l*70,.6*np.sin(n*2));ker(PEN[(n+l*2)%11],q_+.45+l*.75+n*.065,-24,.5*np.sin(n))
-st=(W('city','arched')-W('city','city')-.1)/4
+stp=(W('city','arched')-W('city','city')-.1)/4
 for f in range(4):
-    for n in range(14):x=ct+f*st+n*.062;wood(x,-24,260+f*60,.6*np.sin(n));ker(PEN[(n*2+f)%11]+(12 if f>2 else 0),x,-24,.6*np.sin(n*1.7))
+    for n in range(14):x=ct+f*stp+n*.062;wood(x,-24,260+f*60,.6*np.sin(n));ker(PEN[(n*2+f)%11]+(12 if f>2 else 0),x,-24,.6*np.sin(n*1.7))
 for n in range(4):land(W('city','arched')+.05+n*.16,-15,420+n*60)
 r_=W('city','terracotta')-.55
 for n in range(28):clack(r_+n*.055,-24,900+(n*37%9)*110,.6*np.sin(n*1.9))
@@ -79,7 +79,7 @@ for n in range(28):clack(r_+n*.055,-24,900+(n*37%9)*110,.6*np.sin(n*1.9))
 for n in range(3):splash(W('city','venice')+n*.9,.8,-28,(-1)**n*.4)
 swell(W('tide','but'),W('tide','bricks'),-25);splash(W('tide','hard'),1.4,-23)
 air(sm-.4,dk+.8,-23,120,1600,1.2,1.4,.8,.4);air(sm,dk+.4,-31,2500,9000,1,1.2,5,.5);thud(sm+.3,-15,2.2,70,28)
-for n in range(12):x=gt+n*.11;metal(x,.5,-27,260+n*14,.05,.03);land(x+.42,-15,200+n*22,.7*np.sin(n));splash(x+.1,.5,-24,.7*np.sin(n));ker(PEN[n%11],x+.42,-23)
+for n in range(7):x=gt+n*.13;metal(x,.5,-27,260+n*14,.05,.03);land(x+.42,-15,200+n*22,.7*np.sin(n));splash(x+.1,.5,-24,.7*np.sin(n));ker(PEN[n%11],x+.42,-23)
 thud(W('tide','shut'),-11,1.2,110,36);splash(W('tide','shut'),1.6,-15)
 for n in range(20):ker(PEN[(n*4)%11]+12,dk+.7+n*.07,-27,.6*np.sin(n))
 for n in range(3):horn(dk+2.2+n*.0,1.6,-33) if n==0 else None
