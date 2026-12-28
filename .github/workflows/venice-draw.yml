@@ -1,0 +1,31 @@
+# Draws the Venice film on 16 free GitHub machines. Starts when venice/DRAW.json changes. The sound is added afterwards.
+name: venice-draw
+on: { push: { paths: ['venice/DRAW.json'] } }
+permissions: { contents: read }
+concurrency: { group: venice-draw, cancel-in-progress: true }
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy: { fail-fast: false, matrix: { m: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15] } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: venice }
+      - uses: actions/cache@v4
+        with: { path: "~/.cache/ms-playwright", key: "chromium-1.63.0" }
+      - run: mkdir -p /tmp/t && cd /tmp/t && npm init -y >/dev/null && npm i --no-audit --no-fund three@0.170.0 playwright@1.63.0 && npx playwright install --with-deps chromium
+      - run: |
+          cd venice; rm -rf node_modules; ln -s /tmp/t/node_modules node_modules; M=${{ matrix.m }} MN=16 NODE_PATH=/tmp/t/node_modules node render.cjs 4 1.2 | tail -5
+      - uses: actions/upload-artifact@v4
+        with: { name: "f-${{ matrix.m }}", path: venice/out/film, retention-days: 2, compression-level: 0 }
+  join:
+    needs: draw
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: "f-*", path: f, merge-multiple: true }
+      - run: |
+          ls f | wc -l; command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
+          ffmpeg -y -v error -framerate 24 -i f/%05d.jpg -c:v libx264 -preset medium -crf 16 -maxrate 18M -bufsize 27M -profile:v high -vf "scale=1080:1920:flags=lanczos:in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p" -colorspace bt709 -color_primaries bt709 -color_trc bt709 silent.mp4; ls -la silent.mp4
+      - uses: actions/upload-artifact@v4
+        with: { name: silent, path: silent.mp4, retention-days: 2, compression-level: 0 }
