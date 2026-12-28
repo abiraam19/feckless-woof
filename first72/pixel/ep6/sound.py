@@ -42,7 +42,7 @@ braam(S('ash')+.02,-14,34.6,3.4);wind(S('ash'),C['hE']+.4,-29);chords(S('ash')+.
 [tick(C['it2']-.2+i*1.,-25,1200) for i in range(2)]
 # it moved
 lever_(C['d1'],-9);piano(33,C['d1']+.35,-12,0,5);heart(C['d1']+.75,-14);heart(C['d1']+1.5,-13)
-dread(S('moved'),C['r'],-21,34.6,.5,.2);lever_(C['gE']+.5,-10);lever_(C['gE']+1.35,-8);swarm(C['gE']+1.3,S('hale')+.4,-22,(62,63,69,74),1.,.3,.1);braam(S('hale')+.02,-11,34.6,3.);growl(S('hale')+.5,.9,-19,.2);creak(S('hale')+.35,.4,-14,40,120)
+dread(S('moved'),C['r'],-21,34.6,.5,.2);lever_(C['gE']+.5,-10);lever_(C['gE']+1.35,-8);swarm(C['d1']+.9,S('hale')+.05,-22,(62,63,69,74),1.,.3,.1);braam(S('hale')+.02,-11,34.6,3.);growl(S('hale')+.5,.9,-19,.2);creak(S('hale')+.35,.4,-14,40,120)
 crackle(C['r']-.35,-11,-.4);static(C['r']-.1,C['rE']+.5,-32);drum(C['r']-.35,-13);[heart(C['r']+.8+i*.85,-20) for i in range(int((C['she']-C['r'])/.85))]
 strings(C['r']+.5,C['she'],-25,(38,50,53),.7,.5,1300)
 # one hand over every mouth
@@ -51,17 +51,17 @@ drum(C['woke'],-13);feet(S('choice')+.3,C['oneh'],.6,-25);pulse(C['oneh'],C['gir
 heart(C['girl']+.3,-16);breath(C['eyes']-.1,.4,-16,True,.2)
 scream(C['scream'],-9);b=C['burst'];lever_(b-.05,-10);clack(b+.3,-3,300);thud(b+.32,-5,.7,80,35,'room');drum(b+.32,-5);scare(b+.34,-8,2.2);braam(b+.36,-9,34.6,3.2);herd(b+.35,S('tunnel')+.2,-14)
 # ================= the run
-pulse(C['ran']-.2,C['ah'],-15,.31,up=2);strings(C['ran'],C['kE'],-22,(50,57,58,62),.6,.2,2000,0,1);feet(S('hand')+.55,C['slam'],.26,-17);[breath(x,.26,-18,bool(i%2),.1) for i,x in enumerate(np.arange(S('hand')+.4,C['ah'],.52))];growl(S('flee')+.2,.9,-15,.4)
-herd(S('tunnel')+.2,S('door')+.5,-19);braam(S('tunnel'),-12,36.7,2.6);choir(S('conc'),S('door'),-24,(38,50,53,57),.7,.8);[moan(S('conc')+.4+i*.8,.9,-20,56+i*4,(-1)**i*.7) for i in range(3)]
-z=S('door')+.72;clack(z,-3,260);thud(z,-5,.6,90,38,'room');[thud(z+.3+i*.27,-11-i%2,.25,100,50,'room') for i in range(3)];lever_(S('lever')+.2,-7);swell(S('lever')+.1,S('well')+.02,-15)
+pulse(C['ran']-.2,C['ah'],-17,.31,up=2);strings(C['ran'],C['kE'],-22,(50,57,58,62),.6,.2,2000,0,1);feet(S('hand')+.55,C['slam'],.26,-17);[breath(x,.26,-18,bool(i%2),.1) for i,x in enumerate(np.arange(S('hand')+.4,C['ah'],.52))];growl(S('flee')+.2,.9,-18,.4)
+herd(S('tunnel')+.2,S('door')+.5,-22);braam(S('tunnel'),-13,36.7,2.6);choir(S('conc'),S('door'),-28,(38,50,53,57),.7,.8);[moan(S('conc')+.4+i*.8,.9,-24,56+i*4,(-1)**i*.7) for i in range(3)]
+z=S('door')+.72;clack(z,-8,260);thud(z,-10,.6,90,38,'room');[thud(z+.3+i*.27,-17-i%2,.25,100,50,'room') for i in range(3)];lever_(S('lever')+.2,-12);swell(S('lever')+.1,S('well')+.02,-19)
 clack(S('well')+.05,-5,300);thud(S('well')+.06,-7,.5,85,40,'room');scare(S('well')+.05,-13,1.4);herd(S('well')+.1,C['wait']+.6,-18);feet(S('well'),C['wait']+.3,.2,-16);pulse(S('well'),C['wait']-.1,-15,.29)
 clip('horde',S('exit')+.4,-30,z=C['only']-S('exit'),fo=1,lo=700);dread(C['qE'],C['lE'],-23,34.6,.5,.4);[slip(C['qE']+.5+i*.5,-19,.2*(-1)**i) for i in range(5)];lever_(C['qE']+.95,-10);heart(C['qE']+1.5,-14);breath(C['notq']+.5,.3,-18,True)
 z=S('down');pulse(z-.1,C['bang']-.2,-14,.28,up=2);feet(z,S('fingers')+.2,.21,-16);herd(z,C['bang']-.05,-17);braam(z,-11,36.7,3.);strings(z,C['bang'],-21,(50,57,58,63),.6,.2,2100,0,3);[breath(x,.25,-18,bool(i%2),.1) for i,x in enumerate(np.arange(z+.2,S('fingers'),.5))]
 creak(S('under')+.45,.7,-9,60,300,.1);run_(S('under')+.1,S('under')+.9,-17);clack(S('fingers')+.35,-7,500);[creak(S('fingers')+.45+i*.12,.16,-12,300+i*60,700,.3*(-1)**i) for i in range(5)];growl(S('fingers')+.4,.8,-14,.1)
 b=C['bang'];clack(b,-2,210);thud(b,-4,.9,75,30,'room');drum(b,-5);squelch(b+.01,.2,-16)
 # ================= then it was quiet
-[breath(b+1.0+i*.72,.5,-20-i*.6,bool(i%2),.15*(-1)**i) for i in range(4)];[tick(b+1.4+i*1.7,-26,2100,.4*(-1)**i) for i in range(5)];air(b+.8,C['torn'],-34,60,300,.6,.6)
+[breath(b+1.5+i*.72,.5,-20-i*.6,bool(i%2),.15*(-1)**i) for i in range(4)];[tick(b+1.4+i*1.7,-26,2100,.4*(-1)**i) for i in range(5)];air(b+.8,C['torn'],-34,60,300,.6,.6)
 piano(57,C['torn']-.2,-19,0,5);eli(C['under']-.1,-17,.8,7);strings(C['torn'],C['oE'],-26,(38,50,53),1.,.8,1200);drum(C['bite']-.35,-12);braam(C['bite']+.5,-13,34.6,3.4);heart(C['bite']+.9,-15);heart(C['oE']+.6,-16)
 chords(C['end']-.2,C['go']+2.,-21,1,3.4,1);T=C['go']+2.2;[tick(C['go']+i,-20,1500,.2*(-1)**i) for i in range(int(END-C['go']))]
 lever_(T,-9);heart(T+.7,-13);lever_(T+1.,-6);braam(T+1.35,-9,34.6,3.4);drum(T+1.35,-7);swarm(T+1.3,END-.4,-22,(62,63,69,74),1.6,.3,.6);growl(T+1.7,1.1,-17,.1);dread(T+1.2,END,-20,34.6,.5,.9);[thud(T+2.3+i*.55,-14-i,.3,95,45,'room') for i in range(4)]
-finish(silent=[(C['hE']+.45,C['d1']-.04),(C['scr']-.02,C['scr']+.02),(C['qE']+.12,C['qE']+.45),(b+.5,b+.95),(C['go']+1.3,T-.04)])
+finish(silent=[(C['hE']+.45,C['d1']-.04),(C['scr']-.02,C['scr']+.02),(C['qE']+.12,C['qE']+.45),(b+.7,b+1.45),(C['go']+1.3,T-.04)])
