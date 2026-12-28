@@ -1,0 +1,2 @@
+// real throughput: 4 pages at once in 4 browsers, ms per finished frame
+const {spawnSync,spawn}=require('child_process');const [dir,shot]=process.argv.slice(2);let out='';const t=Date.now();Promise.all([0,1,2,3].map(()=>new Promise(r=>{const p=spawn('node',[dir+'/snap.cjs',shot],{env:{...process.env,BENCH:1}});p.stdout.on('data',d=>out+=d);p.on('close',r)}))).then(()=>{const v=[...out.matchAll(/(\d+) ms\/frame/g)].map(m=>+m[1]);console.log(shot,v.join(','),'=> each finished frame',(1/v.reduce((a,x)=>a+1/x,0)).toFixed(0),'ms')});
