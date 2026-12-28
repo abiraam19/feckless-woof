@@ -8,7 +8,9 @@ import script
 HERE=os.path.dirname(os.path.abspath(__file__));torch.set_num_threads(int(os.environ.get('TH','4')));md,scorer,way=sys.argv[1:4];PUSH=os.environ.get('PUSH')
 asr=WhisperModel('small.en',compute_type='int8',cpu_threads=2);S=ort.InferenceSession(scorer) if os.path.exists(scorer) else None
 NUM={'20':'twenty','30':'thirty','300':'three hundred','6':'six','16':'sixteen','160':'a hundred and sixty','3':'three','93':'ninety three','93%':'ninety three percent','175':'a hundred and seventy five','363':'three hundred and sixty three','80':'eighty','4':'four','10000':'ten thousand','1':'one'}
-def nrm(s):return ' '.join(NUM.get(v,v) for v in re.sub(r'[^a-z0-9 ]','',s.lower().replace('-',' ')).split()).split()
+def nrm(s):
+    s=re.sub(r'10 ?, ?000|10000','ten thousand',s).replace('%',' percent')
+    return ' '.join(NUM.get(v,v) for v in re.sub(r'[^a-z0-9 ]','',s.lower().replace('-',' ')).split()).split()
 def mos(x,sr):
     if S is None:return 4.
     y=librosa.resample(x,orig_sr=sr,target_sr=16000);y=y/np.sqrt((y[np.abs(y)>.01]**2).mean())*.08;return float(S.run(None,{'wave':np.clip(y,-1,1)[None].astype(np.float32)})[0][0])
