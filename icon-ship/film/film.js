@@ -36,15 +36,15 @@ mk('tank',{shadow:13},c=>{const b=bg('sky'),I=icon(S,{people:36});const D=16,x0=
 
 // 3 ---- people and space, at true scale on the sea chart
 mk('size',{shadow:17},c=>{const U=seaChart(),G=grp();icon(G,{people:46});const px=-.6,pz=5.6;const wh=W('size','ten'),to=W('size','tonnage'),we=W('size','weight'),sp_=W('size','space'),en=W('size','enough');
- bx(7.4,.16,4.7,'#12477a',px,-.03,pz,.1);const pf=bx(7.2,.1,4.5,'#c9a878',px,.12,pz,.08);
+ const PG=grp(px,0,pz);bx(7.4,.16,4.7,'#12477a',0,-.03,0,.1,PG);bx(7.2,.1,4.5,'#c9a878',0,.12,0,.08,PG);const fu=W('size','full');
  const N=995,bd=inst(new T.CapsuleGeometry(.045,.13,3,8),new T.MeshStandardMaterial({color:'#fff',roughness:.6}),N),hd=inst(new T.SphereGeometry(.042,8,6),m('#e8b48c'),N);for(let i=0;i<N;i++)bd.setColorAt(i,new T.Color(i<760?['#2f7de1','#4b93ea','#2268c4'][i%3]:'#ff6b4a'));const P=[...Array(N)].map((_,i)=>[px-3.35+(i%41)*.1675,pz-2.0+Math.floor(i/41)*.165,rn()]);
  const pw=m('#27b6e6',{roughness:.1,envMapIntensity:.8}),NP=313,po=inst(new T.BoxGeometry(1.94,.05,.94),pw,NP),pe=inst(new T.BoxGeometry(2,.05,1),'#7fb2d6',NP);
- c.h1('NEARLY|10,000 PEOPLE',LN.size.a+.1,to-.15);c.h1('TONS OF|SPACE',to);
+ c.h1('MEET ICON|OF THE SEAS',LN.size.a-.1,fu-.35);c.h1('NEARLY|10,000 PEOPLE',fu-.25,to-.15);c.h1('TONS OF|SPACE',to);
  c.put('<span>0</span>','big',290,555,W('size','full'),to-.1,{f:(d,t)=>d.firstChild.textContent=Math.round(9950*out((t-W('size','full'))/1.7)).toLocaleString('en-US')});
  c.tag([px-2,.4,pz-1.4],190,860,'7,600 guests','b',wh-.6,to-.1);c.tag([px+2.4,.4,pz+1.6],830,1330,'2,350 crew','c',wh-.2,to-.1);c.put('Each figure is 10 people','src',540,1600,wh-.6,to-.1);
  c.put('<span>248,663 tons</span><small>gross tonnage is not weight</small>','l d',270,590,to,1e9,{f:(d,t)=>{const x=k(t,we,.35);d.firstChild.style.textDecoration=x>.5?'line-through 6px #ff6b4a':'none'}});
  c.tag(()=>[px,3.6,pz],690,1180,'About 313 Olympic pools<small>of enclosed space, by our maths</small>','y',W('size','three'));c.put('Pools and ship drawn to the same scale','src',540,1600,en);
- return t=>{U.t.value=t+20;G.position.y=Math.sin(t*.8)*.018;const gone=k(t,to-.05,.45);P.forEach((q,i)=>{const e=out((t-W('size','full')+.1-i*.0012-q[2]*.2)/.45),y=.22+.11+(1-e)*2.2-gone*.6,s=e*(1-gone);M_(bd,i,q[0],y+Math.abs(Math.sin(t*5+i*1.7))*.02,q[1],s);M_(hd,i,q[0],y+.145+Math.abs(Math.sin(t*5+i*1.7))*.02,q[1],s)});bd.instanceMatrix.needsUpdate=hd.instanceMatrix.needsUpdate=true;
+ return t=>{U.t.value=t+20;G.position.y=Math.sin(t*.8)*.018;const gone=k(t,to-.05,.45);pop(PG,t,fu-.5,.55);P.forEach((q,i)=>{const e=out((t-W('size','full')+.1-i*.0012-q[2]*.2)/.45),y=.22+.11+(1-e)*2.2-gone*.6,s=e*(1-gone);M_(bd,i,q[0],y+Math.abs(Math.sin(t*5+i*1.7))*.02,q[1],s);M_(hd,i,q[0],y+.145+Math.abs(Math.sin(t*5+i*1.7))*.02,q[1],s)});bd.instanceMatrix.needsUpdate=hd.instanceMatrix.needsUpdate=true;
   const L=LN.size.b-en-.35;for(let i=0;i<NP;i++){const a=en+i/NP*L*.95,e=cl((t-a)/.3),ly=Math.floor(i/8),q=i%8,x=px-1.02+(q%2)*2.04,z=pz-1.56+Math.floor(q/2)*1.04,y=.2+ly*.094+(1-out(e))*2.5;M_(pe,i,x,y,z,e>0?1:0);M_(po,i,x,y+.022,z,e>0?1:0)}pe.instanceMatrix.needsUpdate=po.instanceMatrix.needsUpdate=true;
   const z=k(t,to-.2,1.2);c.view(mix(7.0,7.5,z)-.02*(t-c.a),[mix(.8,.75,z),mix(.3,1.0,z),mix(2.0,2.1,z)],45,35.264,mix(-.9,-.6,z))}});
 
