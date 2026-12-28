@@ -1,0 +1,23 @@
+// Mockup 1: a real photo from orbit (Space Shuttle, 1994) turns into the low-poly island, triangle by triangle. Colours and coastline are read from the photo itself.
+import{T,R,S,C,rn,pick,Kit,lights,view,px,flat,mesh,grp,ship,tree,tag,cap,img,tex}from'./kit.js';
+document.body.style.background='linear-gradient(#06142e,#134a7c 45%,#6fb7cf)';lights({q:13,k:2.6,h:1.1});
+const I=await img('photos/lake.jpg'),cv=document.createElement('canvas');cv.width=cv.height=256;const g=cv.getContext('2d',{willReadFrequently:true});g.drawImage(I,0,0,256,256);const D=g.getImageData(0,0,256,256).data;const at=(u,v)=>{let r=0,q=0,b=0,n=0;for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){const x=Math.max(0,Math.min(255,Math.round(u*255)+i)),y=Math.max(0,Math.min(255,Math.round(v*255)+j)),k=(y*256+x)*4;r+=D[k];q+=D[k+1];b+=D[k+2];n++}return[r/n,q/n,b/n]};
+const W=11.4,N=58,cls=(u,v)=>{const[r,q,b]=at(u,v),l=(r+q+b)/3;return l>150?2:(b>r*1.08&&l<112)?0:1};const noise=(x,z)=>.5+.5*Math.sin(x*1.3+z*.7)*Math.cos(z*1.1-x*.4)+.25*Math.sin(x*3.1)*Math.sin(z*2.7);
+// how far each spot has turned: 0 = still a photo, 1 = low poly
+const turn=(u,v)=>(u*.62+(1-v)*.0+v*.55)-.09;const V=[];for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){const e=i%N&&j%N,u=(i+(e?(rn()-.5)*.55:0))/N,v=(j+(e?(rn()-.5)*.55:0))/N,c=cls(u,v);V.push({u,v,c,h:c==0?0:.13+.42*Math.max(0,noise(u*9,v*9))*(.6+rn()*.5)})}
+for(const p of V)if(p.c==2){p.c=1;p.cloud=1}
+const PP=[],UV=[],LP=[],LC=[],tr=(a,b,c)=>{const u=(a.u+b.u+c.u)/3,v=(a.v+b.v+c.v)/3,t=turn(u,v)+(rn()-.5)*.09;const X=p=>(p.u-.5)*W,Z=p=>(p.v-.5)*W;if(t<.5){const up=t>.455?rn()*.35:0;for(const p of[a,b,c]){PP.push(X(p),up,Z(p));UV.push(p.u,1-p.v)}}else{const w=(a.c==0)+(b.c==0)+(c.c==0)>=2,h=t<.57?(.57-t)/.07*(.15+rn()*.75):0;const s=h>0?.9:1,mx=(X(a)+X(b)+X(c))/3,mz=(Z(a)+Z(b)+Z(c))/3;const q=new T.Color(w?pick(['#2f9fc0','#37aac8','#2a93b8']):pick(['#5da552','#6fb75f','#4c9449','#84c26c','#a3c56a']));const f=at(u,v);if(!w)q.lerp(new T.Color(f[0]/255,f[1]/255,f[2]/255).convertSRGBToLinear(),.16);q.offsetHSL(0,0,(rn()-.5)*.03);for(const p of[a,b,c]){LP.push(mx+(X(p)-mx)*s,(w?0:p.h)+h,mz+(Z(p)-mz)*s);LC.push(q.r,q.g,q.b)}}};
+for(let j=0;j<N;j++)for(let i=0;i<N;i++){const a=V[j*(N+1)+i],b=V[j*(N+1)+i+1],c=V[(j+1)*(N+1)+i],d=V[(j+1)*(N+1)+i+1];if(rn()<.5){tr(a,c,b);tr(b,c,d)}else{tr(a,c,d);tr(a,d,b)}}
+const geo=(p,o)=>{const q=new T.BufferGeometry();q.setAttribute('position',new T.Float32BufferAttribute(p,3));for(const k in o)q.setAttribute(k,new T.Float32BufferAttribute(o[k],k=='uv'?2:3));q.computeVertexNormals();return q};
+const PH=await tex('photos/lake2.jpg');const pm=mesh(geo(PP,{uv:UV}),new T.MeshBasicMaterial({map:PH,side:2,color:'#ffffff'}));pm.castShadow=true;mesh(geo(LP,{color:LC}),flat({vertexColors:true,side:2}));
+// slab under the finished side: soil steps that thin out to a paper edge under the photo
+{const K=new Kit,n=30;for(let i=0;i<n;i++)for(const s of[0,1]){const u=(i+.5)/n,t=s?turn(u,1):turn(1,u);const d=Math.max(.05,Math.min(1,(t-.47)/.14))*2.6;const x=s?(u-.5)*W:W/2-.05,z=s?W/2-.05:(u-.5)*W;let y=-.02;for(const[c,f]of[['#86b96b',.05],['#b98d5f',.3],['#95704c',.32],['#6b4c36',.33]]){const h=d*f;K.box(s?W/n+.005:.1,h,s?.1:W/n+.005,t<.5?'#f4f1e8':c,x,y-h,z,0,0,0,.02);y-=h}}K.to()}
+{const b=mesh(new T.PlaneGeometry(W,W),new T.MeshBasicMaterial({map:PH,side:2}));b.rotation.x=-Math.PI/2;b.position.y=-.045}
+// life on the finished side
+const land=[],wat=[];for(const p of V){const t=turn(p.u,p.v);if(t>.6&&p.u<.97&&p.v<.97)(p.c?land:wat).push(p)}const K=new Kit;for(let i=0;i<260;i++){const p=pick(land);tree(K,(p.u-.5)*W,p.h-.03,(p.v-.5)*W,.42+rn()*.5)}K.to();
+const far=(p,L)=>L.every(q=>Math.hypot(p.u-q.u,p.v-q.v)>.12),OK=[];for(const p of wat){if(OK.length>5)break;let free=1;for(let a=0;a<8;a++)for(const r of[.04,.065])if(cls(Math.min(1,p.u+Math.cos(a*.785)*r),Math.min(1,p.v+Math.sin(a*.785)*r))!=0)free=0;if(free&&far(p,OK))OK.push(p)}OK.forEach((p,i)=>ship(S,(p.u-.5)*W,.1,(p.v-.5)*W,-.7+i*.5,.46,{c:['#1f4f8a','#8a3b32','#2f7f74','#5a4a8a'][i%4]}));
+for(const p of V)if(p.cloud&&turn(p.u,p.v)>.6&&rn()<.1){const g=grp(S,(p.u-.5)*W,1.7+rn()*.5,(p.v-.5)*W,rn()*3,.55+rn()*.4),Q=new Kit;for(const[a,b,d,r]of[[0,0,0,.42],[.42,-.06,.05,.3],[-.42,-.07,0,.31],[.12,.2,0,.27]])Q.ico(r,'#ffffff',a,b,d,1);Q.to(g)}
+// stars and thin air above
+{const c=document.createElement('canvas');}
+view(7.15,[.0,-.2,.0],38,40,-.1);R.render(S,C);document.body.insertAdjacentHTML('afterbegin','<svg width=1080 height=1920 style="z-index:-1">'+[...Array(90)].map(()=>`<circle cx="${rn()*1080}" cy="${rn()*620}" r="${1+rn()*2.2}" fill="#fff" opacity="${.3+rn()*.7}"/>`).join('')+'</svg>');
+tag(null,270,400,'Real photo, from orbit');tag(null,800,1290,'Same place, low poly','o');cap('over a mountain?');

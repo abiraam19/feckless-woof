@@ -1,0 +1,23 @@
+// Mockup 2: a real 1912 photo of the empty lock opens up and the lock is built out of it in low poly.
+import{T,R,S,C,rn,pick,Kit,lights,view,px,flat,mesh,grp,man,tree,tag,cap,tex}from'./kit.js';
+document.body.style.background='linear-gradient(#e9b872,#f6dcae 45%,#c98f5c)';lights({q:12,k:2.6,h:1.05,c:'#ffe9c4'});
+const PW=9.6,PH_=PW*2830/3720,PY=-.35;const t=await tex('photos/lock2.jpg');
+// the print: thick card, white border, warm tone; the lower part breaks into tiles
+const nx=26,ny=20,FL=[];for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const w=PW/nx,h=PH_/ny,x=-PW/2+(i+.5)*w,y=PY+(j+.5)*h,d=Math.hypot((x-.9)/3.1,(y-PY-.2)/2.7);const g=new T.PlaneGeometry(w,h),u=g.attributes.uv;for(let k=0;k<4;k++)u.setXY(k,(i+u.getX(k))/nx,(j+u.getY(k))/ny);const loose=d+rn()*.22;const m=new T.MeshBasicMaterial({map:t,side:2,color:'#ffe6c2'});const q=mesh(g,m);q.position.set(x,y,-3.0);if(loose<1){const a=(1-loose);if(loose<.74){q.visible=false;continue}q.position.z+=.3+a*5*rn();q.position.y+=a*2.4*rn();q.position.x+=(rn()-.5)*a*2;q.rotation.set(a*4*(rn()-.5),a*5*(rn()-.5),a*3*(rn()-.5));q.scale.setScalar(.92)}}
+{const K=new Kit;for(const[w,h,x,y]of[[PW+.5,.25,0,PY+PH_],[.25,PH_,-PW/2-.125,PY],[.25,PH_,PW/2+.125,PY]])K.box(w,h,.12,'#fffaf0',x,y,-3.06,0,0,0,0);K.to();const b=mesh(new T.PlaneGeometry(PW,PH_),new T.MeshBasicMaterial({color:'#3a2a1e'}));b.position.set(0,PY+PH_/2,-3.13)}
+// the lock coming out of it
+const CN='#fbf1da',K=new Kit,ZE=5.0,H=2.35,F=-.55;K.box(8.6,.5,ZE+3.0,'#b98d5f',0,F-.5,(ZE-3)/2,0,0,0,.02).box(8.6,.55,ZE+3.0,'#95704c',0,F-1.05,(ZE-3)/2,0,0,0,.02).box(8.6,.6,ZE+3.0,'#6b4c36',0,F-1.65,(ZE-3)/2,0,0,0,.02);
+const steps=[[-3.0,2.0,H],[-1.0,1.7,H*.96],[.7,1.5,H*.78],[2.2,1.4,H*.52],[3.6,1.4,H*.26]];for(const[z,d,h]of steps)for(const x of[-1.35,2.75]){K.box(1.0,h,d-.03,CN,x,F,z+d/2,0,0,0,.03);for(let i=1;i<h/.42;i++)K.box(1.02,.025,d-.03,'#e0d2b2',x,F+i*.42,z+d/2,0,0,0,0);if(h>1.2)for(let i=0;i<3;i++)K.box(.02,h-.2,.08,'#d3c39f',x<0?-.84:2.24,F+.05,z+.3+i*d/3)}
+K.box(3.1,.1,ZE+3,'#e6d9ba',.7,F,(ZE-3)/2);for(let i=0;i<9;i++)for(const x of[-.35,.35,1.05,1.75])K.box(.3,.03,.3,'#8c7b62',x,F+.1,-2.5+i*.85);// culvert openings in the floor
+// earth banks and jungle outside the walls
+for(const[x,w]of[[-3.1,2.4],[3.8,1.0]]){K.box(w,1.1,ZE+3,'#a87b50',x,F,(ZE-3)/2,0,0,0,.03).box(w,.12,ZE+3,'#86b96b',x,F+1.1,(ZE-3)/2)}for(let i=0;i<34;i++)tree(K,-4.1+rn()*1.9,F+1.2,-2.4+rn()*7,.7+rn()*.7);K.to();
+// steel gate leaf going up, wrapped in scaffolding, as in the photographs
+{const G=new Kit;G.box(1.5,2.1,.2,'#5d7f96',0,0,0);for(let i=0;i<8;i++)G.box(1.52,.05,.26,'#44647c',0,.1+i*.27,0);const g=grp(S,.0,F+.1,1.25,.32);G.to(g);const s=new Kit;for(const x of[-.85,-.3,.3,.85])for(const z of[.28,.62])s.box(.045,2.45,.045,'#c98a50',x,0,z);for(let k=1;k<5;k++)s.box(1.85,.035,.42,'#d9a566',0,k*.52,.45).box(1.85,.03,.03,'#a86d3c',0,k*.52+.2,.64);s.box(.04,2.6,.04,'#a86d3c',-.3,0,.66,0,0,.6);s.to(g);for(const[x,k]of[[-.6,1],[.1,2],[.6,3],[-.3,4],[.55,1]])man(g,x,k*.52+.035,.45,1.15,{hat:'#f3deb0',c:pick(['#fbf6ea','#d9c7a4','#8fa7b8']),r:Math.PI+rn()*.6-.3,arm:-1.6})}
+// travelling crane with a bucket
+{const G=new Kit,y=F+H-.0,Y='#e2603c';for(const x of[-1.35,2.75])for(const z of[-.5,.5])G.box(.12,1.5,.12,Y,x,y,z);for(const z of[-.5,.5])G.box(4.5,.16,.14,Y,.7,y+1.5,z).box(4.5,.08,.08,Y,.7,y+1.95,z);for(let i=0;i<14;i++)for(const z of[-.5,.5])G.box(.05,.5,.05,'#b8472a',-1.4+i*.32,y+1.55,z,0,0,i%2?.6:-.6);G.box(.6,.35,1.3,'#38506a',.4,y+1.65,0).box(.02,1.7,.02,'#2b3a4a',.4,y+.0,0).cyl(.3,.2,.42,8,'#5b6f80',.4,y-.35,0);G.to()}
+// steam shovel train and the crew
+{const g=grp(S,1.2,F+.1,3.2,-.4,1.15),G=new Kit;G.box(1.0,.12,.5,'#38424c',0,.1,0).box(.62,.42,.46,'#b8402f',-.14,.22,0).box(.7,.06,.54,'#2f3a44',-.14,.64,0).cyl(.07,.09,.36,7,'#2f3a44',-.3,.68,0);for(const x of[-.35,0,.35])for(const z of[-.24,.24])G.add(new T.CylinderGeometry(.1,.1,.06,9),'#20262c',x,.1,z,0,1.57);G.box(1.0,.08,.09,'#d9a13a',.65,.75,0,0,0,.62).box(.07,.7,.07,'#d9a13a',.98,.55,0,0,0,-.4).box(.26,.22,.28,'#7c8790',1.1,.42,0);G.to(g)}
+for(let i=0;i<15;i++)man(S,-.4+rn()*2.2,F+.1,-1.9+rn()*6.2,1.3,{hat:'#f3deb0',c:pick(['#fbf6ea','#d9c7a4','#8fa7b8','#c97f56'])});for(let i=0;i<12;i++){const q=pick(steps.slice(0,3));man(S,rn()<.5?-1.35+(rn()-.5)*.6:2.75+(rn()-.5)*.6,F+q[2],q[0]+.2+rn()*(q[1]-.4),1.3,{hat:'#f3deb0',c:pick(['#fbf6ea','#d9c7a4','#8fa7b8','#c97f56'])})}
+for(let i=0;i<26;i++){const b=new Kit;b.box(.16,.16,.16,pick([CN,'#e6d9ba','#d9a566']),0,0,0,rn()*3,rn()*3,rn()*3);b.to(grp(S,-1.8+rn()*5,.6+rn()*3.4,-2.3+rn()*2.2,0,.6+rn()))}
+view(6.45,[.1,1.75,.0],-33,27,-.15);R.render(S,C);
+tag(null,770,265,'Real photo, about 1912');tag(null,300,1330,'Built from it','o');cap('almost exactly that');
