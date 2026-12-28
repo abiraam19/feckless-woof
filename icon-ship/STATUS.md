@@ -9,3 +9,5 @@ Order of work (record first, then render: the voice model and the browsers do no
 5. Send the film to the user, push notification, update the progress page
 
 Photo used in the film: Chakie2, Wikimedia Commons, CC BY-SA 4.0 (credit shown on screen and at the end).
+
+STATUS: finished. Final file out/the-city-that-floats-1080p.mp4 (1:54, 1080x1920, 30 fps) was sent to the user. To rebuild: node render.cjs 4 1.5, then sound.py, then join.sh.
