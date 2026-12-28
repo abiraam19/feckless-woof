@@ -29,7 +29,7 @@ jobs:
           # 16 machines x 4 workers, 10 frames at a time, dealt out like cards so slow shots are shared
           for w in 0 1 2 3; do S=""; for ((i=A+(M*4+w)*10; i<Z; i+=640)); do e=$((i+10)); S="$S $i-$((e<Z?e:Z))"; done
             [ -n "$S" ] && node ../kit/render.cjs . out/f $S > out/r$w.log 2>&1 & done; wait
-          touch out/rx.log; cat out/r?.log; if grep -qE "ERR|404" out/r?.log; then exit 1; fi; mkdir -p out/f
+          nproc; lscpu | grep -E 'Model name|MHz' || true; touch out/rx.log; cat out/r?.log; if grep -qE "ERR|404" out/r?.log; then exit 1; fi; mkdir -p out/f
       - uses: actions/upload-artifact@v4
         with: { name: "f-${{ matrix.m }}", path: "first72/pixel/ep*/out/f", retention-days: 2, compression-level: 0, if-no-files-found: ignore }
   join:
