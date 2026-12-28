@@ -63,9 +63,9 @@ for v in C['VO']:
     p=f"{H}/dub/{v['id']}.wav"
     if os.path.exists(p):
         if v['id']=='p2':continue
-        voice(m,p,v['t']-.05,-3 if v['who']=='nell' else -3.5)
+        quiet=not any(abs(q['t']-v['t']-v['d']/2)<v['d']/2+.8 for q in C['STEPS']);voice(m,p,v['t']-.05,(1.5 if quiet else 0)-(0 if v['who']=='nell' else .5))
 w=json.load(open(H+'/dub/p2.json'))['words'];x,r=sf.read(H+'/dub/p2.wav')
 for i,u in enumerate((.6,1.55,2.5)):      # One. Two. Three. each on its beat
-    k=i if len(w)==3 else i;a0,b0=w[k][1],w[k][2];y=x[int(max(0,a0-.04)*r):int((b0+.12)*r)].copy();f=int(.02*r);y[:f]*=np.linspace(0,1,f);y[-f:]*=np.linspace(1,0,f);sf.write(H+f'/out/c{i}.wav',y,r);voice(m,H+f'/out/c{i}.wav',A('count',u+.08),-4)
+    k=i if len(w)==3 else i;a0,b0=w[k][1],w[k][2];y=x[int(max(0,a0-.04)*r):int((b0+.12)*r)].copy();f=int(.02*r);y[:f]*=np.linspace(0,1,f);y[-f:]*=np.linspace(1,0,f);sf.write(H+f'/out/c{i}.wav',y,r);voice(m,H+f'/out/c{i}.wav',A('count',u+.08),0)
 # real silences: before the window breaks, under the truck, before the eye opens
 m.out(H+'/out/mix.wav',silent=((s-.33,s-.02),SIL,(e+.62,e+.84)))

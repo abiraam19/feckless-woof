@@ -17,4 +17,4 @@ export const EVENT = { start: [0, 1, 2].map((f) => [FX[f], FZ[f] - 48, FY[f]]), 
 // night 62: it straddles the ruin and folds down where the house stood
 export const FOLD = { feet: [[-4.1, -29.6, 0, 2.4], [-4.4, -14.4, 0, .75], [-21.9, -30, 0, -H]], hi: [-11, 16.5, -22], lo: [-12.0, 8.1, -22], T: 3.6 };
 // Nell and Pip: their run from the door, through the gate, to the truck (story seconds). [t, x, z]
-export const RUN = [[-7.6, -10.4, -23.6], [-6.8, -8.2, -23.6], [-2.6, 4.7, -12.9]];
+export const RUN = [[-7.6, -10.4, -23.6], [-6.8, -8.2, -23.6], [-3.7, 4.7, -12.9]];

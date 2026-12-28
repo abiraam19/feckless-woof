@@ -5,7 +5,9 @@ SR=48000;rg=np.random.default_rng(4);pi2=2*np.pi
 class Mix:
     def __init__(s,D):s.D=D;s.n=int(D*SR);s.dry=np.zeros((s.n+SR*6,2));s.wet=s.dry.copy();s.v=s.dry.copy()
     def put(s,x,a,db,pan=0,wet=.3,voice=0):
-        i=int(a*SR);x=np.asarray(x)*10**(db/20);x=x[:max(0,len(s.dry)-i)];st=np.stack([x*np.cos((pan+1)*np.pi/4),x*np.sin((pan+1)*np.pi/4)],1)*1.414
+        x=np.asarray(x)*10**(db/20)
+        if a<0:x=x[int(-a*SR):];a=0
+        i=int(a*SR);x=x[:max(0,len(s.dry)-i)];st=np.stack([x*np.cos((pan+1)*np.pi/4),x*np.sin((pan+1)*np.pi/4)],1)*1.414
         if voice:s.v[i:i+len(x)]+=st
         else:s.dry[i:i+len(x)]+=st;s.wet[i:i+len(x)]+=st*wet
     def out(s,path,silent=(),lufs=-14.):
