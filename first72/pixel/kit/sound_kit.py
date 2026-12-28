@@ -1,5 +1,5 @@
 # Shared sound kit for the series. An episode sets H (its folder), runs this file, places sounds by CUE and shot name, then calls finish().
-import sys,json,re,time,subprocess
+import os,sys,json,re,time,subprocess
 import numpy as np,soundfile as sf
 from scipy.signal import butter,sosfilt,fftconvolve,resample_poly
 from scipy.ndimage import minimum_filter1d,uniform_filter1d
@@ -25,6 +25,14 @@ def engine(a,z,db):d=z-a;t=tt(d);f=48+34*np.minimum(1,t/1.2);put((saw(f)*.6+np.s
 def thunder(a,db,p=0):d=2.8;t=tt(d);put((nz(d,30,220)*np.exp(-t*1.5)*wob(d,.5,1,9)+.5*nz(d,200,1800)*np.exp(-t*7))*env(d,.01,.4),a,db,'hall',p)
 def wet(a,db,p=0):d=.2;t=tt(d);put(nz(d,300,2400)*np.exp(-t*24)+.7*np.sin(ph(95-150*t))*np.exp(-t*20),a,db,'room',p)
 def tune_(a,d,db):t=tt(d);put(np.sin(ph(500+1700*(t/d)))*env(d,.05,.2)*wob(d,.2,1,20),a,db,'room')
+SFX=H+'/../sfx'
+def clip(name,a,db,where='room',p=0,s0=0,z=None,fo=.15,lo=0,hi=0):      # a sound from the library sfx/ (made with MOSS-SoundEffect): from second s0, at most z seconds
+    x,r=sf.read(f'{SFX}/{name}.wav');x=x if x.ndim==1 else x.mean(1);x=x[int(s0*r):int((s0+z)*r) if z else None].copy()
+    if r!=SR:x=resample_poly(x,SR,r)
+    n=len(x);f=min(n//3,int(fo*SR));x[-f:]*=np.linspace(1,0,f)**1.5;k=min(n//4,96);x[:k]*=np.linspace(0,1,k)
+    if lo:x=sosfilt(butter(2,lo,'low',fs=SR,output='sos'),x)
+    if hi:x=sosfilt(butter(2,hi,'high',fs=SR,output='sos'),x)
+    put(x,a,db,where,p)
 B_=LT[LT.index('# ================= voices'):].replace("/tmp/lt-","/tmp/f1-")
 for o_,n_ in(("/dub/","/dub2/"),("duck(M,.20,.60)",".8*duck(M,.20,.55)"),("TGT=6.5","TGT=8.2"),("np.clip(sp,0,1),6000","np.clip(sp,0,1),24000"),("G,int(.12*SR)","G,int(.7*SR)"),(",.12,1.8)",",.36,1.1)"),("Q=duck(X,","Q=duck(FX*X,")):assert o_ in B_,o_;B_=B_.replace(o_,n_)
 FX=.965      # effects 3.5% quieter than the first mix, the user's wish from episode 2 on
