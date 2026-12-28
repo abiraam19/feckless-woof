@@ -66,7 +66,7 @@ breath(S('only')+.6,.5,-19,True,.1);breath(S('only')+1.7,.5,-18,False,.1);[step(
 whoosh(C['drop']+.25,.45,-15,300,1800);(clip('splash',sp-.03,-4,fo=.6),thud(sp,-12,.9,120,45)) if NEW else splash(sp,-5);bubbles(sp+.35,sp+1.25,-19);ringer(sp+.05,sp+.6,-25,.1,0,'room',500);static(sp+.55,sp+.8,-22);thud(HA,-7,2.2,80,26)
 a=C['hands'];[thud(a-.05+i*.17,-15-i%2*2,.5,150,60) for i in range(5)];creak(a+.8,.7,-19,260,190);creak(C['listen']-.1,.8,-22,240,170);breath(C['listen']+.9,.6,-21,True,.1)
 o=C['r0']-.62;clack(o,-9,1300);static(o,o+.45,-10);tune_(o+.08,.9,-18);static(o+.4,ck,-31);buzz(o,ck,-34,120)
-[step(S('radio')+.12+i*.44,-20,-.2,False) for i in range(4)];static(C['off']-.2,C['off']-.03,-16);moan(S('ringed')+.4,1.2,-23,70,-.5);[thud(S('ringed')+.3+i*.5,-19,.5,150,60) for i in range(2)]
+thud(.14,-9,.8,150,48);thud(.2,-17,.3,900,200);thud(S('haleface')+.02,-16,1.1,80,38);moan(S('haleface')+.1,.8,-20,74,.1);[thud(S('glass')+.05+i*.16,-17,.4,170,60) for i in range(3)];thud(S('last')+.02,-13,1.4,70,34);breath(S('last')+1.2,1.1,-23,True,0);moan(S('last')+2.3,1.3,-22,64,0);[step(S('radio')+.12+i*.44,-20,-.2,False) for i in range(4)];static(C['off']-.2,C['off']-.03,-16);moan(S('ringed')+.4,1.2,-23,70,-.5);[thud(S('ringed')+.3+i*.5,-19,.5,150,60) for i in range(2)]
 clack(ck,-4,900,-.1);clack(ck+.05,-10,500,-.1);thud(ck,-12,.8,120,50)
 z=C['sixty'];thud(z,-6,3.,85,27);braam(z,-9,36.7,3.);horde(z+1.6,END-1.6,-26);thunder(z+3.1,-16,-.4);[tick(z+i,-17,1500,.2*(-1)**i) for i in range(1,int(END-z-1))]
 finish(silent=[(C['deadE']+.55,C['bar']-.14),(HA+.45,C['stop']-.5),(C['stopE']+.25,C['hands']-.2),(ck+.2,six-.12)])
