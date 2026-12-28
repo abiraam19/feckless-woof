@@ -31,9 +31,9 @@ scare(TU+.02,-8,2.4);drum(TU+.02,-7);braam(TU+.05,-11,34.6,2.6)
 x=C['so']-.1;i=0
 while x<S('fall')-.05:bass((26,26,24,22)[i%4],x,-18,.26);drum(x,-13) if i%2==0 else tick(x,-24,1500);x+=.36;i+=1
 swell(C['threw']-.4,C['threw']+.15,-15);piano(69,SP+.5,-17,0,4.);piano(65,SP+1.2,-19,.2,4.)
-strings(C['foll'],C['all']-.5,-22,(38,50,57,58,62),1.2,.4,1700,0,1);swarm(C['oneby']-.1,C['all']-.4,-23,(62,63,69,74),1.2,.6,.3);x=C['foll'];i=0
-while x<C['all']-.6:drum(x,-15+i*.25);bass(26,x+.02,-19,.4);x+=.62;i+=1
-air(HA,C['beh'],-32,60,380,.3,.5);heart(C['but'],-15);heart(C['but']+1.2,-14);braam(C['hale']-.1,-14,36.7,2.4);dread(C['hale'],C['look']+.2,-23,36.7,.5,.1)
+strings(C['foll'],HA-.35,-25,(38,50,57,58,62),1.2,.4,1700,0,1);swarm(C['oneby']-.1,HA-.3,-26,(62,63,69,74),1.2,.6,.3);x=C['foll'];i=0
+while x<HA-.5:drum(x,-16+i*.2);bass(26,x+.02,-20,.4);x+=.62;i+=1
+air(HA,C['beh'],-32,60,380,.3,.5);heart(C['but'],-18);heart(C['but']+1.2,-16);braam(C['hale']-.1,-14,36.7,2.4);dread(C['hale'],C['look']+.2,-23,36.7,.5,.1)
 swarm(C['look']+.3,AC+.02,-22,(69,70,75),1.6,.5,.02);scare(AC+.02,-10,2.);drum(AC,-9)
 chords(C['beh']-.2,END,-20,2,3.6,0);choir(C['dark']+1.7,END,-23,(38,50,53,57),.8,2.2);braam(C['four8']+2.4,-11,36.7,3.)
 [piano(m,L[0]['b']*0+C['four8']+.9+i*.85,-18,.2*(-1)**i,3.8) for i,m in enumerate(ELI[:5])] if isinstance(globals().get('L'),list) else eli(C['four8']+.9,-18,.85,5)
@@ -49,10 +49,10 @@ r_=np.random.default_rng(8)      # after the rain: single drops, nothing else
 for x in r_.uniform(DRY+.4,TU-.2,12):tick(x,-29-5*r_.random(),2300+1800*r_.random(),r_.uniform(-.7,.7))
 [creak(TU-.02+i*.03,.25,-12-i,50+i*12,170,(-1)**i*.6) for i in range(6)];clip('horde',TU+.1,-15,z=C['so']-TU+1.5,fo=.8)
 whoosh(C['threw']+.05,.6,-13,400,3500,.3);breath(C['threw']-.2,.35,-15,True)
-clip('splash_a',SP-.12,-13,p=.2,fo=1.2);thud(SP,-13,1.6,80,34);tune_(SP+.15,.5,-24)
-clip('horde',C['foll']-.1,-13,z=7.5,fo=1.2);x=C['foll'];i=0
-while x<C['all']-.7:step(x,-18-(i%3)*2,.8*((i*37%20)/10-1),i%2==0);x+=.13+.05*(i%3);i+=1
-[thud(C['foll']+.4+i*.7,-15,.6,130,55,'room') for i in range(5)];[clip('splash_a' if i%2 else 'splash_b',C['over2']+.35+i*.55,-20-i,p=.4,fo=.8,lo=2600) for i in range(4)]
+clip('splash',SP-.12,-11,p=.2,fo=1.2);thud(SP,-13,1.6,80,34);tune_(SP+.15,.5,-24)
+clip('horde',C['foll']-.1,-17,z=HA-C['foll']-.15,fo=.5);x=C['foll'];i=0
+while x<HA-.4:step(x,-20-(i%3)*2,.8*((i*37%20)/10-1),i%2==0);x+=.13+.05*(i%3);i+=1
+[thud(C['foll']+.4+i*.6,-15,.6,130,55,'room') for i in range(5)];[clip('splash',C['over2']+.3+i*.4,-19-i,p=.4,fo=.4,z=.8,lo=2600) for i in range(3)]
 breath(HA+.6,.8,-17,True,.1);wind(HA,END,-33);[tick(x,-31,2600,.4) for x in np.arange(HA+.3,C['hale'],.8)]
 step(S('hale')+.1,-19,.2,False);creak(AC-.1,.4,-10,40,110,.3);bare(AC+.1,-20);growl(AC+.5,.9,-15,.3)
 [(thud(C['dark']+i*.21,-13-i%2*2,1.1,95-i*4,38),clack(C['dark']+i*.21,-17,600-i*30,(-1)**i*.5)) for i in range(9)];d=1.9;t=tt(d);put(np.sin(ph(118-80*(t/d)**1.4))*env(d,.1,.5)+.4*np.sin(ph(236-160*(t/d)**1.4))*env(d,.1,.5),C['dark'],-19,'hall')
