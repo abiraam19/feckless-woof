@@ -63,7 +63,7 @@ door_(C['slam1'],-4);scare(C['slam1']+.02,-13,1.);[thud(C['slam1']+.32+i*.23,-10
 [clack(x,-23,3000,.3*(-1)**i) for i,x in enumerate(np.arange(S('aisle'),S('off'),.37))];feet(S('aisle'),S('hale'),.2,-17);sprinters(S('aisle'),S('outside'),-20);sprinters(S('outside'),S('hale')+.1,-12);braam(S('outside'),-10,36.7,2.4)
 [whoosh(S('windows')+i*.22,.24,-15,260,1500,.5*(-1)**i) for i in range(6)];strings(S('aisle'),C['lost'],-20,(57,58,63,64),.6,.1,2300,0,3)
 z=S('hale');door_(z+.05,-7);sprinters(z,S('flick')+.05,-13);growl(z+.3,1.3,-10,0);swell(z,C['lost'],-13);clack(C['lost'],-10,420);bare(C['lost']+.12,-12);braam(C['lost']+.05,-11,34.6,2.4)
-z=S('flick');[tick(z+x,-11,2700) for x in (.42,.6,1.,1.2)];d=.42;put(saw(np.full(len(tt(d)),100.))*env(d,.01,.02),z,-26,'room');braam(z+.6,-9,34.6,1.4);scare(z+1.2,-6,1.4);drum(z+.6,-7);drum(z+1.2,-5);sprinters(z+1.2,S('off')+.1,-9);growl(z+.62,.4,-13);growl(z+1.2,.7,-9)
+z=S('flick');[tick(z+x,-11,2700) for x in (.36,.54,.9,1.08)];d=.42;put(saw(np.full(len(tt(d)),100.))*env(d,.01,.02),z,-26,'room');braam(z+.54,-9,34.6,1.4);scare(z+1.08,-6,1.4);drum(z+.54,-7);drum(z+1.08,-5);sprinters(z+1.08,S('off')+.1,-9);growl(z+.62,.4,-13);growl(z+1.2,.7,-9)
 z=S('off');sprinters(z,C['gate']+1.,-15);thud(z+.55,-8,.4,110,50,'room');thud(z+.85,-9,.4,110,50,'room');feet(z+.9,S('gate')+1.5,.2,-16)
 # ================= 1:58 PM: the gate
 clip('horde',C['gate'],-29,z=C['push']-C['gate'],fo=.5,lo=900);[tone(C['gate']+i*1.1,.3,620,-31) for i in range(int((C['iE']-C['gate'])/1.1))];dread(C['gate'],C['iE'],-23,34.6,.5,.5);creak(S('steel')+.1,.8,-19,40,130);thud(C['two'],-12,.8,60,30,'hall');creak(S('wheel')+.3,.4,-19,150,380)
