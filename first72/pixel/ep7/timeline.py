@@ -2,9 +2,9 @@
 import json,os,numpy as np,soundfile as sf,script as M
 from scipy.ndimage import uniform_filter1d as uf
 H=os.path.dirname(os.path.abspath(__file__));os.makedirs(H+'/dub2',exist_ok=True)
-GAP=dict(n1=1.9,n2=1.5,e1=1.0,n3=2.2,n4=.8,e2=2.6,n5=.8,n6=4.1,n7=7.2,e3=8.4,n8=5.2,r1=.9,n9=1.5,n10=2.0,n11=5.4,n14=2.6,n15=5.6)
+GAP=dict(n1=2.5,n2=1.5,e1=1.0,n3=2.2,n4=.8,e2=2.6,n5=.8,n6=4.1,n7=7.2,e3=8.4,n8=6.2,r1=.9,n9=1.5,n10=2.0,n11=5.4,n14=2.6,n15=5.6)
 HOLD=dict(n1=.5,n2=.5,e1=.5,n3=.5,n4=.5,e2=.4,n5=.5,n6=.6,n7=.5,e3=.3,n8=.5,r1=.6,n9=.5,n10=.5,n11=.55,n14=.6,n15=.6)
-EXTRA=dict(n1={'turned.':1.7,'tracks,':.35},n2={'away.':.7,'waist.':.7,'them.':.7},e1={'you.':.7},n3={'nurse.':.6,'fever.':.7,'hours.':.8},n4={'rest.':.7},n5={'first.':.7,'hands.':.7,'takes.':.6},n6={'feet.':.9},n8={'gate.':.7,'steel.':.6,'side.':.8},r1={'Mara.':.9,'sorry.':.8},n10={'him.':.7},n11={'gate.':.6,'house.':.8,'train.':1.1},n14={'softly.':1.2},n15={'down.':.7})
+EXTRA=dict(n1={'turned.':2.0,'tracks,':.35},n2={'away.':.7,'waist.':.7,'them.':.7},e1={'you.':.7},n3={'nurse.':.6,'fever.':.7,'hours.':.8},n4={'rest.':.7},n5={'first.':.7,'hands.':.7,'takes.':.6},n6={'feet.':.9},n8={'gate.':.7,'steel.':.6,'side.':.8},r1={'Mara.':.9,'sorry.':.8},n10={'him.':.7},n11={'gate.':.6,'house.':.8,'train.':1.1},n14={'softly.':1.2},n15={'down.':.7})
 import difflib,re
 NUM={'60':'sixty','10':'ten','6':'six','3':'three','2':'two','214':'twofourteen','12':'twelve','40':'forty','4':'four','36':'thirtysix','72':'seventytwo','mr':'mister','24':'twentyfour','48':'fortyeight','1':'one','100':'onehundred','mr':'mister'};nr=lambda w:NUM.get(re.sub('[^a-z0-9]','',w.lower()),re.sub('[^a-z0-9]','',w.lower()))
 def align(W,text):      # the words as written in the script, on the times heard
@@ -17,7 +17,7 @@ def align(W,text):      # the words as written in the script, on the times heard
             else:p,q=W[a][1],W[b-1][2];o.append([T[c+k],p+(q-p)*k/(d-c),p+(q-p)*(k+1)/(d-c)])
         if tag=='replace':print('heard',[w[0] for w in W[a:b]],'script',T[c:d])
     return o
-KEEP=2.6;t=.12;L=[];seg=[]
+KEEP=2.6;t=1.25;L=[];seg=[]
 for pid,ref,_,ls in M.PASS:
     W=[]
     for w in json.load(open(f'{H}/dub/{pid}.json'))['words']:

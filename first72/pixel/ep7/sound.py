@@ -34,10 +34,10 @@ def knock(a,db):thud(a,db,.35,150,85,'hall');clack(a,db-7,520);put(np.sin(ph(np.
 def sprinters(a,z,db,n=.055):clip('horde',a,db,z=max(.4,z-a),fo=.2,lo=1900);[bare(a+i*n,db-(i*7%5),((i*37)%20)/12-.8) for i in range(int((z-a)/n))]
 def door_(a,db):clack(a,db,240);thud(a+.01,db-1,.6,85,38,'room');clack(a+.09,db-8,900)
 # ================= 2:14 AM: the handle
-wind(0,S('plat'),-30);braam(.05,-14,34.6,2.4);lever_(.72,-8);drum(.8,-10);creak(1.25,.5,-15,60,240);dread(.1,C['turned']+.2,-21,34.6,.5,.2)
-T=C['turned']+.1;creak(T,1.3,-10,45,260,.1);run_(T,T+1.2,-18);braam(T,-10,34.6,3.);[slip(T+.75+i*.42,-13-i,.15*(-1)**i) for i in range(3)];growl(T+.7,1.,-17,.1);heart(T+.4,-14);heart(T+1.2,-13)
-feet(S('plat')-.2,S('leap')+.45,.26,-17);[breath(x,.26,-19,bool(i%2),.1) for i,x in enumerate(np.arange(S('plat'),S('leap')+.6,.52))];pulse(C['jump'],C['aE']+.1,-18,.36,up=2);clip('horde',S('plat'),-24,z=S('leap')-S('plat')+.5,fo=.5,lo=1000)
-plunge(S('leap')+.62,-9);plunge(S('leap')+.95,-11);slosh(S('leap')+1.4,C['last'],-19,.42)
+wind(0,S('plat'),-34);braam(.05,-16,34.6,1.6);lever_(.72,-10);drum(.8,-15);creak(1.0,.3,-19,60,240);dread(.1,C['turned']+.2,-26,34.6,.5,.2)
+T=C['turned']+.1;creak(T,1.2,-14,45,260,.1);run_(T,T+1.2,-18);braam(T,-11,34.6,1.9);[slip(T+.75+i*.42,-13-i,.15*(-1)**i) for i in range(3)];growl(T+.6,.9,-19,.1);heart(T+.4,-16);heart(T+1.2,-18)
+feet(S('plat')-.1,S('leap')+.45,.26,-22);[breath(x,.26,-19,bool(i%2),.1) for i,x in enumerate(np.arange(S('plat'),S('leap')+.6,.52))];pulse(C['jump'],C['aE']+.1,-24,.36,up=2);clip('horde',S('plat'),-30,z=S('leap')-S('plat')+.5,fo=.5,lo=1000)
+plunge(S('leap')+.62,-17);plunge(S('leap')+.95,-17);slosh(S('leap')+1.4,C['last'],-19,.42)
 # ================= the flooded tunnel
 tunnel(S('dark'),S('ledge')+.1,-31);swell(S('dark')-.5,S('dark')+.2,-19);chords(S('dark')+.1,C['flood'],-23,0,3.6,0);piano(50,S('dark')+.2,-16,0,5)
 slosh(S('dark')+.2,S('band'),-23,.66);strings(C['flood'],C['saved'],-25,(38,45,50),.8,.4,1100);dread(C['saved'],S('band')+.1,-23,34.6,.4,.4)
@@ -50,7 +50,7 @@ z=S('ledge');wind(z,C['night'],-33);[drip(z+.8+i*1.35,-23-(i%2)*3,.5*(-1)**i) fo
 # ================= eyes, hands, legs
 dread(S('below'),C['stop'],-22,34.6,.6,.3);clip('horde',S('below'),-26,z=1.6,fo=.5,lo=800);[moan(S('below')+.2,1.,-22,52,-.3)]
 creak(S('eyesz')+.5,.4,-18,60,170);piano(41,C['eyes'],-18,0,4);clack(S('handz')+.3,-14,700,.2);clack(S('handz')+.72,-16,650,.1);creak(S('handz')+.4,.4,-19,200,500,.2);growl(S('handz')+.5,.8,-20,.2)
-d=S('slope')-S('legz');t=tt(d);put(nz(d,40,300)*env(d,.1,.2)*wob(d,.5,1,3),S('legz'),-18,'hall');[thud(S('legz')+.2+i*.55,-16-(i%2)*2,.5,58,30,'hall',.5*(-1)**i) for i in range(int(d/.55))]
+d=S('slope')-S('legz');t=tt(d);put(nz(d,40,300)*env(d,.1,.2)*wob(d,.5,1,3),S('legz'),-18,'hall');[thud(S('legz')+.2+i*.55,-16-(i%2)*2,.5,58,30,'hall') for i in range(int(d/.55))]
 z=S('slope');[slip(z+i*.47,-24-(i%3)*2,((i*37)%20)/12-.8) for i in range(int((C['stop']-z)/.47))];slosh(z,C['ten']+.3,-22,.55);feet(C['ten']+.3,S('stop')-.1,.52,-22);tunnel(z,C['stop'],-31)
 # the dragging stops: nothing, one drip, nothing
 drip(C['gE']+1.9,-15,.1);d1=C['gE']+1.95
@@ -59,7 +59,7 @@ sprinters(C['hE']+.35,S('burst')+.1,-24);swell(C['hE'],S('burst')+.02,-14)
 # ================= they run
 z=S('burst');braam(z,-8,34.6,3.);drum(z,-6);scare(z,-10,1.6);sprinters(z,S('slam')+.9,-13);[slosh(z+i*.05,z+1.6,-15,.21) for i in (0,1.7)];growl(z+.3,1.2,-13,.2);pulse(z,C['gate']-.2,-13,.27,up=3);feet(S('sprint'),S('slam')+.2,.2,-15);[breath(x,.24,-17,bool(i%2),.1) for i,x in enumerate(np.arange(S('sprint'),C['gate'],.48)) if not C['dont']-.2<x<C['qE']]
 strings(S('sprint'),C['slam1'],-20,(50,57,58,63),.7,.15,2100,0,2);swell(S('train'),C['slam1'],-15);[thud(S('train')+.9+i*.12,-13,.2,130,70,'room') for i in range(3)]
-door_(C['slam1'],-4);scare(C['slam1']+.02,-13,1.);[thud(C['slam1']+.32+i*.23,-10-(i%3),.25,105,50,'room',.2*(-1)**i) for i in range(5)]
+door_(C['slam1'],-4);scare(C['slam1']+.02,-13,1.);[thud(C['slam1']+.32+i*.23,-10-(i%3),.25,105,50,'room') for i in range(5)]
 [clack(x,-23,3000,.3*(-1)**i) for i,x in enumerate(np.arange(S('aisle'),S('off'),.37))];feet(S('aisle'),S('hale'),.2,-17);sprinters(S('aisle'),S('outside'),-20);sprinters(S('outside'),S('hale')+.1,-12);braam(S('outside'),-10,36.7,2.4)
 [whoosh(S('windows')+i*.22,.24,-15,260,1500,.5*(-1)**i) for i in range(6)];strings(S('aisle'),C['lost'],-20,(57,58,63,64),.6,.1,2300,0,3)
 z=S('hale');door_(z+.05,-7);sprinters(z,S('flick')+.05,-13);growl(z+.3,1.3,-10,0);swell(z,C['lost'],-13);clack(C['lost'],-10,420);bare(C['lost']+.12,-12);braam(C['lost']+.05,-11,34.6,2.4)

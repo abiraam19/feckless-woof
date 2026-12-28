@@ -90,3 +90,13 @@ The dead are healing, one ability at a time: eyes (Ep 5), hands (Ep 6), legs (Ep
 - Signal from their childhood: three flashes, three knocks = "I'm here".
 - Mr. Hale: white hair, blue striped pajamas, brown slippers. He is always the first through a door and can now turn handles.
 - They are in the subway hall under the stadium, 14.4 m down. The shutter to the corridor is closed, the dead are behind it and its handle is moving.
+
+## Episode 7 kit and continuity (for Episode 8, "The Last Train")
+- `kit/subway.js`: one straight line north from the STADIUM platform (z -96) to the pump room (z -484). `sb.light(t, cam, {...})` takes `torch/aim/ti/ng, key, red, tube, dr [0 shut..1 open], gate, wheel, bolt, day, phone, rings, cut 'e'|1, murk, norib, noflo, slip`. `fy(z)` = height of the track bed, `CAR(i)` = ends of train car i. Side cameras stand east (azimuth 90): north is screen right.
+- The dead now RUN: `sprint(d)` in ep7/film.js (2.2 m per stride). Before 1:10 PM they drag: `drag(d)`.
+- After Episode 7 (hour 60, 2:14 PM): Mara is ALONE in the pump room north of the flood gate, barefoot, red scarf, badge, orange pack with the peaches still CLOSED, and she has the FLASHLIGHT. A ladder with grey daylight leads up. "Central" is the last station.
+- Eli is behind the locked gate (wheel on the SOUTH side, his side). At 2:14 PM he stopped answering and his eyes opened grey. Then three knocks, the "I'm here" signal. Nothing explains them yet: the mind heals last (Episode 8).
+- Mr. Hale lost ONE slipper in the second car of the dead train. From now on: one slipper, one bare foot. He is on Eli's side of the gate.
+- The emergency phone lit up green though it is dead. The voice cried. Mara still does not know whose voice it is.
+- Pauses matter: 4 s of silence at 1:10 PM and about 3 s before the knocks.
+- Sound check: the "voice minus bed" number of a line counts its pauses too. Check a low number word by word before turning effects down.
