@@ -1,0 +1,31 @@
+// A9: what the reel explains. Twenty decks in a storm, only 30 ft of hull underwater, six engines and three pods.
+import{T,R,world,camera,full,title,sticker,ship,g,add,bx,cy,sp,grp,tex,plane,m}from'./kit.js';import{layer}from'./ink.js';import{NO}from'./glsl.js';import{man,rn,pick,tube}from'../lib.js';import*as P from'./props.js';
+const sun=new T.Vector3(.35,.75,.95);const W=world({top:'#fff',mid:'#fff',low:'#fff',cloud:0,sun,sunl:'#f1f6ff',key:2.7,tg:[4,0,0],hemi:1.0,hs:'#dcebff',hg:'#46608c',sh:13});W.sky.visible=false;W.s.environment=null;
+const cam=camera(70,[11.6,.09,4.3],[2.6,.09,.0],0,-22,-262);cam.near=.2;cam.far=140;cam.updateProjectionMatrix();P.setCam(cam);const{at,face,MID,FG}=P;const HZ=1222;
+const S=grp();const I=ship(S,{people:130});
+// extra hull detail: anchor, plating, fenders, mooring lights, flags along the mast
+for(const s of[1,-1]){const a=grp(6.2,.46,s*.72,S);a.rotation.y=s*-.75;a.scale.setScalar(1.25);cy(.013,.2,'#2a2f45',0,-.1,0,a);const r=add(new T.TorusGeometry(.075,.014,8,24,Math.PI),'#2a2f45',0,-.06,0,a);r.rotation.z=Math.PI;const o=add(new T.TorusGeometry(.024,.008,8,20),'#2a2f45',0,.12,0,a);for(let i=0;i<9;i++){const x=3.4+i*.36;const p=add(new T.CylinderGeometry(.03,.03,.012,18),'#ffd77a',x,.27,s*(.97*(x<3.1?1:Math.pow(Math.max(0,1-Math.pow((x-3.1)/4.25,2.5)),.62))),S);p.rotation.x=1.57}}
+{const y0=3.6;for(let i=0;i<34;i++){const t=i/33,x=2.5-t*4.25,y=2.86+.22*Math.pow(Math.abs(t-.5)*2,2)-.06;const f=add(new T.ConeGeometry(.045,.1,3),['#ff5a4a','#ffd23f','#ffffff','#35c6b8'][i%4],x,y,0,S);f.rotation.x=Math.PI}tube([[2.5,3.08,0],[1.44,2.915,0],[.375,2.86,0],[-.69,2.915,0],[-1.75,3.08,0]],.006,'#2a2036',S)}
+for(let i=0;i<64;i++){const u=i/64,x=7.45-u*5.4,b=x<3.1?.97:.97*Math.pow(Math.max(0,1-Math.pow((x-3.1)/4.25,2.4)),.66);const f=sp((.035+rn()*.085)*(1.25-u),'#f4fbff',x+rn()*.1,-.01+rn()*.1*(1-u),b+.05+rn()*.12,S);}for(let i=0;i<16;i++)sp(.03+rn()*.08,'#f4fbff',7.35+rn()*.3,rn()*.28,(rn()-.35)*.5,S);
+S.rotation.x=.085;
+// one spinning pod: gold body, strut, four-bladed propeller, motion rings
+const pod=(X,Y,d,s,ry)=>{const q=face(X,Y,d,s,.12,ry,0,FG),au='#e2a83a';const b=add(new T.CapsuleGeometry(.2,.62,12,32),au,0,0,0,q);b.rotation.z=1.571;bx(.2,.42,.09,'#f3ead8',.05,.14,0,.03,q);bx(.42,.06,.3,'#c9d3e2',.05,.54,0,.02,q);const n=add(new T.ConeGeometry(.12,.24,24),'#c98a22',-.6,0,0,q);n.rotation.z=1.571;for(let i=0;i<4;i++){const h=grp(-.52,0,0,q);h.rotation.x=i*1.571+.4;const f=sp(1,'#f6c95a',0,.27,0,h);f.scale.set(.03,.25,.12);f.rotation.y=.6}for(const r of[.56,.64]){for(let k=0;k<3;k++){const t=add(new T.TorusGeometry(r,.012,8,30,1.25),'#d8fbff',-.52,0,0,q);t.rotation.set(0,1.571,0);t.rotateZ(k*2.09+r*4)}}for(let i=0;i<3;i++){const t=add(new T.TorusGeometry(.203,.012,8,36),'#8a5a10',-.2+i*.2,0,0,q);t.rotation.y=1.571}return q};
+pod(215,1500,4.0,.52,.45);pod(150,1670,3.7,.5,.45);pod(375,1690,3.6,.52,.45);
+// the engine room: six big engines in a row
+{const q=face(790,1640,3.9,.6,.5,-.62,0,FG);bx(2.15,.1,1.5,'#33466e',0,-.1,0,.03,q);bx(2.25,.07,1.6,'#ff6a45',0,-.17,0,.03,q);for(let i=0;i<9;i++)bx(.012,.004,1.5,'#22304f',-.95+i*.24,0,0,0,q);for(let e=0;e<6;e++){const big=e<3,c=big?'#ff5648':'#ffc22e',k=grp(-.86+e*.345,0,0,q),L=big?1.2:1.02;bx(.25,.16,L,'#e8edf5',0,0,0,.02,k);bx(.22,.17,L*.96,c,0,.15,0,.03,k);for(let i=0;i<(big?7:6);i++)for(const x of[-.055,.055]){const z=-L*.42+i*L*.14;cy(.044,.11,'#1c2740',x,.31,z,k);cy(.046,.025,'#dfe7f2',x,.41,z,k)}const f=cy(.13,.05,'#8fe3e0',0,0,0,k);f.rotation.x=1.571;f.position.set(0,.18,L/2+.0);const p=tube([[0,.32,-L*.45],[0,.46,-L*.5],[0,.52,-L*.58]],.035,'#cfd8e6',k,.5)}for(const[x,z]of[[-.98,.68],[.95,.66]]){const p=man(x,0,z,.32,q,'#ff8a1f','#ffd23f');p.rotation.y=.4}}
+// ---------- picture, back to front
+const Dp=devicePixelRatio;let q=g.createLinearGradient(0,0,0,HZ);q.addColorStop(0,'#0c1428');q.addColorStop(.35,'#223352');q.addColorStop(.72,'#4a6a8c');q.addColorStop(1,'#a7c5d4');g.fillStyle=q;g.fillRect(0,0,1080,1920);
+const DK=['#141f38','#22314f','#324768','#070d1c'],MD=['#30486a','#4c6a8e','#7492b2','#0f1a30'],LT=['#5b7a9b','#8dabc5','#c9dce9','#14233d'];
+g.save();const fl=g.createRadialGradient(560,560,20,560,560,700);fl.addColorStop(0,'#e6f4ffb0');fl.addColorStop(.4,'#9cc8ee55');fl.addColorStop(1,'#9cc8ee00');g.fillStyle=fl;g.fillRect(0,0,1080,1200);g.restore();
+P.bolt(1006,130,860,10,771);P.bolt(70,150,800,9,4021);P.bolt(560,60,190,6,99,0);
+P.cloud(180,90,760,11,DK,1,3);P.cloud(880,70,820,11,DK,1,5);P.cloud(560,20,900,12,DK,1,8);P.cloud(70,455,470,8,MD,1,21);P.cloud(1010,470,480,8,MD,1,22);P.cloud(20,820,420,8,LT,1,41);P.cloud(1070,830,420,8,LT,1,43);
+const WV=[['#1f4a72','#173a5e','#3c7ba0','#dff4fb','#0a1a33'],['#17507e','#113d66','#2f86ad','#eafaff','#081630'],['#125a8c','#0d4470','#2b97bd','#f4fdff','#061228']];P.ridge(HZ-14,86,330,WV[0],1.2);P.rain(260,.34,60,2);P.ridge(HZ+14,74,410,WV[1],2.9);
+P.name('ICON',545,352,960,['#ffffff','#f3f9ff','#cfe6f8','#8fc3ea'],'#17427f');P.name('OF THE SEAS',736,212,985,['#ffffff','#f3f9ff','#cfe6f8','#8fc3ea'],'#17427f');
+const WY=HZ+27;R.clippingPlanes=[new T.Plane(new T.Vector3(0,1,0),.03)];full(layer(W,cam,[S],{ink:'#0c1226',lw:1.25,far:10}));
+P.below(WY,()=>{P.deep(WY,['#38c0d6','#0f7fb0','#04213f']);R.clippingPlanes=[new T.Plane(new T.Vector3(0,-1,0),.06)];full(layer(W,cam,[S],{ink:'#0c1226',lw:1.25,far:10}));R.clippingPlanes=[];P.fishes(16,60,1020,WY+150,1880,.8);P.bubs(60,30,1050,WY+60,1900)});R.clippingPlanes=[];
+P.surface(WY);full(layer(W,cam,FG,{ink:'#0c1226',lw:1.35,far:6}));P.bubs(40,20,330,1420,1760);
+g.save();g.beginPath();g.rect(0,790,1080,WY-800);g.clip();P.rain(90,.4,95,2.6);g.restore();
+// the three facts from the reel
+window.PX=p=>{const v=new T.Vector3(...p).project(cam);return[(v.x+1)*540,(1-v.y)*960]};
+const kx=PX([7.15,-.37,.15]);{const x=kx[0]+34,y0=WY+4,y1=kx[1]+4;g.save();g.lineCap='round';for(const[w,c]of[[17,'#0b1226'],[8,'#ffd23f']]){g.lineWidth=w;g.strokeStyle=c;g.beginPath();g.moveTo(x-20,y0);g.lineTo(x+20,y0);g.moveTo(x,y0);g.lineTo(x,y1);g.moveTo(x-20,y1);g.lineTo(x+20,y1);g.stroke()}g.restore();P.chip('ONLY 30 FT DEEP',Math.min(860,x-70),y1+62,58,'#ff4a3d','#fff')}
+P.chip('3 SPINNING PODS',212,1372,50);P.chip('6 ENGINES',505,1478,54,'#ffd23f');
