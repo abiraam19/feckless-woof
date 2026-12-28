@@ -100,3 +100,12 @@ The dead are healing, one ability at a time: eyes (Ep 5), hands (Ep 6), legs (Ep
 - The emergency phone lit up green though it is dead. The voice cried. Mara still does not know whose voice it is.
 - Pauses matter: 4 s of silence at 1:10 PM and about 3 s before the knocks.
 - Sound check: the "voice minus bed" number of a line counts its pauses too. Check a low number word by word before turning effects down.
+
+## Episode 8 kit and continuity (end of season 1, for season 2)
+- kit/station.js: Central Station (hall, gallery, stairs, clock, tunnel) and the train. `station().light(t, cam, {train: noseZ})` shows the train in the station, `{go: metres}` hides the station and shows the red-smoke city rolling past. Cut a wall away with `cut: 'e' | 'w' | 'r'`.
+- Train number 72, green with a brass stripe, amber lamps. From the nose: cab (levers, empty seat), radio room (old radio, microphone, notebook, red ON AIR lamp), then three cars with red seats. It drives north, which is screen right seen from the east. Never put a camera west of a runner.
+- people.js items: 'can' (closed), 'bit' (open can with tooth marks), 'case', 'watch'. Notebook font: Caveat 700.
+- After Episode 8 (hour 72): Mara is alone inside the train, barefoot, red scarf, orange pack, the dented peach can opened and eaten. The notebook holds every line the radio voice ever said, in her own handwriting, signed Mara; the last page reads "He's on the roof."
+- Mr. Hale (blue striped pyjamas, one slipper) spoke one word, "Mara", then fell off on the west side of the track. He is still on his feet.
+- Eli, half healed, grey eyes, bandaged arm, olive hoodie, knocked three times on the station pillar and crouches on the train roof. "Is it still Eli?" stays open. Why the voice is Mara's stays unexplained until season 2.
+- The countdown reached 00:00:00 and now counts UP.

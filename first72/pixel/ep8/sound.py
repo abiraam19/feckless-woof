@@ -85,7 +85,7 @@ whoosh(C['jump'],.7,-9,300,1700,0);thud(S('hjump')+.12,-8,.4,110,50,'room');swel
 # teeth. black. nothing
 a=C['lE']+.02;clack(a,-4,1900);clack(a+.012,-6,820);thud(a,-8,.3,140,70,'room')
 z=S('canc');rumble(z-.05,S('gone'),-16,.15,.4,.36,-10,'room');clack(z+.1,-10,2400);creak(z+.2,.3,-17,500,1100);piano(62,C['mE']-.2,-14,.1,5);piano(65,C['mE']+.25,-15,.1,5)
-z=at_=S('kick')+.35;thud(z,-6,.5,120,45,'room');whoosh(z+.05,.6,-12,1500,250,-.2);growl(z+.05,.6,-15,-.3);[thud(z+.62+i*.15,-13-i*2,.25,100,50,'hall') for i in range(3)]
+z=at_=S('kick')+.35;thud(z,-6,.5,120,45,'room');whoosh(z+.05,.6,-12,250,1500,-.2);growl(z+.05,.6,-15,-.3);[thud(z+.62+i*.15,-13-i*2,.25,100,50,'hall') for i in range(3)]
 rumble(S('gone'),S('dent')+.2,-22,.1,.6,.4);horn(S('gone')+.3,1.2,-23);wind(S('gone'),S('dent'),-23)
 # ================= peaches
 rumble(S('dent')-.2,S('ride')+.1,-24,.5,.3,.62,-12,'room');eli(C['p']-.3,-15,.92,7);chords(C['p']-.5,S('ride'),-23,1,3.8,2);clack(S('dent')+.6,-18,2100);creak(S('dent')+.7,.35,-22,700,1500);[breath(S('eat')+1.0+i*.55,.4,-19-i,bool(i%2==0),.05) for i in range(3)]
@@ -98,4 +98,4 @@ static(S('radio'),S('book')+.3,-33);tone(S('radio')+.3,1.,1240,-36);chords(S('bo
 z=S('lastp');T_=C['thud'];door_(T_,-3);thud(T_,-2,1.,70,28,'hall');[clack(T_+.12+i*.09,-15-i*2,900-(i*90),.4*(-1)**i) for i in range(4)];run_(z+.02,z+.4,-15);braam(z+.4,-10,34.6,2.6);creak(S('lastp')+1.6,.5,-17,60,140,.1)
 z=S('end');rumble(z-.1,END,-15,.5,1.2,.36);horn(S('lookup')+.5,1.1,-22);strings(z,END,-20,(38,50,53,57),1.,1.2,1700,0,2);T=W('e','over')
 [knock(T+1.25+i*.52,-9) for i in range(3)];[tock(T+.9+i,-13) for i in range(1,int(END-T-.9))];drum(T+.02,-9);braam(T+2.85,-10,34.6,4.2);eli(T+3.0,-14,.62,7);[heart(END-3.2+i*.85,-14) for i in range(3)]
-finish(silent=[(C['back']+2.95,C['eyes']-.05),(C['waited']+1.0,C['g']-.1),(C['q']-.75,C['q']-.05),(C['qE']+.02,S('turn')+.1),(S('teeth')+1.32,C['m']-.02),(C['uE']+.4,S('herown')+.5)])
+finish(silent=[(C['back']+2.95,C['eyes']-.05),(C['waited']+1.0,C['g']-.1),(C['q']-.75,C['q']-.05),(C['qE']+.02,S('turn')+.1),(S('teeth')+1.32,C['m']-.02),(C['thud']-.6,C['thud']-.04)])
