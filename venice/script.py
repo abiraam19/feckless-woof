@@ -1,7 +1,7 @@
 REF='2-true-crime-host.wav'
 S=[('hook',"Venice isn't floating. It's standing on a forest."),
 ('wood',"Builders drove wooden logs deep into the lagoon mud. Then came flat slabs of Istrian stone. Down there, the wood gets almost no oxygen. So instead of rotting away, it decays incredibly slowly, and can last for centuries."),
-('city',"On top of that stone, a city rose. Brick walls. Arched bridges. Terracotta roofs. And where other cities have streets, Venice has water. Everything you see is resting on wood you never will."),
+('city',"On that stone, they built the city. Brick walls, arched bridges, and terracotta roofs. In Venice, the streets are canals. And everything above the water rests on the wooden logs below."),
 ('tide',"But the sea keeps rising. That hard stone helps keep salt water out of the bricks. And when a storm surge comes, seventy-eight yellow gates rise from the seabed, and shut the sea out."),
 ('dusk',"Venice is still sinking, very slowly. But after a thousand years, the forest beneath it still holds.")]
 STY=dict(hook='intrigued, bright, storytelling',dusk='warm, calm, proud, landing it')
