@@ -31,7 +31,7 @@ a=S('dead');growl(a+.1,.9,-17);metal(a,1.6,-20,466)
 a=S('nurse');[breath(a+.05+i*.5,.42,-16,bool(i%2),.1) for i in range(5) if a+i*.5<S('back')+.4];metal(a+.02,.7,-15,880);clack(a+.04,-10,1500)
 a=S('back');[step(a+.1+i*.36,-15,-.2-i*.05,False) for i in range(max(2,int((S('drive')-a-.8)/.36)))];g=C['home']-1.55;bang(g,-13,.1,'room',.6);engine(g+.2,C['home']+.5,-17);whoosh(S('drive')+.1,1.1,-18,200,1800,.2)
 a=S('others');[(tone(a+.12+i*.16,.3,980-i*12,-22),clack(a+.12+i*.16,-23,700,(-1)**i*.6)) for i in range(10)]
-for n in('bed0','bed1','bed2','eyes'):a=S(n);suck(a+.24,.2,-20);thud(a+.25,-11,.9,90,38);tine(64,a+.27,-20);swarm(a+.2,Q(n),-22,(76,77),.2,.05,.1)
+for n in('bed0','bed1','bed2','eyes'):a=S(n);suck(a+(.1 if n=='eyes' else .24),.09 if n=='eyes' else .2,-20);thud(a+(.12 if n=='eyes' else .25),-11,.9,90,38);tine(64,a+.27,-20);swarm(a+.2,Q(n),-22,(76,77),.2,.05,.1)
 breath(S('eyes')+.8,.7,-19)
 a=C['lock']+.12;clack(a,-6,900,.2);clack(a+.12,-8,500,.2);thud(a,-15,.3,140,60)
 for n,db,f in(('tub',-15,.8),('sink',-16,1.3),('pots',-18,1.6)):whoosh(S(n)-.12,.26,-15);run_(S(n),Q(n),db,f)
