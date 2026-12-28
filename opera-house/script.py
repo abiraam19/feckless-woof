@@ -6,5 +6,7 @@ S=[('hook',"In nineteen fifty-nine, they started building this. One problem. Nob
 ('repeat',"And that changed everything. Because on a sphere, the curve is the same everywhere. So the same molds could make piece after piece. A giant kit, made of concrete."),
 ('build',"Cranes lifted the ribs into place, piece by piece. A curved steel arch held each new one. And both halves of every sail rose together, side by side."),
 ('skin',"Then came the skin. More than a million tiles. Some glossy white, some matte cream, so the roof glows, instead of glaring."),
-('end',"It opened ten years late, at fourteen times the budget. But one simple shape made it possible. Would you have kept going?")]
+('end',"It opened ten years late, at fourteen times the budget. But the roof nobody could build is now the one everybody knows.")]
+STY=dict(hook='intrigued, bright, storytelling',sphere='excited, building wonder, upbeat',end='warm, proud, smiling, landing it')
+PASS=[(i,REF,STY.get(i,'positive, friendly, upbeat, storytelling, natural pauses'),[(i,x)]) for i,x in S]
 if __name__=='__main__':print({i:len(x.split()) for i,x in S},sum(len(x.split()) for _,x in S))
