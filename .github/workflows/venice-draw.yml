@@ -1,7 +1,7 @@
 # Draws the Venice film on 16 free GitHub machines. Starts when venice/DRAW.json changes. The sound is added afterwards.
 name: venice-draw
 on: { push: { paths: ['venice/DRAW.json'] } }
-permissions: { contents: read }
+permissions: { contents: write }
 concurrency: { group: venice-draw, cancel-in-progress: true }
 jobs:
   draw:
@@ -22,10 +22,13 @@ jobs:
     needs: draw
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: venice }
       - uses: actions/download-artifact@v4
         with: { pattern: "f-*", path: f, merge-multiple: true }
       - run: |
           ls f | wc -l; command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
-          ffmpeg -y -v error -framerate 24 -i f/%05d.jpg -c:v libx264 -preset medium -crf 16 -maxrate 18M -bufsize 27M -profile:v high -vf "scale=1080:1920:flags=lanczos:in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p" -colorspace bt709 -color_primaries bt709 -color_trc bt709 silent.mp4; ls -la silent.mp4
-      - uses: actions/upload-artifact@v4
-        with: { name: silent, path: silent.mp4, retention-days: 2, compression-level: 0 }
+          ffmpeg -y -v error -framerate 24 -i f/%05d.jpg -c:v libx264 -preset medium -crf 17 -maxrate 9M -bufsize 18M -profile:v high -vf "scale=1080:1920:flags=lanczos:in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p" -colorspace bt709 -color_primaries bt709 -color_trc bt709 silent.mp4; ls -la silent.mp4
+      - run: |
+          rm -rf f; mkdir -p venice/farm; mv silent.mp4 venice/farm/; git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"; git add -f venice/farm/silent.mp4; git commit -qm "Venice reel: picture from the drawing machines"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin $GITHUB_REF_NAME && git push -q origin HEAD:$GITHUB_REF_NAME && break; sleep 2; done
