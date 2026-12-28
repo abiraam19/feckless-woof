@@ -68,7 +68,7 @@ suck(roof+.45,.6,-15);[pop_(roof+n*.07,-19,900-n*60,.5*(-1)**n) for n in range(8
 q=W('idea','sketch')-.35
 for n in range(9):d=U(.18,.34);put(nz(d,2200,8500)*np.sin(np.pi*tt(d)/d)*(.6+.4*np.sin(pi2*31*tt(d))),q+n*.27,-27,'room',U(-.5,.5))
 q=W('idea','won');[tine(n_,q+n*.07,-20) for n,n_ in enumerate((78,81,86))];q=W('idea','but')+1;[pop_(q+n*.13,-23,500-n*35) for n in range(8)]
-P1,P2,P3,Y=W('fail','parabolas')-.35,W('fail','ellipses')-.35,W('fail','none')-.2,W('fail','years')-.1
+P1,P2,P3,Y=W('fail','tried')-.15,W('fail','ellipses')-.35,W('fail','none')-.2,W('fail','years')-.1
 for n,q in enumerate((P1,P2,P3)):whoosh(q-.05,.4,-17,200,2200);land(q+.25,-12,260+n*60)
 for q in(P2-.12,P3-.12,Y+1.35):thud(q,-14,.5,95,38);clack(q,-17,240)
 [tick(Y+n*.125,-19,1500+500*(n%2),.3*(-1)**n) for n in range(13)];whoosh(Y,1.6,-19,200,1500)
