@@ -1,0 +1,49 @@
+# Draws an episode on many free GitHub machines. To start one: change first72/pixel/RENDER.json and push.
+# RENDER.json: {"ep":"ep3","from":0,"to":2250,"run":1}  The result is a silent 1080p video; the sound is added afterwards.
+name: render
+on:
+  push:
+    paths: ['first72/pixel/RENDER.json']
+permissions:
+  contents: read
+concurrency: { group: render, cancel-in-progress: true }
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix: { m: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15] }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: first72/pixel }
+      - uses: actions/cache@v4
+        with: { path: "~/.cache/ms-playwright", key: "chromium-1.63.0" }
+      - name: tools
+        run: mkdir -p /tmp/t && cd /tmp/t && npm init -y >/dev/null && npm i --no-audit --no-fund three@0.170.0 playwright@1.63.0 && npx playwright install --with-deps chromium
+      - name: draw
+        working-directory: first72/pixel
+        env: { M: "${{ matrix.m }}", NODE_PATH: /tmp/t/node_modules, THREE_DIR: /tmp/t/node_modules/three }
+        run: |
+          EP=$(jq -r .ep RENDER.json); A=$(jq -r .from RENDER.json); Z=$(jq -r .to RENDER.json); cd "$EP"; mkdir -p out
+          # 16 machines x 4 workers, 10 frames at a time, dealt out like cards so slow shots are shared
+          for w in 0 1 2 3; do S=""; for ((i=A+(M*4+w)*10; i<Z; i+=640)); do e=$((i+10)); S="$S $i-$((e<Z?e:Z))"; done
+            [ -n "$S" ] && node ../kit/render.cjs . out/f $S > out/r$w.log 2>&1 & done; wait
+          touch out/rx.log; cat out/r?.log; if grep -qE "ERR|404" out/r?.log; then exit 1; fi; mkdir -p out/f
+      - uses: actions/upload-artifact@v4
+        with: { name: "f-${{ matrix.m }}", path: "first72/pixel/ep*/out/f", retention-days: 2, compression-level: 0, if-no-files-found: ignore }
+  join:
+    needs: draw
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: first72/pixel }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "f-*", path: f, merge-multiple: true }
+      - run: |
+          A=$(jq -r .from first72/pixel/RENDER.json); Z=$(jq -r .to first72/pixel/RENDER.json); n=$(find f -name '*.jpg' | wc -l); echo "frames $n of $((Z-A))"; test "$n" = "$((Z-A))"
+          command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
+          mkdir g; find f -name '*.jpg' -exec mv {} g/ \;
+          ffmpeg -y -v error -framerate 30 -start_number $A -i g/%05d.jpg -c:v libx264 -preset medium -crf 17 -maxrate 18M -bufsize 28M -profile:v high -vf "scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p" -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart silent.mp4; ls -la silent.mp4
+      - uses: actions/upload-artifact@v4
+        with: { name: silent, path: silent.mp4, retention-days: 2, compression-level: 0 }
