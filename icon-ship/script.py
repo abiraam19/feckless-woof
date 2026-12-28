@@ -1,4 +1,4 @@
-V='2-true-crime-host.wav'
+V='2-true-crime-host.wav'; MOOD='positive, friendly, slightly upbeat, natural pauses'  # script approved
 # start, end, id, narration
 S=[
 (0,9,'hook',"Twenty decks tall. Only thirty feet of it underwater. So why doesn't this thing fall over? Let's cut it open."),
