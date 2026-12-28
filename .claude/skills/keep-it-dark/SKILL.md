@@ -19,7 +19,7 @@ PAGE=motion.html node kit/render.cjs ep1 ep1/out/f 152-304 & PAGE=motion.html no
 python3 ep1/sound.py                                                                  # writes ep1/out/mix.wav
 ffmpeg -framerate 30 -i ep1/out/f/%05d.jpg -i ep1/out/mix.wav -c:v libx264 -crf 16 -preset slow -pix_fmt yuv420p -c:a aac -b:a 256k -shortest -movflags +faststart ep1/out/film.mp4
 ```
-A complete two-minute episode is in `episode/` ("One Lamp", 32 shots). Copy it next to `kit` as its own folder and look at it with `bash sheet.sh` (two pictures of every shot) or `bash sheet.sh open light fold` (only these shots); `film.sh` renders everything in chunks, `sound.py` mixes it (needs the recorded lines in `dub/<id>.wav` with word times in `dub/<id>.json`), `join.sh out.mp4` puts picture and sound together. Start a new episode from a copy of this folder.
+A complete two-minute episode is in `episode/` ("One Lamp", 32 shots). Copy it next to `kit` as its own folder and look at it with `bash sheet.sh` (two pictures of every shot) or `bash sheet.sh open light fold` (only these shots); `film.sh` renders everything in chunks, `sound.py` mixes it (needs the recorded lines in `dub/<id>.wav` with word times in `dub/<id>.json`), `python3 join.py out/film.mp4` puts picture and sound together, and `patch.sh open light` renders only those shots again. Start a new episode from a copy of this folder.
 
 The small example's `sound.py` places two voice lines, `dub/a.wav` and `dub/b.wav` (texts in `script.py`). Record your own or delete the two `voice(...)` lines. Without a graphics card a 1080p frame takes one to three seconds.
 

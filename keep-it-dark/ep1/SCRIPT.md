@@ -1,7 +1,7 @@
 # KEEP IT DARK, Episode 1: ONE LAMP (about 2 minutes 10 seconds)
 Voices: NELL (V) = Nell telling the story, voice 5. NELL / PIP = what they say in the scene.
 
-**1. Night 60, 12:13 am. The bedroom.** Moonlight only. Nell and Pip under one blanket. The clock ticks. Every glass in the room starts to tremble.
+**1. Night 60, 12:14 am. The bedroom.** Moonlight only. Nell and Pip under one blanket. The clock ticks. Every glass in the room starts to tremble.
 - NELL (V): Every night, at twelve fourteen, it walks down our street.
 - PIP (whispers): I can't see you. / NELL: I'm right here. Count with me.
 - THUD. PIP: One. THUD. PIP: Two. THUD. PIP: Three. *Silence.* An amber light slides over the wallpaper, over the blanket, over their faces, and leaves.

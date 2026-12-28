@@ -5,6 +5,12 @@ def dur(i):
     p=f'{H}/dub/{i}.json'
     if os.path.exists(p):w=json.load(open(p))['words'];return w[-1][2]+.12
     return .45*len(L[i].split())+.3
+def fixw(W):
+    r=[]
+    for w,a,b in W:
+        if w[:4] in('1214','1212') or w=='greenhouse':m=round((a+b)/2,3);r+=[[w,a,m],['-',m,b]]
+        else:r.append([w,a,b])
+    return r
 S=[('open',[.45,'n1',.35]),('bed',[.5,'p1',.45]),('faces',[.1,'d1',.45]),('count',[4.6]),('pass',[.2,'n2',.5]),
 ('day',[.5,'n3',.4]),('friday',[.15,'p3',.3,'d2',.35,'p4',.35]),('road',[.2,'n4',1.0]),
 ('table',[.5,'p5',.45,'d3',.7,'p6',.9]),('lampout',[.2,'n5',.7]),
@@ -19,7 +25,7 @@ for n,I in S:
     for x in I:
         if isinstance(x,str) and x[0]=='=':
             t=max(t,a+float(x[1:]));continue
-        if isinstance(x,str):d=dur(x);VO.append(dict(id=x,t=round(t,3),d=round(d,3),text=L[x],w=json.load(open(f'{H}/dub/{x}.json'))['words'],who='pip' if x[0]=='p' else 'nell'));t+=d
+        if isinstance(x,str):d=dur(x);VO.append(dict(id=x,t=round(t,3),d=round(d,3),text=L[x],w=fixw(json.load(open(f'{H}/dub/{x}.json'))['words']),who='pip' if x[0]=='p' else 'nell'));t+=d
         else:t+=x
     t=round(t*30)/30;SH.append([n,round(a,4),round(t,4)])
 json.dump(dict(SH=SH,VO=VO,D=round(t,3)),open(H+'/timeline.json','w'));print(round(t,1),'s');print(' '.join(f'{n}:{a:.1f}' for n,a,b in SH))

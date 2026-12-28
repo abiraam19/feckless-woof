@@ -1,5 +1,5 @@
 # bash patch.sh shot shot ...  renders single shots again and lays them over the finished film -> out/full.mp4
-E=/home/user/feckless-woof/keep-it-dark/ep1; cd $E || exit 1; mkdir -p out/patch
+E=$(cd "$(dirname "$0")" && pwd); cd $E || exit 1; mkdir -p out/patch
 python3 - "$@" > out/patch/jobs <<'P'
 import json,sys
 for n,a,b in json.load(open('timeline.json'))['SH']:
