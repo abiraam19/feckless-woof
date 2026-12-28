@@ -1,0 +1,33 @@
+N='5-thriller-narrator.wav';P='pip.wav'
+T='low, close, quiet, tense, natural storytelling, slow';W='quiet, warm, a little sad, natural storytelling';H='whispering, gentle, calm, close';U='whispering, urgent, frightened'
+K='whispering, small, frightened little boy';Q='soft, serious little boy, talking quietly'
+PASS=[
+('n1',N,T,[('n1',"Every night, at twelve fourteen, it walks down our street.")]),
+('p1',P,K,[('p1',"I can't see you.")]),
+('d1',N,H,[('d1',"I'm right here. Count with me.")]),
+('p2',P,K,[('p2',"One. Two. Three.")]),
+('n2',N,T,[('n2',"Three beats, then a pause. For sixty nights, it never stopped.")]),
+('n3',N,W,[('n3',"The days still belonged to us.")]),
+('p3',P,Q,[('p3',"His name is Friday.")]),
+('d2',N,H.replace('whispering','smiling'),[('d2',"Why Friday?")]),
+('p4',P,Q,[('p4',"Because Mum said she'd be back by Friday.")]),
+('n4',N,W,[('n4',"She said that nine Fridays ago.")]),
+('p5',P,Q,[('p5',"You didn't eat yours.")]),
+('d3',N,W,[('d3',"I'm not hungry.")]),
+('p6',P,Q,[('p6',"You said that yesterday.")]),
+('n5',N,T,[('n5',"Before sunset, I put out every light. They don't hunt people. They hunt light.")]),
+('p7',P,K,[('p7',"Nell? If every house is dark, how will Mum find ours?")]),
+('d4',N,H,[('d4',"Go to sleep, Pip.")]),
+('n6',N,W,[('n6',"I should have answered him.")]),
+('n7',N,T,[('n7',"At twelve twelve, the snow outside our kitchen turned gold.")]),
+('p8',P,K,[('p8',"It's only one lamp. So Mum can find us.")]),
+('d5',N,U,[('d5',"Leave it. Run.")]),
+('n8',N,T,[('n8',"If a light goes out, it comes to see why.")]),
+('n9',N,U,[('n9',"Under the truck. Flat. Not one breath.")]),
+('n10',N,T,[('n10',"And for the first time, it stopped.")]),
+('p9',P,'sad, ashamed little boy, close to tears, quiet',[('p9',"I only wanted her to find us.")]),
+('d6',N,'very soft, warm, sad',[('d6',"I know.")]),
+('n11',N,W,[('n11',"That morning, we moved into the green house across the road. One small window. No lamps.")]),
+('n12',N,T,[('n12',"At twelve fourteen, we counted. One. Two. Three. And it stopped again.")]),
+('n13',N,T,[('n13',"Where our house used to be, somebody turned on our lamp.")]),
+('p10',P,'whispering, hopeful, scared little boy',[('p10',"Nell? Is that Mum?")])]

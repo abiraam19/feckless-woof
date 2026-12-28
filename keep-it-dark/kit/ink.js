@@ -52,13 +52,13 @@ export function stage(canvas, scale = 1) {
   float g=fb(pp*.012),g2=fb(pp*vec2(.05,.09)+20.),gr=hh(floor(pp*1.0)+boil);col*=1.+(g-.5)*.34+(g2-.5)*.26;col*=1.+(gr-.5)*.05;
   float dk=1.-smoothstep(.0,.16,lum);float ln=abs(fract((pp.x*.8+pp.y)*.085+(vn(pp*.02)-.5)*.9)-.5)*2.;float hm=smoothstep(.72,.95,ln)*smoothstep(.42,.6,vn(pp*.018+60.));col*=1.-hm*hat*dk*.5*step(d0,far*.6);
   col+=texture2D(bl,u).rgb*bloom;col*=ex*tint;
-  vec2 A1=E(p,2.9*sc*th),A2=E(p+px*sc*.6,1.15*sc);float f=1.-smoothstep(fade*.35,fade,d0)*.75;float outl=smoothstep(.035,.075,A1.x);float fold=smoothstep(.55,1.05,A2.y)*.85+smoothstep(.9,1.5,A1.y)*.25;float I=clamp(max(outl,min(fold,1.)),0.,1.)*ink*f;float br=smoothstep(1.1,2.2,lum*ex);I*=1.-br*.9;
+  vec2 A1=E(p,2.9*sc*th),A2=E(p+px*sc*.6,1.15*sc);float f=1.-smoothstep(fade*.35,fade,d0)*.75;float outl=smoothstep(.035,.075,A1.x);float fold=smoothstep(.55,1.05,A2.y)*.85+smoothstep(.9,1.5,A1.y)*.25;float I=clamp(max(outl,min(fold,1.)),0.,1.)*ink*f;float br=smoothstep(1.1,2.2,lum*ex);I*=1.-br*.35;
   col=mix(col,inkc,I*.94);
   float L=dot(col,vec3(.3,.59,.11));col=mix(vec3(L),col,sat);
   vec2 v=(u-.5)*vec2(.9,1.);col*=1.-vig*smoothstep(.22,.78,length(v)*1.15);
-  col=col*(2.51*col+.03)/(col*(2.43*col+.59)+.14);col=pow(clamp(col,0.,1.),vec3(1./2.2));col*=1.-dark;gl_FragColor=vec4(col,1.);}` });
+  {float mx=max(max(col.r,col.g),max(col.b,1e-4));float am=mx*(2.51*mx+.03)/(mx*(2.43*mx+.59)+.14);vec3 pc=col*(2.51*col+.03)/(col*(2.43*col+.59)+.14);col=mix(pc,col*(min(am,1.)/mx),.86);}col=pow(clamp(col,0.,1.),vec3(1./2.2));col*=1.-dark;gl_FragColor=vec4(col,1.);}` });
   const out = new THREE.ShaderMaterial();
-  return { R, cam, W, H, U, draw(scene, o = {}) { U.t.value = o.t || 0; U.ex.value = o.ex ?? 1; U.vig.value = o.vig ?? .55; U.bloom.value = o.bloom ?? .34; U.hat.value = o.hat ?? .55; U.sat.value = o.sat ?? 1; U.ao.value = o.ao ?? 1; U.fade.value = o.fade ?? 90; U.ink.value = o.ink ?? 1; U.dark.value = o.dark ?? 0; U.tint.value.set(...(o.tint || [1, 1, 1])); cam.updateMatrixWorld();
+  return { R, cam, W, H, U, draw(scene, o = {}) { U.t.value = o.t || 0; U.ex.value = o.ex ?? 1; U.vig.value = o.vig ?? .55; U.bloom.value = o.bloom ?? .34; U.hat.value = o.hat ?? .55; U.sat.value = o.sat ?? 1.2; U.ao.value = o.ao ?? 1; U.fade.value = o.fade ?? 90; U.ink.value = o.ink ?? 1; U.dark.value = o.dark ?? 0; U.tint.value.set(...(o.tint || [1, 1, 1])); cam.updateMatrixWorld();
     const sk = []; scene.traverse((m) => { if (m.userData.sky || m.userData.noink) sk.push([m, m.visible]); }); cam.layers.set(0); R.setRenderTarget(N); R.setClearColor('#8080ff', 1); R.clear(); sk.forEach(([m]) => m.visible = false); const bg = scene.background; scene.background = null; scene.overrideMaterial = nm; const sh = R.shadowMap.enabled; R.shadowMap.autoUpdate = false; R.render(scene, cam); scene.overrideMaterial = null; scene.background = bg; sk.forEach(([m, v]) => m.visible = v); R.shadowMap.autoUpdate = true;
     cam.layers.enable(FX); R.setRenderTarget(A); R.setClearColor(o.clear || '#05070c', 1); R.clear(); R.render(scene, cam);
     blur.uniforms.m.value = A.texture; blur.uniforms.th.value = o.th ?? .75; blur.uniforms.d.value.set(1.6 / (W >> 2), 0); pass(blur, b2); blur.uniforms.m.value = b2.texture; blur.uniforms.th.value = 0; blur.uniforms.d.value.set(0, 1.6 / (H >> 2)); pass(blur, b1); pass(comp, null); } };
