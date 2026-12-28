@@ -1,0 +1,7 @@
+# voice -> timing -> sound + picture (4 workers) -> 1080p file -> checks. Shared by every episode: copy it. usage: build.sh [keep]  (keep = only draw missing frames)
+cd "$(dirname "$0")"; PY=/root/lemo-opuscar/.venv/bin/python; $PY timeline.py; N=$(python3 -c "import json;print(int(json.load(open('timeline.json'))['dur']*30))")
+SCALE=.3 node ../kit/render.cjs . out/t mid; [ -z "$1" ] && rm -rf out/f; [ -z "$NOSOUND" ] && ($PY sound.py 2>&1 | grep -v Warn | cut -c1-420) &
+for w in 0 1 2 3; do S=""; for((i=w*30;i<N;i+=120)); do S="$S $i-$((i+30))"; done; SKIP=1 node ../kit/render.cjs . out/f $S > out/r$w.log 2>&1 & done; wait; cat out/r?.log; ls out/f | wc -l
+O=out/first72-ep4-the-bridge-1080p.mp4; ffmpeg -y -v error -framerate 30 -i out/f/%05d.jpg -i out/mix.wav -c:v libx264 -preset medium -crf 17 -maxrate 18M -bufsize 28M -profile:v high -vf "scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p" -colorspace bt709 -color_primaries bt709 -color_trc bt709 -af "aresample=192000,alimiter=limit=0.78:level=0:attack=1:release=60,aresample=48000" -c:a aac -b:a 256k -ar 48000 -movflags +faststart -shortest $O
+ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames,duration -show_entries format=size -of compact $O
+ffmpeg -hide_banner -nostats -i $O -vf "scale=270:-2,blackdetect=d=0.05,freezedetect=n=0.0003:d=0.5" -af ebur128=peak=true -f null - 2>&1 | grep -E "black_start|freeze_start|^ *(I|Peak):"; bash ../kit/hear.sh $O; echo BUILT
