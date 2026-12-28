@@ -8,6 +8,14 @@ Read this page first in every new episode. It is enough to build one; open kit f
 - Every episode ends on the clock (72:00:00 counting down), one question for the comments and "NEXT: ...".
 - Text stays inside x 100-980, y 220-1520.
 
+- HARD RULE from the user: continuity. A place, object, person or story fact that was shown before looks and is the same in every later episode; only time of day, weather and damage change. Before drawing it, look at the earlier frames (`node kit/render.cjs ep2 out 14,20`) and reuse the kit object.
+
+## Continuity facts
+- The bridge (Eli's call, ep 2): red towers, cables and railings, four lanes, hundreds of dead, damaged cars, the dead standing between them. Never empty. It is at the end of Mara's street, x = -74 in `block()` (`farBridge`), full size in `bridge()`; both take `weather('sunset' | 'night' | ...)`.
+- The street runs along x: bridge at -x, jam from x = -20 on, Mara's house at 0 (front to -z), the MARKET at x = +45. The bridge and the market are never in the same view.
+- Mara has not been to the bridge before episode 4. From episode 3 on she is barefoot (her shoes stand by her door), red scarf, one can of peaches. Mr. Hale: striped blue pyjamas, white hair.
+- Mara's block has few parked cars; hour 14 is sunset, hour 15 is night.
+
 ## Story
 1 He Sat Up (hour 0-4, clock 68). 2 No Signal (6). 3 Empty Shelves (12). 4 The Bridge (24). 5 Lights Out (36). 6 The Safe Zone (48). 7 Eli (60). 8 The Voice (72). They hunt by sound. Eli is Mara's brother across the river. The twist: Mara becomes the voice on the radio.
 
@@ -42,8 +50,13 @@ Hook 15, story clear 15, voice 15, sound 15, camera 10, animation 10, picture 10
 
 ## Score the pictures before the final render (Episode 3 onwards)
 1. `kit/review.sh epN` makes three sheets (two stills per shot). Look at them yourself first and fix blocked, cropped or repeated views.
-2. Three fresh reviewers score them with `kit/REVIEW.md`; use the average. One reviewer alone varies by about 3 points either way: the same Episode 1 sheets got 45 to 50.
+2. One reviewer scores them with `kit/REVIEW.md` (the user's wish from episode 3 on: one only). One reviewer alone varies by about 3 points either way: the same Episode 1 sheets got 45 to 50.
 3. Target 54/60. Don't repeat a round without changing the pictures, and report the average as it is.
+
+## New in episode 3
+- `kit/look.sh ep3 .75` (or seconds `"1.5,3"`): quick stills of every shot in about 15 s. Check .15, .5 and .9 before the review.
+- `block().weather('rain'|'fog'|'sunset'|'night', {t, d, at, lamp})`, `store()`, `jam(scene, list)` (hundreds of wrecks in few draw calls), actor option `fine: 2..3` for close-ups with the whole body in frame.
+- Final render on the user's cloud machine: `ep3/build.sh`; GitHub machines were slower.
 
 What reviewers kept asking for:
 - Story order beats a scary picture: nothing may appear before the script brings it in.
