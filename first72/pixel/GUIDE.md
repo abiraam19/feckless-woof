@@ -39,3 +39,15 @@ Hook 15, story clear 15, voice 15, sound 15, camera 10, animation 10, picture 10
 - Effects are 3.5% quieter: `FX` in `kit/sound_kit.py`.
 - `guess.py` makes a stand-in timeline, so pictures can be built while the voices record. `PAGE=try.html` renders a test page; `kit/shot.cjs` takes a picture of one page.
 - A line that breaks off mid-sentence: record the whole sentence and cut it, or the voice model babbles.
+
+## Score the pictures before the final render (Episode 3 onwards)
+1. `kit/review.sh epN` makes three sheets (two stills per shot). Look at them yourself first and fix blocked, cropped or repeated views.
+2. Three fresh reviewers score them with `kit/REVIEW.md`; use the average. One reviewer alone varies by about 3 points either way: the same Episode 1 sheets got 45 to 50.
+3. Target 54/60. Don't repeat a round without changing the pictures, and report the average as it is.
+
+What reviewers kept asking for:
+- Story order beats a scary picture: nothing may appear before the script brings it in.
+- Second 1: a face that moves (turns, lunges), not one that only stares.
+- Each window or room angle once. Swap repeats for a close-up, a view from outside or an over-shoulder shot.
+- Faces behind glass need dark, clear glass (`win` in kit/world.js), not a pale tint.
+- Keep people whole in the frame, crowds close enough to see faces, phones hand-sized.
