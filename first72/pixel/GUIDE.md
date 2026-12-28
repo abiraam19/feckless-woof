@@ -71,3 +71,22 @@ What reviewers kept asking for:
 - Work with stand-in timing (`ep4/guess.py`) while the voices record; `ep4/go.sh` waits for the last voice and renders.
 ### Continuity facts after Episode 4
 Hour 24, clock 48:00:00, 2:14 AM, rain has stopped. Mara is halfway over the bridge, barefoot, still has the can of peaches. Eli's phone is in the river; his orange backpack lies on the bridge beside her. He led the dead onto the bridge; where he is now is unknown. The bridge's dead went over the rail; the wrecks stay. Mr. Hale does not follow sound: he looks at her, and took one step. The whole city across the river is dark.
+
+## Season 1, current plan (replaces older notes about Episodes 5 to 8)
+The dead are healing, one ability at a time: eyes (Ep 5), hands (Ep 6), legs (Ep 7), mind (Ep 8). Each new ability gets a logical reason in the narration.
+- Ep 5 Lights Out: hour 24 to 36. Ep 6 The Safe Zone: hour 36 to 48. Ep 7 Eli: hour 48 to 60, flooded tunnel, Eli locks the gate from the wrong side, his voice stops, then three soft knocks. Ep 8 The Last Train: hour 60 to 72, the station, Mr. Hale's bite hits the can of peaches, the train at 00:00:00, the notebook in Mara's own handwriting, something lands on the roof.
+- The radio voice is Mara's own. It stays unexplained until season 2 (a train that never stops).
+
+## Episode 5 and 6 additions (kit)
+- `world.js` `avenue()`: bridge end (z 0) to the stadium (z -146). `ROOF` = Mara's roof, `STAD` = the stadium and Eli's place on its rim.
+- `stadium.js` `stadium()`: origin is the centre spot, +z south. South gate with one door and one lever, three rules on the wall, sleepers (`asleep(0..1)`), pile of shoes, walkie-talkie, north tunnel. `weather('day'|'night', {out: 1})` hides the stands for cameras outside the gate.
+- `stadium.js` `under()`: tunnel, concourse, square stairwell (`stairAt(flight)` gives place, height and direction), EXIT door with feet, corridor, shutter, subway hall. One coordinate system with the field.
+- `people.js`: poses `prone`, `squat`, `up`, `hug`; options `clear` (healed eyes), `band` (Eli's bandaged bite). `eye.js`: the giant pixel eye.
+- `ep6/MAP.md` is the model for the floor plan to write before building.
+- Memory: the voice model and four render browsers do not fit together. Record first, then render.
+
+### Continuity facts after Episode 6
+- Mara: red scarf, orange pack with the can of peaches, badge, barefoot since episode 3. Eli: olive hoodie, jeans, barefoot, the flashlight, a bite on his LEFT forearm under a torn sleeve and bandage, one day old when the clock says 24:00:00.
+- Signal from their childhood: three flashes, three knocks = "I'm here".
+- Mr. Hale: white hair, blue striped pajamas, brown slippers. He is always the first through a door and can now turn handles.
+- They are in the subway hall under the stadium, 14.4 m down. The shutter to the corridor is closed, the dead are behind it and its handle is moving.
