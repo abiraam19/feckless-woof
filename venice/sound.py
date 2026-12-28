@@ -45,7 +45,7 @@ while x<W('wood','mud')+.4:
 k_=0
 while k_*4<D:
     a=k_*4.;z=min(D,a+4.2);R,c=CH[k_%4];pad(max(0,a-.2),z,-26 if not sm<a<dk-2 else -29,(R+12,)+c,1300,.5,.5);k_+=1
-x=ct;i=0
+x=ct+1.0;i=0
 while x<sm-.2:
     b=i%16;R,c=CH[int(x//4)%4]
     if b in(0,8):put(kick(),x,-16,'mus')
@@ -71,7 +71,7 @@ for l in range(3):
     for n in range(9):land(q_+.45+l*.75+n*.065,-20,300+l*70,.6*np.sin(n*2));ker(PEN[(n+l*2)%11],q_+.45+l*.75+n*.065,-24,.5*np.sin(n))
 stp=(W('city','arched')-W('city','city')-.1)/4
 for f in range(4):
-    for n in range(14):x=ct+f*stp+n*.062;wood(x,-24,260+f*60,.6*np.sin(n));ker(PEN[(n*2+f)%11]+(12 if f>2 else 0),x,-24,.6*np.sin(n*1.7))
+    for n in range(14):x=ct+f*stp+n*.062;q0=-14 if x<ct+1.0 else 0;wood(x,-24+q0,260+f*60,.6*np.sin(n));ker(PEN[(n*2+f)%11]+(12 if f>2 else 0),x,-24+q0,.6*np.sin(n*1.7))
 for n in range(4):land(W('city','arched')+.05+n*.16,-15,420+n*60)
 r_=W('city','terracotta')-.55
 for n in range(28):clack(r_+n*.055,-24,900+(n*37%9)*110,.6*np.sin(n*1.9))
