@@ -47,4 +47,4 @@ a=S('handle');creak(a+.15,.8,-9,18,60);clack(a+.95,-8,700);[clack(a+1.05+i*.13,-
 a=S('glass');suck(a-.02,.4,-12);thunder(a,-6);scare(a,-9,2.);bang(a+.05,-8);growl(a+.2,1.2,-13)
 z=C['sixty'];thud(z,-6,3.,85,27);braam(z,-9,28,3.);horde(S('rise')+.3,END-1.6,-24);thunder(z+3.2,-16,-.4);[wet(S('rise')+1+i*.7,-24,(-1)**i*.6) for i in range(5)]
 [tick(z+i,-17,1500,.2*(-1)**i) for i in range(1,int(END-z-1))]
-finish(silent=[(died+.42,s_-.42),(n_+.75,h_-.42)])
+finish(silent=[(died+.6,W('a','at',5)-.12),(n_+.75,h_-.42)])

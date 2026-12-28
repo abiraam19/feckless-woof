@@ -28,9 +28,9 @@ def tune_(a,d,db):t=tt(d);put(np.sin(ph(500+1700*(t/d)))*env(d,.05,.2)*wob(d,.2,
 B_=LT[LT.index('# ================= voices'):].replace("/tmp/lt-","/tmp/f1-")
 for o_,n_ in(("/dub/","/dub2/"),("duck(M,.20,.60)",".8*duck(M,.20,.55)"),("TGT=6.5","TGT=8.2"),("np.clip(sp,0,1),6000","np.clip(sp,0,1),24000"),("G,int(.12*SR)","G,int(.7*SR)"),(",.12,1.8)",",.36,1.1)")):assert o_ in B_,o_;B_=B_.replace(o_,n_)
 def finish(silent=()):
-    exec(B_,globals());global X
+    global X,m;exec(B_,globals())      # X = music and effects only, m = the finished mix with the voices
     if silent:      # true quiet: tails sink 14 dB inside the marked silences
         g=np.ones(len(X))
         for p,q in silent:g[int(p*SR):int(q*SR)]=.2
-        g=uniform_filter1d(g,int(.3*SR));X=X*g[:,None];sf.write(H+'/out/mix.wav',X,SR,subtype='PCM_24')
-    w=np.array([20*np.log10(np.sqrt((X[int(a*SR):int((a+.25)*SR)]**2).mean())+1e-9) for a in np.arange(0,D-1.4,.05)]);q=[(round(i*.05,2),round(v,1)) for i,v in enumerate(w) if v<-42];print('quiet spots',q[:4],len(q),'median',round(np.median(w),1));print('silences',[(round(a,2),round(z,2),round(20*np.log10(np.sqrt((X[int(a*SR):int(z*SR)]**2).mean())+1e-9),1)) for a,z in silent]);json.dump([round(float(v),1) for v in w],open(H+'/out/level.json','w'))
+        g=uniform_filter1d(g,int(.3*SR))[:,None];X=X*g;m=m*g;sf.write(H+'/out/mix.wav',m,SR,subtype='PCM_24')
+    w=np.array([20*np.log10(np.sqrt((X[int(a*SR):int((a+.25)*SR)]**2).mean())+1e-9) for a in np.arange(0,D-1.4,.05)]);q=[(round(i*.05,2),round(v,1)) for i,v in enumerate(w) if v<-42];print('quiet spots',q[:4],len(q),'median',round(np.median(w),1));print('silences',[(round(a,2),round(z,2),round(20*np.log10(np.sqrt((m[int(a*SR):int(z*SR)]**2).mean())+1e-9),1)) for a,z in silent]);json.dump([round(float(v),1) for v in w],open(H+'/out/level.json','w'))
