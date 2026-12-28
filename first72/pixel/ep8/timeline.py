@@ -49,12 +49,12 @@ for pid,ref,_,ls in M.PASS:
         from scipy.signal import butter,sosfilt
         g=np.abs(y).max();q=sosfilt(butter(3,[320,3400],'band',fs=sr,output='sos'),y);q=np.tanh(3*q/g);n=np.random.default_rng(3).normal(size=len(y))*.012;y=(.8*q/np.abs(q).max()+.25*y/g+sosfilt(butter(2,[900,4000],'band',fs=sr,output='sos'),n))*g*.85
     if pid=='h1':      # Mr. Hale: the first word of a dry throat, lower and torn
-        import librosa
-        g=np.abs(y).max();q=librosa.effects.pitch_shift(y.astype(np.float32),sr=sr,n_steps=-3.5);n=np.random.default_rng(5).normal(size=len(q));ev=uf(np.abs(q),int(.012*sr));y=np.tanh(1.8*q/np.abs(q).max())*.8+n*ev/np.abs(ev).max()*.16;y=y/np.abs(y).max()*g
+        from scipy.signal import resample_poly
+        g=np.abs(y).max();q=resample_poly(y,121,100);n=np.random.default_rng(5).normal(size=len(q));ev=uf(np.abs(q),int(.012*sr));y=np.tanh(1.8*q/np.abs(q).max())*.8+n*ev/np.abs(ev).max()*.16;y=y/np.abs(y).max()*g
     if pid=='zz':
         from scipy.signal import butter,sosfilt
         g=np.abs(y).max();q=sosfilt(butter(2,[260,4200],'band',fs=sr,output='sos'),y);y=(.75*q/np.abs(q).max()+.3*y/g)*g*.9
     sf.write(f'{H}/dub2/{pid}.wav',y,sr)
-    mp=lambda s:max(0,(min(s*sr,z0)-a0-sum(min(max(s*sr-a,0),b-a) for a,b in cuts))/sr);W=[(w[0],mp(w[1]),mp(w[2])) for w in W];dur=len(y)/sr
+    mp=lambda s:max(0,(min(s*sr,z0)-a0-sum(min(max(s*sr-a,0),b-a) for a,b in cuts))/sr);W=[(w[0],mp(w[1]),mp(w[2])) for w in W];W=[(w[0],w[1]*1.21,w[2]*1.21) for w in W] if pid=='h1' else W;dur=len(y)/sr
     seg.append(dict(p=pid,s=0,e=dur,at=t));L.append(dict(id=ls[0][0],text=' '.join(w[0] for w in W),a=round(t,3),b=round(t+dur-.1,3),w=[round(t+w[1],3) for w in W],e=[round(t+w[2],3) for w in W],t=[w[0] for w in W]));t+=dur-.1+GAP[pid]
 O=dict(dur=round(t,2),seg=seg,lines=L);json.dump(O,open(H+'/timeline.json','w'));open(H+'/timeline.js','w').write('const TL='+json.dumps(O));print('dur',round(t,2))

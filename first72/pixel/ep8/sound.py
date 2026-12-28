@@ -47,7 +47,7 @@ def crowd(a,z,db,n=.3):[bare(a+i*n*(1+.3*(((i*7)%5)/5-.4)),db-(i*7%5),((i*37)%20
 MARA=(62,65,69,67,65,62,60)
 # ================= 2:14 PM, both sides of the steel
 braam(.02,-19,34.6,1.6);[knock(x,-9-i*.4) for i,x in enumerate(C['kn'])];breath(1.75,.32,-17,True);wind(0,S('kids'),-34)
-z=S('kids');[thud(z+.42+i*.52,-19,.2,190,120,'room') for i in range(3)];eli(z+.3,-16,.62,6);strings(z,Q('kids')+.3,-25,(50,57,62),.4,.5,1500);piano(38,S('palm')+.1,-14,0,5);dread(S('palm'),C['b']+.2,-25,34.6,.3,.3)
+z=S('kids');[thud(z+.42+i*.52,-19,.2,190,120,'room') for i in range(3)];eli(z+.3,-19,.62,6);strings(z,Q('kids')+.3,-25,(50,57,62),.4,.5,1500);piano(38,S('palm')+.1,-14,0,5);dread(S('palm'),C['b']+.2,-25,34.6,.3,.3)
 a=C['b']+1.0;creak(a,1.3,-13,60,190,.15);creak(a+.6,1.4,-17,90,300,.15);[clack(a+.55+i*.34,-14,480,.2) for i in range(4)];swell(S('grip'),C['half'],-17);thud(C['half']-.05,-9,.6,85,38,'hall');clack(C['half']-.05,-10,300);heart(C['half']+.45,-14);heart(C['half']+1.25,-15)
 a=C['back']+.4;creak(a,1.5,-13,190,55,.15);[clack(a+.4+i*.36,-15,440,.2) for i in range(4)];door_(C['back']+2.35,-6);piano(33,C['back']+2.4,-13,0,6);strings(C['back'],S('slide')+.4,-23,(50,53,57),.8,.6,1200)
 [drum(C[k]-.04,-14) or piano(m,C[k],-17,0,3) for k,m in (('eyes',45),('hands',44),('legs',43))];dread(C['brain']-.1,S('climb')+.3,-23,34.6,.4,.6);piano(38,C['cE']-.1,-14,0,6);chords(C['eyes'],S('climb')+.2,-26,1,3.,2)
@@ -76,12 +76,12 @@ a=S('turn')+.12;[creak(a+.05+i*.075,.16,-21-(i%3)*2,150+(i*37)%160,340+(i*53)%20
 z=S('turn2');dread(z,C['but'],-23,34.6,.5,.4);piano(50,C['rem'],-15,0,5);[piano(m,C['rem']+.35+i*.5,-17,.1,4) for i,m in enumerate((57,62,65))];heart(C['but']-.2,-13)
 z=C['but'];[growl(z+.2+i*.42,1.1,-17+i*1.5,.5*(-1)**i) for i in range(4)];swell(z,C['knock']-.05,-12);strings(z,C['knock']-.05,-19,(50,51,57,58),1.,.04,2200,0,4);herd(z+.6,C['knock']-.05,-25)
 # three knocks
-[knock(C['knock']+i*.52,-7-i*.2) for i in range(3)];eli(C['knock']+1.5,-14,.66,6);[creak(S('heads')+i*.06,.13,-22-(i%3)*2,170+(i*37)%160,340,((i*37)%20)/12-.8) for i in range(14)];chords(S('heads'),S('burst'),-21,3,2.6,1)
-sprinters(S('lured')-.3,S('tear')+.9,-15);[growl(S('lured')+i*.4,.8,-17,.5*(-1)**i) for i in range(3)];rumble(S('fist')+.6,S('burst'),-21,3.4,.05);breath(S('tear')+.25,.5,-17,True)
+[knock(C['knock']+i*.52,-7-i*.2) for i in range(3)];eli(C['knock']+1.5,-18,.66,6);[creak(S('heads')+i*.06,.13,-22-(i%3)*2,170+(i*37)%160,340,((i*37)%20)/12-.8) for i in range(14)];chords(S('heads'),S('burst'),-21,3,2.6,1)
+sprinters(S('lured')-.3,S('tear')+.9,-20);[growl(S('lured')+i*.4,.8,-22,.5*(-1)**i) for i in range(3)];rumble(S('fist')+.6,S('burst'),-24,3.4,.05);breath(S('tear')+.25,.5,-17,True)
 # ================= the train that does not stop
-z=S('burst');horn(z-.55,1.7,-11);braam(z,-7,34.6,3.4);drum(z,-6);scare(z,-13,1.4);rumble(z-.1,S('teeth')+.6,-10,.2,.25,.31);horn(S('pass')+.5,.7,-15,-.06);wind(z,S('hjump'),-20)
-feet(S('pass')+.9,C['jump'],.17,-14);pulse(S('burst')+.2,C['jump']+1.,-12,.26,up=2);strings(S('pass'),C['jump']+.2,-18,(50,57,58,63),.8,.2,2200,0,3);[growl(S('chase')+.1+i*.85,.7,-13,.2) for i in range(2)];[breath(S('chase')+i*.46,.24,-16,bool(i%2),.1) for i in range(3)]
-whoosh(C['jump'],.7,-9,300,1700,0);thud(S('hjump')+.12,-8,.4,110,50,'room');swell(C['so']-.2,C['lE']+.05,-10);whoosh(C['so']+.3,.6,-11,250,1300,.2);growl(C['his']-.3,.9,-10,0);strings(C['his']-.4,C['lE']+.02,-16,(57,58,63,64),.4,.03,2500,0,4)
+z=S('burst');horn(z-.55,1.7,-11);braam(z,-7,34.6,3.4);drum(z,-6);scare(z,-13,1.4);rumble(z-.1,C['l']-.05,-10,.2,.12,.31);rumble(C['l']-.12,C['lE']+.05,-15,.1,.05,.31);horn(S('pass')+.5,.7,-15,-.06);wind(z,S('hjump'),-20)
+feet(S('pass')+.9,C['jump'],.17,-14);pulse(S('burst')+.2,C['l']-.05,-12,.26,up=2);strings(S('pass'),C['jump']+.05,-18,(50,57,58,63),.8,.2,2200,0,3);[growl(S('chase')+.1+i*.85,.7,-13,.2) for i in range(2)];[breath(S('chase')+i*.46,.24,-16,bool(i%2),.1) for i in range(3)]
+whoosh(C['jump'],.7,-12,300,1700,0);thud(S('hjump')+.12,-8,.4,110,50,'room');swell(C['so']-.2,C['lE']+.05,-10);whoosh(C['so']+.3,.6,-11,250,1300,.2);growl(C['his']-.3,.9,-10,0);strings(C['his']-.4,C['lE']+.02,-20,(57,58,63,64),.4,.03,2500,0,4)
 # teeth. black. nothing
 a=C['lE']+.02;clack(a,-4,1900);clack(a+.012,-6,820);thud(a,-8,.3,140,70,'room')
 z=S('canc');rumble(z-.05,S('gone'),-16,.15,.4,.36,-10,'room');clack(z+.1,-10,2400);creak(z+.2,.3,-17,500,1100);piano(62,C['mE']-.2,-14,.1,5);piano(65,C['mE']+.25,-15,.1,5)
