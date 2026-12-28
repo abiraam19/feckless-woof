@@ -2,19 +2,28 @@
 import json,os,numpy as np,soundfile as sf,script as M
 from scipy.ndimage import uniform_filter1d as uf
 H=os.path.dirname(os.path.abspath(__file__));os.makedirs(H+'/dub2',exist_ok=True)
-GAP=dict(n1=.85,e1=1.75,n2=.75,n3=.55,n4=1.55,r1=1.35,n5=4.3)
-FIX=dict(n1=[('6,','six,'),('once,','once.'),('then','Then'),('left','left.'),('and','And')],e1=[("don't—","don't"),("don't-","don't")],n2=[('again,','again.'),('and','And'),('ring,','ring.'),('two','Two')],n3=[('Mr.','Mister'),('hours,','hours.'),('but','But')],n4=[('anyway,','anyway.'),('and','And'),('stopped,','stopped.'),('hands','Hands'),('glass,','glass.'),('listening.','Listening.')],r1=[('off!','off.')],n5=[('6','Six'),('66','Sixty-six'),('go!','go.')])
-HOLD=dict(n1=.6,e1=.4,n2=.6,n3=.6,n4=.6,r1=.75,n5=.7)
-EXTRA=dict(n1={'dead.':1.45,'once.':.8},n2={'him.':1.35,'ring.':1.4,'what?':.8},n3={'phone.':1.5,'her.':.5},n4={'anyway.':1.75,'stopped.':1.2,'glass.':.9},r1={'Mara.':.9,'you.':1.0})
+GAP=dict(n1=.75,n2=.95,n3=1.5,n4=.95,r1=1.05,n5=1.25,r2=1.0,n6=5.0)
+HOLD=dict(n1=.6,n2=.5,n3=.5,n4=.7,r1=.7,n5=.75,r2=.6,n6=.8)
+EXTRA=dict(n1={'door.':1.0,'lawn.':1.5,'sound.':.75},n2={'day.':.6,'street.':.8,'them.':.75,'Hale.':.8},n3={'open.':.6,'empty.':1.0,'one.':.7,'it.':.6},n4={'turned.':1.5,'on.':1.0},r1={'Mara.':.9},n5={'did.':.9,'down.':1.5,'her.':1.2,'listened.':2.4},r2={'message.':.7,'end.':1.2},n6={'message.':1.2})
+import difflib,re
+NUM={'12':'twelve','40':'forty','15':'fifteen','57':'fiftyseven','mr':'mister'};nr=lambda w:NUM.get(re.sub('[^a-z0-9]','',w.lower()),re.sub('[^a-z0-9]','',w.lower()))
+def align(W,text):      # the words as written in the script, on the times heard
+    T=text.split();o=[]
+    for tag,a,b,c,d in difflib.SequenceMatcher(None,[nr(w[0]) for w in W],[nr(x) for x in T],autojunk=False).get_opcodes():
+        if c==d:continue
+        if a==b:p=W[a-1][2] if a else 0;o+=[[x,p,p+.1] for x in T[c:d]];continue
+        for k in range(d-c):
+            if b-a==d-c:o.append([T[c+k],W[a+k][1],W[a+k][2]])
+            else:p,q=W[a][1],W[b-1][2];o.append([T[c+k],p+(q-p)*k/(d-c),p+(q-p)*(k+1)/(d-c)])
+        if tag=='replace':print('heard',[w[0] for w in W[a:b]],'script',T[c:d])
+    return o
 KEEP=2.6;t=.12;L=[];seg=[]
 for pid,ref,_,ls in M.PASS:
     W=[]
     for w in json.load(open(f'{H}/dub/{pid}.json'))['words']:
         if w[0][0] in ',.':W[-1]=[W[-1][0]+w[0],W[-1][1],w[2]]
         else:W.append(list(w))
-    for i,w in enumerate(W):
-        for a,b in FIX.get(pid,[]):
-            if w[0]==a and (a!='it' or i==1):w[0]=b
+    W=align(W,ls[0][1])
     x,sr=sf.read(f'{H}/dub/{pid}.wav');
     for a,b in reversed(list(zip(W,W[1:]))):
         if a[0][-1] in '.!,' and (a[0][-1]!=',' or b[1]-a[2]>.2):
@@ -36,7 +45,7 @@ for pid,ref,_,ls in M.PASS:
         if out:y[:f]*=np.linspace(0,1,f)
         y[-f:]*=np.linspace(1,0,f);out.append(y);p=b
     y=np.concatenate(out);k=int(.09*sr);y[-k:]*=np.linspace(1,0,k)**1.5;
-    if pid in('r1',):      # the voice in the radio: narrow, a little torn, still easy to understand
+    if pid in('r1','r2'):      # the voice in the radio: narrow, a little torn, still easy to understand
         from scipy.signal import butter,sosfilt
         g=np.abs(y).max();q=sosfilt(butter(3,[320,3400],'band',fs=sr,output='sos'),y);q=np.tanh(3*q/g);n=np.random.default_rng(3).normal(size=len(y))*.012;y=(.8*q/np.abs(q).max()+.25*y/g+sosfilt(butter(2,[900,4000],'band',fs=sr,output='sos'),n))*g*.85
     if pid=='e1':      # a voice message on a phone: a little narrow, still clear; it stops dead when the line drops
