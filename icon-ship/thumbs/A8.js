@@ -64,6 +64,6 @@ full(layer(W,cam,[sea],{la:0}));
 g.save();const a2=g.createLinearGradient(0,HZ-60,0,HZ+120);a2.addColorStop(0,'#a9c6d600');a2.addColorStop(.33,'#a9c6d6d8');a2.addColorStop(1,'#a9c6d600');g.fillStyle=a2;g.fillRect(0,HZ-60,1080,180);g.restore();
 const rain=(n,a,l0,w)=>{g.save();g.strokeStyle='#dcefff';g.lineCap='round';for(let i=0;i<n;i++){const x=rn()*1200-60,y=rn()*1980-40,l=l0*(.5+rn());g.globalAlpha=a*(.4+.6*rn());g.lineWidth=w*(.6+.6*rn());g.beginPath();g.moveTo(x,y);g.lineTo(x-l*.3,y+l);g.stroke()}g.restore()};rain(260,.34,60,2);
 // drawn after sea, clouds and rain, and high enough to clear the ship, so nothing covers it
-name('ICON',545,352,960);name('OF THE SEAS',736,212,985,['#fff7c9','#ffe55c','#ffd02e','#ffab1a'],'#8a2c0c');
+name('ICON',545,352,960);name('OF THE SEAS',736,212,985);
 R.clippingPlanes=[new T.Plane(new T.Vector3(0,1,0),.004)];full(layer(W,cam,[S,...MID,...FG],{ink:'#0c1226',lw:1.25,far:9}));R.clippingPlanes=[];
 g.save();g.beginPath();g.rect(0,0,1080,215);g.rect(0,790,1080,1130);g.clip();rain(120,.38,95,2.6);g.restore();
