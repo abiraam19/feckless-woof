@@ -56,13 +56,14 @@ full(layer(W,cam,FAR.slice(34),{mono:['#101c36','#2c4668','#587a9c'],ink:'#0a132
 const mist=(y0,y1,c)=>{const a=g.createLinearGradient(0,y0,0,y1);a.addColorStop(0,c+'00');a.addColorStop(1,c);g.fillStyle=a;g.fillRect(0,y0,1080,y1-y0+2)};mist(HZ-430,HZ,'#8fb0c4');
 cloud(70,455,470,8,MD,1,21);cloud(1010,470,480,8,MD,1,22);
 // the name, thick and lit, standing behind the ship
-const name=(s,y,z,w)=>{g.save();g.font=`700 ${z}px B`;g.textAlign='center';const k=w/g.measureText(s).width;g.translate(540,y);g.scale(k,1);g.lineJoin='round';g.save();g.shadowColor='#020817cc';g.shadowBlur=46*Dp;g.shadowOffsetY=26*Dp;g.fillStyle=g.strokeStyle='#0a1430';g.lineWidth=20;g.strokeText(s,0,16);g.restore();for(let i=20;i>=0;i--){g.strokeStyle=i>16?'#050b1c':'#17427f';g.lineWidth=i>16?20:14;g.strokeText(s,i*.2,i)}g.lineWidth=14;g.strokeStyle='#0b1a3a';g.strokeText(s,0,0);const a=g.createLinearGradient(0,-z*.74,0,0);a.addColorStop(0,'#ffffff');a.addColorStop(.5,'#f3f9ff');a.addColorStop(.52,'#cfe6f8');a.addColorStop(1,'#8fc3ea');g.fillStyle=a;g.fillText(s,0,0);g.restore()};
-name('ICON',602,408,930);name('OF THE SEAS',806,236,985);
+const name=(s,y,z,w,K=['#ffffff','#f3f9ff','#cfe6f8','#8fc3ea'],E='#17427f')=>{g.save();g.font=`700 ${z}px B`;g.textAlign='center';const k=w/g.measureText(s).width;g.translate(540,y);g.scale(k,1);g.lineJoin='round';g.save();g.shadowColor='#020817cc';g.shadowBlur=46*Dp;g.shadowOffsetY=26*Dp;g.fillStyle=g.strokeStyle='#0a1430';g.lineWidth=20;g.strokeText(s,0,16);g.restore();for(let i=20;i>=0;i--){g.strokeStyle=i>16?'#050b1c':E;g.lineWidth=i>16?20:14;g.strokeText(s,i*.2,i)}g.lineWidth=14;g.strokeStyle='#0b1a3a';g.strokeText(s,0,0);const a=g.createLinearGradient(0,-z*.74,0,0);a.addColorStop(0,K[0]);a.addColorStop(.5,K[1]);a.addColorStop(.52,K[2]);a.addColorStop(1,K[3]);g.fillStyle=a;g.fillText(s,0,0);g.restore()};
 // clouds rolling over parts of the letters
-cloud(-14,612,330,7,LT,1,31);cloud(1092,600,330,7,LT,1,34);cloud(585,612,190,6,LT,1,37);cloud(110,890,440,8,LT,1,41);cloud(1000,878,440,8,LT,1,43);
+cloud(-14,612,330,7,LT,1,31);cloud(1092,600,330,7,LT,1,34);cloud(110,890,440,8,LT,1,41);cloud(1000,878,440,8,LT,1,43);
 mist(HZ-120,HZ,'#8fb0c4');
 full(layer(W,cam,[sea],{la:0}));
 g.save();const a2=g.createLinearGradient(0,HZ-60,0,HZ+120);a2.addColorStop(0,'#a9c6d600');a2.addColorStop(.33,'#a9c6d6d8');a2.addColorStop(1,'#a9c6d600');g.fillStyle=a2;g.fillRect(0,HZ-60,1080,180);g.restore();
 const rain=(n,a,l0,w)=>{g.save();g.strokeStyle='#dcefff';g.lineCap='round';for(let i=0;i<n;i++){const x=rn()*1200-60,y=rn()*1980-40,l=l0*(.5+rn());g.globalAlpha=a*(.4+.6*rn());g.lineWidth=w*(.6+.6*rn());g.beginPath();g.moveTo(x,y);g.lineTo(x-l*.3,y+l);g.stroke()}g.restore()};rain(260,.34,60,2);
+// drawn after sea, clouds and rain, and high enough to clear the ship, so nothing covers it
+name('ICON',545,352,960);name('OF THE SEAS',736,212,985,['#fff7c9','#ffe55c','#ffd02e','#ffab1a'],'#8a2c0c');
 R.clippingPlanes=[new T.Plane(new T.Vector3(0,1,0),.004)];full(layer(W,cam,[S,...MID,...FG],{ink:'#0c1226',lw:1.25,far:9}));R.clippingPlanes=[];
-rain(120,.38,95,2.6);
+g.save();g.beginPath();g.rect(0,0,1080,215);g.rect(0,790,1080,1130);g.clip();rain(120,.38,95,2.6);g.restore();
