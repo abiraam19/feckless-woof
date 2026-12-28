@@ -4,7 +4,7 @@ from scipy.ndimage import uniform_filter1d as uf
 H=os.path.dirname(os.path.abspath(__file__));os.makedirs(H+'/dub2',exist_ok=True)
 GAP=dict(n1=.7,n2=.6,n3=.6,n4=3.0,n5=3.9,n6=.7,r1=1.7,n7=1.3,n8=4.5,n9=5.6)
 HOLD=dict(n1=.55,n2=.4,n3=.45,n4=.45,n5=.6,n6=.4,r1=.5,n7=.5,n8=.6,n9=.6)
-EXTRA=dict(n1={'her.':.9,'eyes.':.9},n2={'understood.':.6,'sound.':.6,'pass.':.7},n3={'see.':.7},n4={'ran.':.5,'lights.':.8},n5={'car.':.7,'face.':1.6},r1={'Mara.':.6},n7={'sun.':.8,'flashlight.':.6,'flashes.':1.5,'Eli.':.8},n8={'down.':.8,'light.':1.0},n9={'down.':.7})
+EXTRA=dict(n1={'her.':.9,'eyes.':.9},n2={'understood.':.6,'sound.':.6,'pass.':.7},n3={'see.':.7},n4={'free,':1.0,'ran.':.6,'lights.':.8},n5={'car.':.7,'face.':1.6},r1={'Mara.':.6},n7={'sun.':.8,'flashlight.':.6,'flashes.':1.5,'Eli.':.8},n8={'down.':.8,'light.':1.0},n9={'down.':.7})
 import difflib,re
 NUM={'12':'twelve','40':'forty','4':'four','36':'thirtysix','72':'seventytwo','mr':'mister','24':'twentyfour','48':'fortyeight','1':'one','100':'onehundred','mr':'mister'};nr=lambda w:NUM.get(re.sub('[^a-z0-9]','',w.lower()),re.sub('[^a-z0-9]','',w.lower()))
 def align(W,text):      # the words as written in the script, on the times heard

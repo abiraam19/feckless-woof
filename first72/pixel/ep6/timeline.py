@@ -2,11 +2,11 @@
 import json,os,numpy as np,soundfile as sf,script as M
 from scipy.ndimage import uniform_filter1d as uf
 H=os.path.dirname(os.path.abspath(__file__));os.makedirs(H+'/dub2',exist_ok=True)
-GAP=dict(n1=.8,n2=.8,n3=.9,r1=.9,n4=.75,e1=.55,n5=2.3,n6=1.5,n7=1.3,n8=4.8)
-HOLD=dict(n1=.55,n2=.45,n3=.45,r1=.5,n4=.45,e1=.5,n5=.7,n6=.5,n7=.6,n8=.6)
-EXTRA=dict(n1={'anyway.':.8},n2={'loud.':.6,'sound.':.6},n3={'cars.':.6,'them.':.6},n4={'backpack.':.5,"Eli's.":.8,'inside.':.5,'left.':.6},e1={'bridge.':.9,'here.':.7},n5={'stopped.':1.7},n6={'rail.':.7,'message.':1.1,'it.':.7,'one.':.8},n7={'one.':1.4,'listening.':1.0},n8={'dark.':1.3})
+GAP=dict(n1=2.2,n2=1.2,n3=2.6,e1=2.2,n4=1.6,n5=1.3,n6=3.4,r1=1.4,n7=2.0,n8=2.2,n9=4.6,n10=3.3,e2=2.6,n11=6.2,n12=2.4,n13=6.0)
+HOLD=dict(n1=.5,n2=.5,n3=.45,e1=.4,n4=.5,n5=.5,n6=.6,r1=.5,n7=.5,n8=.5,n9=.5,n10=.4,e2=.4,n11=.6,n12=.6,n13=.6)
+EXTRA=dict(n1={'her.':.7,'them.':.8,'light.':.9},n2={'stadium.':.7},n3={'gate.':.6,'one.':.7},n4={'signal.':.6,'flashes.':.7,'knocks.':.8,'thing.':.8},n5={'lock.':.7},n6={'snow.':.8,'Mara.':.7,'handle.':2.6},n8={'people.':.8,'eyes.':1.2},n12={'quiet.':1.0,'sleeve.':.7,'torn.':.8,'bite.':1.0},n13={'down.':.7})
 import difflib,re
-NUM={'12':'twelve','40':'forty','4':'four','24':'twentyfour','48':'fortyeight','1':'one','100':'onehundred','mr':'mister'};nr=lambda w:NUM.get(re.sub('[^a-z0-9]','',w.lower()),re.sub('[^a-z0-9]','',w.lower()))
+NUM={'12':'twelve','40':'forty','4':'four','36':'thirtysix','72':'seventytwo','mr':'mister','24':'twentyfour','48':'fortyeight','1':'one','100':'onehundred','mr':'mister'};nr=lambda w:NUM.get(re.sub('[^a-z0-9]','',w.lower()),re.sub('[^a-z0-9]','',w.lower()))
 def align(W,text):      # the words as written in the script, on the times heard
     T=text.split();o=[]
     for tag,a,b,c,d in difflib.SequenceMatcher(None,[nr(w[0]) for w in W],[nr(x) for x in T],autojunk=False).get_opcodes():
