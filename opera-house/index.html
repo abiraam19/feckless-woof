@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf8><title>Opera House</title><style>
+@font-face{font-family:B;src:url(fonts/BigShoulders-Bold.ttf)}@font-face{font-family:I;src:url(fonts/Inter-SemiBold.otf)}
+@font-face{font-family:P;src:url(fonts/P.woff2)}*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:B;color:#10243e}
+canvas{transform:scaleX(-1)}canvas,svg#ln{position:absolute;inset:0;width:1080px;height:1920px}h1{position:absolute;left:70px;top:215px;font:700 122px/.94 B;letter-spacing:-1px;z-index:3}
+.l{position:absolute;transform:translate(-50%,-50%);background:#fff;border-radius:14px;padding:9px 20px 11px;font:700 40px/1.05 B;white-space:nowrap;box-shadow:0 5px 0 #10243e2e;z-index:3;text-align:center}.l small{display:block;font:600 24px/1.2 I;opacity:.75}.d{background:#10243e;color:#fff}.y{background:#ffc531}.c{background:#ff6b4a;color:#fff}
+.cap{position:absolute;left:50%;top:1455px;transform:translateX(-50%);background:#10243e;color:#fff;font:600 46px/1.15 I;padding:18px 32px 20px;border-radius:20px;white-space:nowrap;z-index:4}.cap b{color:#ffc531}
+.src{position:absolute;left:50%;top:1562px;transform:translateX(-50%);font:600 24px/1.3 I;white-space:nowrap;z-index:4;padding:6px 16px;border-radius:10px}
+.card{position:absolute;background:#fff;border-radius:26px;box-shadow:0 10px 0 #10243e2e;z-index:3;padding:22px 28px}
+.k{position:absolute;left:0;right:0;top:1330px;text-align:center;font:600 74px/1.2 P;letter-spacing:1px;color:#fff;-webkit-text-stroke:5px #14263c;paint-order:stroke fill;text-shadow:0 3px 14px #0b1a2caa;z-index:5}.t{position:absolute;transform:translate(-50%,-50%);background:#fff;color:#16263a;font:600 32px/1.2 P;padding:10px 20px;border-radius:12px;white-space:nowrap;z-index:4;box-shadow:0 4px 14px #0b1a2c33;text-align:center}.t.o{background:#ff6a2b;color:#fff}</style><body><canvas></canvas><svg id=ln viewBox="0 0 1080 1920" style="z-index:2"></svg>
+<script type=importmap>{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type=module>await Promise.all(['600 40px P'].map(f=>document.fonts.load(f)));const k=new URLSearchParams(location.search).get('s');const M=await import(`./scenes/${k}.js`);window.frame=M.frame;window.done=1</script>
