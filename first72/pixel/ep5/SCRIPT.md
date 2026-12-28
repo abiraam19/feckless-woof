@@ -1,16 +1,14 @@
-# Episode 5: Lights Out (draft for approval)
-Hour 24 to 36, clock 48 to 36. Black city at night, clear sky; then a day that stays dark under smoke and fog. About 74 s.
-
-n1 He reached for her. She closed her eyes. And Mr. Hale put one finger to his lips.
-n2 Then she heard it. Nothing. No power. No hum. The whole city, silent. And thousands of them, coming to listen.
-n3 He stood still. So she stood still. They passed on both sides. One of them brushed her hand.
-n4 Then he turned, and walked into the dark. The dead don't lead you anywhere. She followed him anyway.
-r1 (a dead streetlight speaker) Don't follow him, Mara.
-n5 It was the first time the voice sounded afraid.
-n6 The sun came up. Nobody could tell. At hour thirty-six, he stopped at a door. It was Eli's. How did he know?
-n7 Upstairs, one photograph. Two kids with a flashlight. And the neighbor who taught them how to signal. Mr. Hale.
-n8 The dead aren't supposed to remember.
-n9 Then, across the black city, one light. Three flashes. Stop. Three flashes. Thirty-six hours down. Thirty-six to go.
-End: 36:00:00. "Who would you follow?" NEXT: THE SAFE ZONE
-
-Continuity: starts on the last picture of episode 4 (his arm out, backpack on the road, wrecks, no crowd). Mara barefoot, red scarf, peaches; takes Eli's orange backpack here. City dark in every shot. Mr. Hale: striped pyjamas, never attacks her.
+# Episode 5: Lights Out (approved)
+Hour 24 to 36, clock 48 to 36. Clear black night, then a day dark with smoke. About 80 s.
+n1 Mr. Hale grabbed her. And up close, she saw his eyes. The grey was gone.
+n2 Mara was a nurse. She understood. The fever had blinded them. That's why they hunted by sound. But fevers pass. And eyes heal.
+n3 He was the first on her street to turn. So he was the first to see. The rest were only hours behind.
+n4 She tore free, and ran. Into a city with no lights. Now the dark was the only thing hiding her.
+n5 She slid under a car. His feet stopped beside her face. She held her breath.
+n6 Then, across the street, a radio switched on.
+r1 There's a train, Mara. Hour seventy-two. It's the last one.
+n7 By hour thirty-six, smoke had swallowed the sun. And on a rooftop, a flashlight. Three flashes. Eli. He was alive.
+n8 Then she looked down. The whole street was staring at the light. And not one of them had grey eyes.
+n9 Thirty-six hours down. Thirty-six to go.
+End: 36:00:00. "Would you signal back?" NEXT: THE SAFE ZONE
+Rule of the season: the dead are healing. Eyes (5), hands (6), legs (7), mind (8).

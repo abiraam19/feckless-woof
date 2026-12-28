@@ -1,0 +1,4 @@
+import * as WD from '../kit/world.js';
+import { film } from '../kit/film.js';
+const av = WD.avenue(), V = [[0, .5, -20, 0, 6, 26, 'night'], [0, 8, -60, 4, 14, 70, 'night'], [-6, 6, -20, 200, 6, 40, 'night'], [3.4, .9, -28.6, -90, 4, 8, 'night'], [-11, 11.8, -60, 8, 8, 9, 'smoke'], [0, 6, -90, -8, 20, 60, 'smoke'], [-8, 11, -100, 6, 6, 45, 'smoke'], [-6, 4, -30, 60, 8, 22, 'smoke']];
+film({ sets: { av }, dur: 8, scale: +(new URLSearchParams(location.search).get('scale') || 1), shots: V.map((v, i) => ({ id: 's' + i, set: 'av', a: i, b: i + 1, k: [[0, ...v.slice(0, 6)], [1, ...v.slice(0, 6)]], act: (t) => av.weather(v[6], { t, at: [v[0], 0, v[2]], torch: v[6] === 'smoke' ? 1 : 0, radio: i === 3 ? 1 : 0 }), tilt: [.5, .46, 2], aper: .6, bloom: .32, vig: .34, exp: 1.45, con: .15 })), overlay() {} });
