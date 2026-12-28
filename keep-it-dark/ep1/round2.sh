@@ -1,0 +1,1 @@
+cd /home/user/feckless-woof/keep-it-dark/ep1; bash patch.sh open bed faces count pass day friday road table lampout awake awake2 gold doorway run crawl under stop hand house light leave dawn move new fold ask; /root/lemo-opuscar/.venv/bin/python sound.py; python3 join.py out/full2.mp4; date +%s

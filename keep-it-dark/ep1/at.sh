@@ -1,0 +1,2 @@
+# bash at.sh "t1,t2,.."  pictures at exact seconds, two renderers
+cd /home/user/feckless-woof/keep-it-dark/ep1; O=out/at$RANDOM; for i in 0 1; do L=$(python3 -c "print(','.join('$1'.split(',')[$i::2]))"); PAGE=index.html SCALE=${SC:-.4} timeout 118 node ../kit/render.cjs . $O "$L" 2>&1 | grep -i "err\|404" & done; wait; montage $O/*.jpg -tile ${COL:-8}x -geometry ${G:-310x551}+3+3 -background '#333' out/at.jpg
