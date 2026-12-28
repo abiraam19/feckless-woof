@@ -7,7 +7,7 @@ from voxcpm import VoxCPM
 import script
 HERE=os.path.dirname(os.path.abspath(__file__));torch.set_num_threads(4);md,scorer,way=sys.argv[1:4];PUSH=os.environ.get('PUSH')
 asr=WhisperModel('small.en',compute_type='int8',cpu_threads=4);S=ort.InferenceSession(scorer) if os.path.exists(scorer) else None
-NUM={'214':'two fourteen','219':'two nineteen','72':'seventy two','1966':'nineteen sixty six','63':'six point three','67':'sixty seven','78':'seventy eight','9':'nine','8':'eight','1037':'one thousand thirty seven','1035':'one thousand thirty five','2000':'two thousand','1937':'nineteen thirty seven','17':'seventeen','400':'four hundred','5':'five','15th':'fifth','79':'seventy nine','140':'a hundred and forty','200':'two hundred','100':'hundred','12':'twelve','19':'nineteen','11':'eleven','6':'six','7':'seven','3':'three','4':'four','2':'two','40':'forty','1':'one'}
+NUM={'214':'two fourteen','219':'two nineteen','72':'seventy two','1966':'nineteen sixty six','63':'six point three','67':'sixty seven','78':'seventy eight','9':'nine','8':'eight','1037':'one thousand thirty seven','1035':'one thousand thirty five','2000':'two thousand','1937':'nineteen thirty seven','17':'seventeen','400':'four hundred','5':'five','15th':'fifth','79':'seventy nine','140':'a hundred and forty','200':'two hundred','100':'hundred','12':'twelve','19':'nineteen','11':'eleven','6':'six','7':'seven','3':'three','4':'four','2':'two','40':'forty','1':'one','36':'thirty six','60':'sixty','10':'ten'}
 def nrm(s):return ' '.join(NUM.get(v,v) for v in re.sub(r'[^a-z0-9 ]','',s.lower().replace('-',' ')).split()).split()
 def mos(x,sr):
     if S is None:return 4.
