@@ -31,3 +31,11 @@ Hook 15, story clear 15, voice 15, sound 15, camera 10, animation 10, picture 10
 - Lamp glows and monitors burn out fast: keep `glow` under .4 opacity close to the camera.
 - Close-up faces need the long body (default), or the picture shows a cut chest.
 - Whisper writes "11" and "2.14": put the wanted words in FIX in timeline.py.
+
+## From episode 2 on (the user's wishes after episode 1)
+- Wide and medium shots with a moving camera; close-ups are rare. Characters and their surroundings must both be clear.
+- `kit/people.js` draws people at 104x122 pixels (1.73 m), with back views, hands, faces and real knees. `walk(metres / STRIDE)` keeps feet from sliding. `p.phone` puts a phone in the near hand.
+- `kit/world.js` has the wide places: `block()` (Mara's house you can look into, lawn, street; `outside(1)` puts the roof on), `metro()` (city, `ring(t, share, dead)`), `bridge()` (jammed bridge, use it again in episode 4), `car(colour, {on, door})`.
+- Effects are 3.5% quieter: `FX` in `kit/sound_kit.py`.
+- `guess.py` makes a stand-in timeline, so pictures can be built while the voices record. `PAGE=try.html` renders a test page; `kit/shot.cjs` takes a picture of one page.
+- A line that breaks off mid-sentence: record the whole sentence and cut it, or the voice model babbles.

@@ -1,0 +1,5 @@
+<!doctype html><style>body{margin:0;background:#46586a}</style><script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script><canvas id="c"></canvas><script type="module">
+import {actor,LOOK,POSE as P,walk} from '../kit/people.js';
+const c=document.getElementById('c');c.width=1560;c.height=1000;const g=c.getContext('2d');g.imageSmoothingEnabled=false;const L=Object.keys(LOOK),cam={position:{x:0,z:9}};
+const S=[...L.map(l=>[l,l==='mara'?P.stand:l==='eli'?{...P.read,phone:1}:P.limp]),['mara',walk(0)],['mara',walk(.12)],['mara',walk(.25)],['mara',walk(.4)],['mara',{...P.ear,phone:1}],['mara',P.floor],['mara',P.crouch],['mara',{...P.stand,back:1}],['hale',P.glass],['hale',{...P.limp,back:1}],['z5',walk(.1,P.grab)],['mara',{...P.fear}]];
+S.forEach(([l,p],i)=>{const a=actor(l);a.at(0,0,0,[1,.1],p,cam);g.drawImage(a.m.material.map.image,(i%12)*130,Math.floor(i/12)*330+10,130*1.95,152*1.95*1.05)});window.done=1</script>

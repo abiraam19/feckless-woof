@@ -15,7 +15,7 @@ export function worldUV(geo, tile, o = {}) {
   geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); return geo;
 }
 export function mat(canvas, o = {}) {
-  const t = texOf(canvas, { repeat: [1, 1], mip: o.mip });
+  const t = texOf(canvas, { repeat: [1, 1], mip: o.mip ?? true });
   const m = new THREE.MeshStandardMaterial({ map: t, roughness: o.rough ?? .92, metalness: 0, color: o.color ?? '#ffffff' });
   if (o.em) { m.emissiveMap = texOf(o.em, { repeat: [1, 1] }); m.emissive = new THREE.Color(o.emCol ?? '#ffffff'); m.emissiveIntensity = o.emI ?? 1; }
   m.userData.tile = canvas.width / PPM; return m;

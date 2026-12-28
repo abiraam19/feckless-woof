@@ -1,7 +1,7 @@
 // Pixel tools: low-res canvas → NearestFilter texture; dithering, noise, outlines; pixel billboards (lit + shadow-casting)
 import * as THREE from 'three';
 
-export const PPM = 24;   // scene textures: pixels per metre
+export const PPM = 38;   // scene textures: pixels per metre
 const B4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 export const bayer = (x, y) => (B4[(y & 3) * 4 + (x & 3)] + .5) / 16;
 export function h2(x, y, s = 0) { let h = (x * 374761393 + y * 668265263 + s * 982451653) | 0; h = (h ^ (h >>> 13)) * 1274126177; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
@@ -59,7 +59,7 @@ export function texOf(canvas, o = {}) {
 }
 
 // Colouring: pick from a colour ramp by luminance + Bayer dither (the "hand-picked tone steps" feel of pixel art)
-export function ramp(cols, dz = .45) { const C = cols.map(c => typeof c === 'string' ? hex(c) : c); return (v, x, y) => { v = Math.max(0, Math.min(.9999, v)) * (C.length - 1); const i = Math.floor(v); let f = v - i; f = dz >= 1 ? f : Math.max(0, Math.min(1, (f - .5) / dz + .5)); return C[Math.min(C.length - 1, i + (bayer(x, y) < f ? 1 : 0))]; }; }
+export function ramp(cols, dz = .28) { const C = cols.map(c => typeof c === 'string' ? hex(c) : c); return (v, x, y) => { v = Math.max(0, Math.min(.9999, v)) * (C.length - 1); const i = Math.floor(v); let f = v - i; f = dz >= 1 ? f : Math.max(0, Math.min(1, (f - .5) / dz + .5)); return C[Math.min(C.length - 1, i + (bayer(x, y) < f ? 1 : 0))]; }; }
 
 // —— Common surface textures —— (w,h in pixels; PPM pixels per metre)
 export function woodPlanks(w, h, o = {}) {

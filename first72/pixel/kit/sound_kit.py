@@ -26,7 +26,8 @@ def thunder(a,db,p=0):d=2.8;t=tt(d);put((nz(d,30,220)*np.exp(-t*1.5)*wob(d,.5,1,
 def wet(a,db,p=0):d=.2;t=tt(d);put(nz(d,300,2400)*np.exp(-t*24)+.7*np.sin(ph(95-150*t))*np.exp(-t*20),a,db,'room',p)
 def tune_(a,d,db):t=tt(d);put(np.sin(ph(500+1700*(t/d)))*env(d,.05,.2)*wob(d,.2,1,20),a,db,'room')
 B_=LT[LT.index('# ================= voices'):].replace("/tmp/lt-","/tmp/f1-")
-for o_,n_ in(("/dub/","/dub2/"),("duck(M,.20,.60)",".8*duck(M,.20,.55)"),("TGT=6.5","TGT=8.2"),("np.clip(sp,0,1),6000","np.clip(sp,0,1),24000"),("G,int(.12*SR)","G,int(.7*SR)"),(",.12,1.8)",",.36,1.1)")):assert o_ in B_,o_;B_=B_.replace(o_,n_)
+for o_,n_ in(("/dub/","/dub2/"),("duck(M,.20,.60)",".8*duck(M,.20,.55)"),("TGT=6.5","TGT=8.2"),("np.clip(sp,0,1),6000","np.clip(sp,0,1),24000"),("G,int(.12*SR)","G,int(.7*SR)"),(",.12,1.8)",",.36,1.1)"),("Q=duck(X,","Q=duck(FX*X,")):assert o_ in B_,o_;B_=B_.replace(o_,n_)
+FX=.965      # effects 3.5% quieter than the first mix, the user's wish from episode 2 on
 def finish(silent=()):
     global X,m;exec(B_,globals())      # X = music and effects only, m = the finished mix with the voices
     if silent:      # true quiet: tails sink 14 dB inside the marked silences
