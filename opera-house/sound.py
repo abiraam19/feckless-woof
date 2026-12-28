@@ -71,7 +71,7 @@ q=W('idea','won');[tine(n_,q+n*.07,-20) for n,n_ in enumerate((78,81,86))];q=W('
 P1,P2,P3,Y=W('fail','tried')-.15,W('fail','ellipses')-.35,W('fail','none')-.2,W('fail','years')-.1
 for n,q in enumerate((P1,P2,P3)):whoosh(q-.05,.4,-17,200,2200);land(q+.25,-12,260+n*60)
 for q in(P2-.12,P3-.12,Y+1.35):thud(q,-14,.5,95,38);clack(q,-17,240)
-[tick(Y+n*.125,-19,1500+500*(n%2),.3*(-1)**n) for n in range(13)];whoosh(Y,1.6,-19,200,1500)
+[tick(Y+n*.25,-33,1500+500*(n%2),.3*(-1)**n) for n in range(7)];whoosh(b_('fail'),.8,-24,200,1500)
 whoosh(W('sphere','breakthrough')-.4,1.1,-16,150,1800)
 def slc(x):put(nz(.16,3500,12000)*np.exp(-tt(.16)*16),x,-18,'room');metal(x,.5,-26,1900,.05,.004);whoosh(x+.4,.7,-19);land(x+1.4,-15,520)
 slc(W('sphere','slice'));slc(W('sphere','now'));q=W('sphere','every',20);w_=min(.13,(b_('sphere')-q-.2)/18)
