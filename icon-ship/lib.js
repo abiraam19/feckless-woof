@@ -1,6 +1,6 @@
 import*as T from'three';import{RoundedBoxGeometry as RB}from'three/addons/geometries/RoundedBoxGeometry.js';import{RoomEnvironment}from'three/addons/environments/RoomEnvironment.js';
 export{T};export const INK='#10243e',CORAL='#ff6b4a',YEL='#ffc531',TEAL='#19b5b0',BLUE='#2f7de1',SEA='#0f8fb3',WHITE='#ffffff',PINK='#ff9fb0',CREAM='#fff1dc',STEEL='#b9c6d3';
-export const S=new T.Scene();
+export let S=new T.Scene();export const use=s=>{S=s};
 let seed=7;export const rn=()=>(seed=seed*16807%2147483647)/2147483647,pick=a=>a[rn()*a.length|0];
 const mc={};export const m=(c,o={})=>{const k=c+JSON.stringify(o);return mc[k]??=new T.MeshStandardMaterial({color:c,roughness:.6,envMapIntensity:.26,...o})};
 export const add=(g,mt,x=0,y=0,z=0,p=S)=>{const q=new T.Mesh(g,typeof mt=='string'?m(mt):mt);q.position.set(x,y,z);q.castShadow=q.receiveShadow=true;p.add(q);return q};

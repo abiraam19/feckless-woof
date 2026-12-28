@@ -10,6 +10,9 @@ S=[
 (83,92,'dome',"And that glass dome up front? Three hundred and sixty-three tons, lifted on in one piece. The lift took more than eighty hours."),
 (92,113,'tip',"So, why doesn't it tip? Watch the hull. Lean it over, and the low side sinks deeper. The water's push moves to that side, and shoves it back up. And width is the secret. Double the width, and that effect gets four times stronger."),
 (113,120,'end',"It's not balancing. The sea is holding it up. Would you live on it?")]
+REF='2-true-crime-host.wav'
+STY=dict(hook='curious, bright, upbeat, playful',size='cheerful, upbeat, amazed',tip='curious, warm, building excitement',end='warm, smiling, upbeat, inviting')
+PASS=[(i,REF,STY.get(i,'positive, friendly, upbeat, enthusiastic, natural pauses'),[(i,x)]) for a,b,i,x in S]
 if __name__=='__main__':
     t=0
     for a,b,i,x in S:

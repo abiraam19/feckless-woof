@@ -1,0 +1,1 @@
+export const PH={hero:{src:'/out/ref/00.jpg',by:'Photo: Chakie2, Wikimedia Commons, CC BY-SA 4.0',z0:.98,z1:.80,x0:.60,x1:.52,y:.55},credits:'Real photo: Chakie2, Wikimedia Commons, CC BY-SA 4.0. 3D ship: simplified model.'};
