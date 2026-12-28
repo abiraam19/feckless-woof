@@ -1,0 +1,23 @@
+// A5: a miniature. A block of ocean cut out like cake, with the ship on it, floating off the wall.
+import{T,R,world,camera,solo,shot,full,back,burst,title,sticker,ship,boat,g,rr,add,bx,cy,sp,grp,tex,plane,m}from'./kit.js';import{NO}from'./glsl.js';import{rn}from'../lib.js';
+const sun=new T.Vector3(.75,.9,.55);const W=world({top:'#bfe6ff',mid:'#e8f6ff',low:'#ffffff',cloud:0,sun,key:2.9,tg:[1,0,0],hemi:.7,hg:'#7aa7d8',env:.9,sh:13});W.sky.visible=false;
+const S=grp();ship(S);const O=grp();
+// the block: wavy top, clear sides, sand floor
+const X0=-7.9,X1=8.3,Z=2.5,D=2.3,nx=300,nz=90,P=[],I=[],C=[];const N2=(x,z)=>.035*Math.sin(x*2.3+z*1.7)+.025*Math.sin(x*4.1-z*3.3+1)+.014*Math.sin(x*9+z*7);const hw=x=>x<3.1?.97:.97*Math.pow(Math.max(0,1-Math.pow((x-3.1)/4.2,2.4)),.66);
+for(let i=0;i<=nx;i++)for(let j=0;j<=nz;j++){const x=X0+(X1-X0)*i/nx,z=-Z+2*Z*j/nz;P.push(x,N2(x,z),z);const d=x>7.3?Math.hypot(x-7.3,z):Math.max(0,Math.abs(z)-hw(x)),wk=Math.max(0,7.4-x),f=Math.max(0,1-d/(.16+.035*wk)-.35*Math.abs(Math.sin(x*13+z*9)*Math.sin(x*5-z*17)));const vw=Math.max(0,1-Math.abs(Math.abs(z)-wk*.36)/.12)*(wk<5&&wk>.1?.8:0);const k=Math.min(1,Math.max(f*1.3,vw)),a=new T.Color('#12a3c4').lerp(new T.Color('#37d0d6'),.5+N2(x,z)*7).lerp(new T.Color('#ffffff'),k);C.push(a.r,a.g,a.b)}
+for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){const q=i*(nz+1)+j;I.push(q,q+1,q+nz+1,q+1,q+nz+2,q+nz+1)}const ge=new T.BufferGeometry();ge.setAttribute('position',new T.Float32BufferAttribute(P,3));ge.setAttribute('color',new T.Float32BufferAttribute(C,3));ge.setIndex(I);ge.computeVertexNormals();add(ge,new T.MeshPhysicalMaterial({vertexColors:true,roughness:.12,clearcoat:.6,side:2}),0,0,0,O);
+const st=tex(64,512,(q,w,h)=>{const a=q.createLinearGradient(0,0,0,h);a.addColorStop(0,'#3fd6dd');a.addColorStop(.35,'#0f94bd');a.addColorStop(1,'#074a80');q.fillStyle=a;q.fillRect(0,0,w,h)});const side=(L,ry,pos)=>{const n=200,s=new T.PlaneGeometry(L,D,n,1);const p=s.attributes.position;for(let i=0;i<=n;i++){const u=p.getX(i),wx=ry?pos[0]:u+pos[0],wz=ry?-u:pos[2];p.setY(i,D/2+N2(wx,wz))}const q=add(s,new T.MeshPhysicalMaterial({map:st,transparent:true,opacity:.9,roughness:.08,clearcoat:1}),pos[0],-D/2,pos[2],O);q.rotation.y=ry;q.castShadow=false;return q};side(X1-X0,0,[(X0+X1)/2,0,Z]);side(2*Z,Math.PI/2,[X1,0,0]);
+bx(X1-X0,.28,2*Z,'#f0cf8e',(X0+X1)/2,-D-.28,0,.05,O);bx(X1-X0+.02,.5,2*Z+.02,'#b98a52',(X0+X1)/2,-D-.76,0,.08,O);
+// things living in the block, pressed against the glass
+const fish=(x,y,z,ry,c,s=1)=>{const f=grp(x,y,z,O);f.rotation.y=ry;f.scale.setScalar(s);const b=sp(.1,m(c,{emissive:c,emissiveIntensity:.25}),0,0,0,f);b.scale.set(1.6,.9,.5);const t=add(new T.ConeGeometry(.08,.12,4),m(c),-.19,0,0,f);t.rotation.z=-1.57;sp(.018,'#0a1020',.1,.03,.045,f)};
+for(let i=0;i<26;i++)fish(X0+1+rn()*14.6,-.55-rn()*1.5,Z+.05,rn()<.5?0:Math.PI,['#ffc531','#ff6b4a','#ff9fb0','#ffe89a'][i%4],.9+rn()*.8);for(let i=0;i<8;i++)fish(X1+.05,-.55-rn()*1.4,-2+rn()*4,Math.PI/2,['#ffc531','#ff6b4a'][i%2],1+rn()*.6);
+// yellow submarine and a sunken bathtub
+{const s=grp(4.9,-1.35,Z+.2,O);const b=add(new T.CapsuleGeometry(.24,.62,10,28),m('#ffd21f',{roughness:.3}),0,0,0,s);b.rotation.z=1.571;cy(.13,.24,'#ffd21f',.02,.17,0,s);cy(.02,.2,'#e8432a',.02,.4,0,s);bx(.12,.03,.03,'#e8432a',.06,.58,0,.01,s);for(let i=0;i<3;i++){const p=cy(.075,.04,'#e8432a',-.22+i*.24,-.02,.22,s);p.rotation.x=1.571;const q=cy(.052,.045,m('#9fe8ff',{emissive:'#7fdcff',emissiveIntensity:.7}),-.22+i*.24,-.02,.228,s);q.rotation.x=1.571}}
+for(let i=0;i<16;i++){const x=X0+.6+rn()*15,h=.2+rn()*.4;for(let k=0;k<3;k++){const q=cy(.03,h*(1-.2*k),['#ff6b8a','#38c98a','#ff9a4a'][i%3],x+k*.09,-D,Z+.06,O,.018);q.rotation.z=(k-1)*.35}}
+boat(6.2,1.9,1.5);boat(-3.4,2.0,1.5,'#ffc531',.3);
+// clouds of cotton
+const CL=[];for(const[x,y,z,s]of[[8.4,2.3,-3.4,.95],[-9.6,-1.2,3.4,.9]]){const c=grp(x,y,z);c.scale.setScalar(s);for(const[a,b,d,r]of[[0,0,0,.5],[.55,-.08,.1,.38],[-.55,-.1,.05,.4],[.2,.28,-.1,.38],[-.25,.22,.1,.34]])sp(r,m('#ffffff',{roughness:1}),a,b,d,c);CL.push(c)}
+const cam=camera(57,[15.5,8.8,14.2],[1.15,-.35,.35],0,10,-90);const all=solo(W,cam,W.s.children.filter(k=>k!==W.sky));
+back('#ffe680','#ffbf2e','#ff7a1c');g.save();g.globalAlpha=.55;g.filter='blur(38px)';g.fillStyle='#7a2a00';g.beginPath();g.ellipse(560,1560,430,70,0,0,7);g.fill();g.restore();
+title([['A WHOLE CITY',178,'#ffffff','#0d3f86'],['THAT FLOATS',196,'#ff5a3c','#5c0f0a']],250);
+g.save();g.shadowColor='rgba(90,25,0,.55)';g.shadowBlur=60*devicePixelRatio;g.shadowOffsetX=22*devicePixelRatio;g.shadowOffsetY=50*devicePixelRatio;full(all);g.restore();sticker('365 METERS LONG',330,1580,74,'#10243e','#ffe14a',-.05);

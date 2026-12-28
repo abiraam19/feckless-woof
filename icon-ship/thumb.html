@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf8><title>Thumbnail</title><style>
+@font-face{font-family:B;src:url(fonts/BigShoulders-Bold.ttf)}@font-face{font-family:I;src:url(fonts/Inter-SemiBold.otf)}
+*{margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#04203f}#c{position:absolute;inset:0;width:1080px;height:1920px}</style><canvas id=c></canvas>
+<script type=importmap>{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type=module>await Promise.all(['700 40px B','600 30px I'].map(f=>document.fonts.load(f)));const q=new URLSearchParams(location.search);await import('./thumbs/'+q.get('m')+'.js').catch(e=>console.log('ERR',e.stack||e));window.done=1</script>
