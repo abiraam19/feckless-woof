@@ -1,4 +1,4 @@
-# Episode 8: The Last Train (season finale). DRAFT, waiting for the user's approval. About 2 min 30 s
+# Episode 8: The Last Train (season finale). Approved by the user on 2026-12-28 (Mr. Hale speaks one word; Eli's fate stays open). About 2 min 30 s
 1 [2:14 PM, gate, knocks still ringing] N: Three knocks. When they were kids, it meant one thing. I'm here.
 2 [Eli's side: grey hands on the wheel] N: On the other side, the wheel began to turn. Halfway. Then, slowly, it turned back.
 3 [her hand slides off the steel; ladder] N: Eyes. Hands. Legs. The brain heals last.
