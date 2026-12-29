@@ -6,7 +6,7 @@ jobs:
   voice:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    strategy: { fail-fast: false, matrix: { line: [drop, real, edge, fall, brace, wind, damper, done, end] } }
+    strategy: { fail-fast: false, matrix: { line: ["drop,real,edge", "fall,brace,wind", "damper,done,end"] } }
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: "tower\nvoices" }
@@ -18,5 +18,5 @@ jobs:
           /tmp/tv/bin/python -c "from huggingface_hub import snapshot_download as s;s('openbmb/VoxCPM2',local_dir='/tmp/vox',max_workers=8,ignore_patterns=['*.mp4','assets/*'])"
           cd tower; mkdir -p dub; /tmp/tv/bin/python -u dub.py /tmp/vox /tmp/none ${{ matrix.line }}; ls -la dub
       - run: |
-          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"; git fetch -q origin $GITHUB_REF_NAME; git ls-tree -r FETCH_HEAD --name-only | grep -q tower/farm/${{ matrix.line }}.wav && exit 0; mkdir -p tower/farm; cp tower/dub/${{ matrix.line }}.* tower/farm/; git add -f tower/farm; git diff --cached --quiet && exit 0; git commit -qm "Tower reel: voice ${{ matrix.line }}"
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"; mkdir -p tower/farm; cp tower/dub/*.wav tower/dub/*.json tower/farm/; git add -f tower/farm; git diff --cached --quiet && exit 0; git commit -qm "Tower reel: voice ${{ matrix.line }}"
           for i in 1 2 3 4 5 6; do git pull -q --rebase origin $GITHUB_REF_NAME && git push -q origin HEAD:$GITHUB_REF_NAME && break; sleep 2; done
