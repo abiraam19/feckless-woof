@@ -1,0 +1,22 @@
+# Records Episode 2 reel lines: narration lines on separate free GitHub machines. Starts when island2/VOICE.json changes: {"go":1}
+name: island2-voice
+on: { push: { paths: ['island2/VOICE.json'] } }
+permissions: { contents: write }
+jobs:
+  voice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy: { fail-fast: false, matrix: { line: ["winter,final", "recap", "count,why", "ice,spring", "cough,buses", "empty,road", "drive", "horde,hide", "runs,end"], copy: [0] } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "island2\nvoices" }
+      - run: |
+          pip install -q uv; (sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg libsndfile1) >/dev/null 2>&1 &
+          uv venv -q /tmp/tv --python 3.12; uv pip install -q -p /tmp/tv/bin/python torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          uv pip install -q -p /tmp/tv/bin/python torchcodec==0.7.0 transformers==4.57.3 voxcpm==2.0.3 faster-whisper==1.2.1 librosa soundfile onnxruntime scipy; wait
+          export OMP_WAIT_POLICY=ACTIVE HF_HUB_DISABLE_XET=1 MALLOC_MMAP_MAX_=0 MALLOC_TRIM_THRESHOLD_=8589934592 MALLOC_TOP_PAD_=268435456
+          /tmp/tv/bin/python -c "from huggingface_hub import snapshot_download as s;s('openbmb/VoxCPM2',local_dir='/tmp/vox',max_workers=8,ignore_patterns=['*.mp4','assets/*'])"
+          cd island2; mkdir -p dub; /tmp/tv/bin/python -u dub.py /tmp/vox /tmp/none ${{ matrix.line }}; ls -la dub
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"; mkdir -p island2/farm; for f in island2/dub/*.wav; do n=$(basename $f .wav); git fetch -q origin $GITHUB_REF_NAME; git ls-tree -r FETCH_HEAD --name-only | grep -q "island2/farm/$n.wav" || cp island2/dub/$n.* island2/farm/; done; git add -f island2/farm; git diff --cached --quiet && exit 0; git commit -qm "Island 2 reel: voice"
+          for i in 1 2 3 4 5 6; do git pull -q --rebase origin $GITHUB_REF_NAME && git push -q origin HEAD:$GITHUB_REF_NAME && break; sleep 2; done
