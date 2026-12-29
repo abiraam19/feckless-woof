@@ -6,8 +6,8 @@ sheet(-7,x=>{const g=x.createLinearGradient(0,0,0,1100);g.addColorStop(0,'#2f8f9
 sheet(-6.2,x=>{for(let i=0;i<120;i++)fish(x,rr(620,900),rr(260,400),rr(.16,.26),pick(['#9fd2cf','#74b4b8','#c3e6e0']),1)},{box:[560,220,960,440],th:1,tr:.5});
 sheet(-5.6,x=>poly(x,ridge(560,20,1.3,2),'#1d5464'),{box:[-M,500,W+M,1220],tr:.4});
 // water trapped between the two bulkheads
-const water=sheet(-3.4,x=>{const g=x.createLinearGradient(0,y0,0,y1);g.addColorStop(0,'#2fa8c8');g.addColorStop(1,'#12597e');x.fillStyle=g;x.fillRect(gx-150,y0+wt,300+90,HH-wt-wb)},{box:[gx-160,y0,gx+260,y1],tr:.6,cast:0,rimK:2});
-const air=sheet(-3.6,x=>{x.fillStyle='#17110d';x.fillRect(gx-150,y0+wt,390,HH-wt-wb)},{box:[gx-160,y0,gx+260,y1],cast:0,tr:.9,gl:.5,glow:x=>{const g=x.createRadialGradient(gx+20,y0+150,5,gx+20,y0+150,230);g.addColorStop(0,'#ffb45a');g.addColorStop(1,'#3a1c0800');x.fillStyle=g;x.fillRect(gx-150,y0+wt,390,HH-wt-wb)}});
+const water=sheet(-3.4,x=>{const g=x.createLinearGradient(0,y0,0,y1);g.addColorStop(0,'#2fa8c8');g.addColorStop(1,'#12597e');x.fillStyle=g;x.fillRect(gx-150,y0+wt,600,HH-wt-wb)},{box:[gx-160,y0,gx+470,y1],tr:.6,cast:0,rimK:2});
+const air=sheet(-3.6,x=>{x.fillStyle='#17110d';x.fillRect(gx-150,y0+wt,600,HH-wt-wb)},{box:[gx-160,y0,gx+470,y1],cast:0,tr:.9,gl:.5,glow:x=>{const g=x.createRadialGradient(gx+20,y0+150,5,gx+20,y0+150,230);g.addColorStop(0,'#ffb45a');g.addColorStop(1,'#3a1c0800');x.fillStyle=g;x.fillRect(gx-150,y0+wt,600,HH-wt-wb)}});
 const side=(d,z,g)=>{const e=d<0?gx:gx+GAP,far=d<0?-M-200:W+M+260,box=d<0?[-M,y0-20,gx+6,y1+20]:[gx+GAP-6,y0-20,W+M+200,y1+20];
  // inside of the tube, lit
  const inn=sheet(z-.3,x=>{x.fillStyle='#3a2a1c';const a=d<0?-M:gx+GAP+150,b=d<0?gx-150:W+M+200;x.fillRect(a,y0+wt,b-a,HH-wt-wb);x.fillStyle='#17181d';x.fillRect(a,y1-wb-14,b-a,14)},{box,grp:g,tr:.5,cast:0,gl:1.15,glow:x=>{const a=d<0?-M:gx+GAP+150,b=d<0?gx-150:W+M+200,G_=x.createLinearGradient(0,y0+wt,0,y1-wb);G_.addColorStop(0,'#ffd898');G_.addColorStop(.6,'#c9782c');G_.addColorStop(1,'#4a260c');x.fillStyle=G_;x.fillRect(a,y0+wt,b-a,HH-wt-wb);x.fillStyle='#fff8e6';for(let X=a+40;X<b;X+=130)x.fillRect(X,y0+wt+3,56,7);x.fillStyle='#8a4c1a';for(let j=1;j<6;j++)x.fillRect(a,y0+wt+60+j*22,b-a,2)}});
@@ -29,7 +29,7 @@ const la=lab(-.4,375,610,'ALREADY IN PLACE',{fs:30}),lb=lab(-.4,790,610,'NEW PIE
 const w=(a,n)=>E.W('seal',a,n),t0=E.cut('seal'),ru=w('rubber'),pu=w('pump'),tr=w('trapped'),sq=w('squeezes'),fl=w('flood'),se=w('seals');
 return t=>{const k=E.k,pp=E.pop,dr=k(t,pu+.2,sq-pu-.4),c=k(t,sq-.15,.9),dx=(1-k(t,t0+.2,1.6,E.out))*260-c*30+Math.sin(t*60)*1.5*k(t,sq,.1)*(1-k(t,sq+.7,.1));
 for(const m of Rt)mv(m,dx);const jw=(GAP+dx)/GAP;for(const m of[N1,N2]){m.scale.set(1,1,1);const u=c>0?1-c*.48:1;mv(m,c>0?-c*15:dx,0,1);m.scale.set(u,1+c*.22,1)}
-clip(water,0,(150+GAP+126+dx+10)/420,dr*.96,1);op(water,dr<.99?1:0);clip(air,0,(150+GAP+126+dx+10)/420);
+clip(water,0,(150+GAP+126+dx+10)/630,dr*.96,1);op(water,dr<.99?1:0);clip(air,0,(150+GAP+126+dx+10)/630);
 mv(pipe,-(1-k(t,pu-.3,.6,E.out))*620);flow.forEach((m,i)=>{const u=((t*.9+i/9)%1),on=dr>.01&&dr<.98;op(m,on?1:0);mv(m,gx-60-u*520-100+(u<0?0:0),y1-wb-70-100)});
 arr.forEach((m,i)=>{const a=pp(t,w('sea')-.1+i*.06);mv(m,-26*Math.abs(Math.sin(t*4+i*.3))*(c<1?1:.3),0,a)});
 mv(la,0,0,pp(t,t0+.8)*(1-k(t,tr-.4,.3)));mv(lb,0,0,pp(t,t0+1.2)*(1-k(t,tr-.4,.3)));mv(lr,0,0,pp(t,ru-.05)*(1-k(t,w('crews')-.1,.3)));mv(lw,0,0,pp(t,tr-.05)*(1-k(t,w('sea')-.2,.3)));mv(lp,0,0,pp(t,w('sea'))*(1-k(t,se,.3)));mv(ls,0,0,pp(t,se-.05));
