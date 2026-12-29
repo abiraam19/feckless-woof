@@ -38,7 +38,7 @@ GN=dict(st=0,sp=6,vc=2,cb=1,hn=-1,tp=0,tb=-3,ch=1,hp=6,ti=1,ce=6,fl=2,pn=9,tr=3,
 for k_,g_ in GN.items():
     f_=f'{H}/out/stem/{k_}.wav'
     if not os.path.exists(f_):continue
-    x,_=sf.read(f_);n_=min(len(x),N+PAD);B['mus'][:n_]+=x[:n_]*10**((g_+6)/20)
+    x,_=sf.read(f_);n_=min(len(x),N+PAD);B['mus'][:n_]+=x[:n_]*10**((g_+7.5)/20)
 # ---- tools
 def whoosh(at,db,d=1.0,p=.4):swell(at-d*.6,at+.1,db);air(at-.1,at+d*.7,db-4,300,3000,.05,.5,3,p)
 def boom(x,db=-11,d=2.4):thud(x,db,d,62,24);air(x,x+1.6,db-15,40,400,.01,1.3,1.2,.2)
@@ -135,7 +135,7 @@ def fx():
         d=z-a;t=tt(d);put((np.sin(pi2*f*t)+.5*np.sin(pi2*2*f*t)+.25*np.sin(pi2*3*f*t))*(1+.1*np.sin(pi2*3.1*t))*env(d,min(.6,d/3),min(.6,d/3)),a,db,'dry')
     def tin(v,db,p=0):metal(v,.35,db,U(900,1700),.01,.002,p);clack(v,db-3,U(900,1500),p)
     # the Works
-    a=A_('works');z=x['rules'];birds(a-.4,a+2,-30);crowd(a,a+2.4,-28);stream(w('works','dam')-.6,w('works','hospital'),-17);hum(w('works','power')-.3,z-.6,-27)
+    a=A_('works');z=x['rules'];birds(a-.4,a+2,-30);crowd(a,a+2.4,-28);stream(w('works','dam')-.6,w('works','hospital'),-21);hum(w('works','power')-.3,z-.6,-31)
     for j,q in enumerate(('dam','power','clean','hospital')):v=w('works',q)-.1;thud(v,-9,1,78-j*6,32);ding(v,66+j*4,-19)
     clack(w('works','power')-.05,-9,260);v=w('works','soil')-.1;drops(v,-8);air(v,v+1.2,-18,120,900,.05,.9,1.4)
     # the clock starts
@@ -143,7 +143,7 @@ def fx():
     ticks(v-.4,w('rules','clock'),34,-22);surf(w('rules','tides')-.6,w('rules','infected')+1,-18);horde(w('rules','infected')-.4,z-1.4,-23,4.);snowy(w('rules','tides')-.3,w('rules','infected')+1,-28)
     v=w('rules','clock')-.05;thud(v,-7,1.5,62,26);ding(v,79,-16)
     # the shelf
-    a=A_('shelf');z=x['signal'];rain_(a-1.2,z+.3,-26);crowd(a,z-.4,-30);j=a+.3
+    a=A_('shelf');z=x['signal'];rain_(a-1.2,z+.3,-30);crowd(a,z-.4,-30);j=a+.3
     while j<z-.6:tin(j,-23-U(0,5),U(-.7,.7));j+=U(.14,.3)
     v=w('shelf','ninety');ticks(v-.15,v+.65,20,-20);ding(v+.7,81,-15);thud(v+.7,-10,1,70,30)
     # the lamp
@@ -155,11 +155,11 @@ def fx():
     while j<z-1:splash(j,.8,-17-U(0,4),U(-.6,.6));j+=U(.5,.9)
     v=w('fish','little');pop_(v,-13,560);ding(v+.6,76,-18)
     # the Farm goes dark
-    a=A_('dark');z=x['greens'];rain_(a-1,z-.2,-27);crickets(a,w('dark','dark'),-33);v=w('dark','window')
+    a=A_('dark');z=x['greens'];rain_(a-1,z-.2,-31);crickets(a,w('dark','dark'),-33);v=w('dark','window')
     for j in range(12):clack(v+j*.11,-16-j*.5,1900-j*80,U(-.7,.7));tine(84-j,v+j*.11,-28)
     drops(v+1.5,-7);snowy(v+1.4,z-1,-30)
     # greens under lamps
-    a=A_('greens');z=x['ration'];hum(a,z,-22);hum(w('greens','hang'),z,-31,200);stream(w('greens','lamps'),z,-24);v=w('greens','hang')-.25
+    a=A_('greens');z=x['ration'];hum(a,z,-26);hum(w('greens','hang'),z,-31,200);stream(w('greens','lamps'),z,-24);v=w('greens','hang')-.25
     for j in range(5):lock(v+j*.16,-13,320+j*30,(j-2)*.3);zap(v+j*.16+.06,.12,-24);ding(v+j*.16,72+(0,4,7,12,16)[j],-20)
     v=w('greens','grow')-.4
     for j in range(16):y_=v+j*.09;tine(79+(0,2,4,7,9,12)[j%6],y_,-24);air(y_,y_+.12,-26,2500,7000,.01,.08,2,U(-.6,.6))
