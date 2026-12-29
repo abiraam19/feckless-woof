@@ -1,0 +1,20 @@
+# Renders the Light reel on free GitHub machines. Starts when light/RENDER.json changes.
+name: light-render
+on: { push: { paths: ['light/RENDER.json'] } }
+permissions: { contents: write }
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy: { fail-fast: false, matrix: { part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39] } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: light }
+      - run: |
+          (sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg) >/tmp/apt.log 2>&1 || tail -5 /tmp/apt.log
+          mkdir -p /tmp/n; cd /tmp/n; npm init -y >/dev/null; npm i --no-audit --no-fund playwright@1.56.0 three@0.170.0 | tail -2
+          npx playwright install --with-deps chromium 2>&1 | tail -3; ffmpeg -version | head -1
+          cd $GITHUB_WORKSPACE/light; rm -rf node_modules; ln -s /tmp/n/node_modules node_modules; node part.cjs ${{ matrix.part }} 40
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"; git add -f light/parts; git commit -qm "Light reel: part ${{ matrix.part }}"
+          for i in $(seq 1 25); do git pull -q --rebase origin $GITHUB_REF_NAME && git push -q origin HEAD:$GITHUB_REF_NAME && break; sleep $((RANDOM%4+1)); done
