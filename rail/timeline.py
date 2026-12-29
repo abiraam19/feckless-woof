@@ -52,5 +52,5 @@ for pid,_,_,ls in M.PASS:
     z=y[p:].copy()
     if out:z[:k0]*=np.linspace(0,1,k0)
     y=np.concatenate(out+[z]);st,en=ns,ne;dur=len(y)/sr;sf.write(f'{H}/dub2/{pid}.wav',y,sr)
-    seg.append(dict(p=pid,s=0,e=dur,at=round(t,3)));L.append(dict(id=pid,a=round(t,3),b=round(t+dur-.1,3),w=[round(t+v,3) for v in st],e=[round(t+v,3) for v in en],t=want));t+=dur-.1+GAP[pid]
+    seg.append(dict(p=pid,s=0,e=dur,at=round(t,3)));L.append(dict(id=pid,a=round(t,3),b=round(t+dur-.1,3),w=[round(t+v,3) for v in st],e=[round(t+v,3) for v in en],t=want));t+=dur-.1+GAP[pid]+(0 if pid=='end' else .42)
 json.dump(dict(dur=round(round(t*30)/30,6),seg=seg,lines=L,bpm=round(t*117/60/16)*16*60/(round(t*30)/30)),open(H+'/timeline.json','w'));print('length',round(t,2),'real voices',len(seg));print(' '.join(f"{l['id']}:{l['a']:.1f}-{l['b']:.1f}" for l in L))
