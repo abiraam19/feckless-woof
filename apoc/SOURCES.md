@@ -1,9 +1,9 @@
 # Walls vs. Wheels, Episode 1: The First 180 Days
 
 ## What is real
-- Drinking water: 2.5 to 3 litres per person per day (Sphere Handbook, basic survival water needs). 100 people x 3 L = 300 L.
-- Food need: 2,100 kcal per person per day (World Food Programme / Sphere planning figure), used inside the simulation.
-- Potatoes: about 770 kcal per kg; a good yield is around 20 t per hectare; most main crops take 90 to 120 days or more. The simulation uses 105 days and 1.2 hectares.
+- Drinking water: 2.5 to 3 litres per person per day (Sphere survival figure, repeated by WHO and OpenLearn). 100 people x 3 L = 300 L.
+- Food need: 2,100 kcal per person per day (the usual emergency planning figure; from general knowledge, not re-checked for this film), used only inside the simulation.
+- Potatoes: about 770 kcal per kg; a good yield is around 20 t per hectare; FAO gives 90 to 120 days for early varieties and longer for later ones; regional averages in 2007 ran from about 11 to over 40 t per hectare. The simulation uses 105 days, 20 t and 1.2 hectares.
 - Boiling river water kills germs (WHO / CDC guidance).
 
 ## What is a simulation
