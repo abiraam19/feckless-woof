@@ -199,9 +199,9 @@ def fx():
     boom(v,-8,2.8);ding(v,72,-14)
     for r_ in range(2):
         for p_,q_ in MF:
-            y_=v+(p_+114*r_)*.052;d=(q_-p_)*.052
-            if y_>z-.3:break
-            t=tt(d+.3);put((np.sin(pi2*784*t)+.4*np.sin(pi2*1175*t))*np.where(t<d,1,np.exp(-(t-d)*16))*np.minimum(1,t/.008),y_,-14 if r_<1 else -19,'hall',-.25)
+            y_=v+(p_+114*r_)*.17;d=(q_-p_)*.17
+            if y_>D-3:break
+            t=tt(d+.3);put((np.sin(pi2*784*t)+.4*np.sin(pi2*1175*t))*np.where(t<d,1,np.exp(-(t-d)*16))*np.minimum(1,t/.008),y_,-15 if y_<w('answer','we') else -24,'hall',-.25)
     crowd(w('answer','somebody')-.2,z-.4,-22);v=w('answer','we')-.05;boom(v,-5,3)
     for j in range(8):ding(v+j*.07,67+(0,4,7,12,16,19,24,28)[j],-16)
     # the year again
