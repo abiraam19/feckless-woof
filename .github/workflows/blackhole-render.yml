@@ -11,7 +11,9 @@ jobs:
       - uses: actions/checkout@v4
         with: { sparse-checkout: blackhole }
       - run: |
-          mkdir -p /tmp/n && cd /tmp/n && npm init -y >/dev/null && npm i -s playwright@1.56.0 three@0.170.0 && npx playwright install --with-deps chromium-headless-shell chromium >/dev/null 2>&1; which ffmpeg || sudo apt-get install -y -qq ffmpeg >/dev/null
+          (sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg) >/tmp/apt.log 2>&1 || tail -5 /tmp/apt.log
+          mkdir -p /tmp/n; cd /tmp/n; npm init -y >/dev/null; npm i --no-audit --no-fund playwright@1.56.0 three@0.170.0 | tail -2
+          npx playwright install --with-deps chromium 2>&1 | tail -3; ffmpeg -version | head -1
           cd $GITHUB_WORKSPACE/blackhole; rm -rf node_modules; ln -s /tmp/n/node_modules node_modules; node part.cjs ${{ matrix.part }} 20
       - run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"; git add -f blackhole/parts; git commit -qm "Black hole reel: part ${{ matrix.part }}"
