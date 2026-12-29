@@ -1,9 +1,8 @@
+node_modules/
 out/
-mock/
-final/
-dub/
-dub2/
-parts/
+mix.wav
+*.mp4
 node_modules
-__pycache__
-loc/
+vo/*.tmp*
+__pycache__/
+final.wav
