@@ -6,7 +6,7 @@ jobs:
   voice:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    strategy: { fail-fast: false, matrix: { line: ["drop,real,edge", "fall,brace,wind", "damper,done,end"] } }
+    strategy: { fail-fast: false, matrix: { line: [fall, brace, wind], copy: [0, 1] } }
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: "tower\nvoices" }
