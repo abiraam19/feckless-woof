@@ -14,3 +14,4 @@ Facts
 True-scale rules used in the pictures
 - m0: 1 px = 20 m. m1: 18 px = 1 m, sea surface to trench floor 40 m. m2: model 23.6 px = 1 m, nine 24.1 m segments. m3: camera 2.5 m above the road, 1100 px focal length; road tube about 11.4 x 6.4 m (scaled from the owner's drawing, not a published figure).
 - Camera always looks north, so rail is on the right. The drive goes to Denmark, in the tube next to the trains.
+- photos/float.jpg (a piece held by IVY 1 and IVY 2, 2026) and photos/factory.jpg (tunnel factory): Sund & Bælt, same terms.

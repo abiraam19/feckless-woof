@@ -1,0 +1,36 @@
+// The joint, cut open from the side. 34 px = 1 m. Left: the piece already in place. Right: the new one.
+import{T,G,P,seed,rn,rr,pick,sheet,led,poly,strip,cave,stone,wave,ridge,fish,grass,bird,mv,op,clip,cam,lab,W,H}from'./film-paper.js';const M=70;
+export default E=>{seed(44);G.uAmbC.value.set('#9fc0ff');G.uKey.value=.45;led(0,540,300,520,.6,'#6fd0e6',-5);led(1,250,880,360,.6,'#ffb45a',-2);led(2,840,880,360,.4,'#ffb45a',-2);led(3,540,1350,500,.35,'#ff9d42',0);
+const s=34,y0=700,HH=9.1*s,y1=y0+HH,wt=1.15*s,wb=1.5*s,gx=540,GAP=62;// gasket gap, px
+sheet(-7,x=>{const g=x.createLinearGradient(0,0,0,1100);g.addColorStop(0,'#2f8f9f');g.addColorStop(.5,'#175a72');g.addColorStop(1,'#0a2c44');x.fillStyle=g;x.fillRect(-M,-M,W+2*M,1300)},{box:[-M,-M,W+M,1220],tr:.7,cast:0,gl:.5,glow:x=>{for(let i=0;i<12;i++){const a=540+(i-6)*110,g=x.createLinearGradient(0,0,0,700);g.addColorStop(0,'rgba(120,215,210,.4)');g.addColorStop(1,'rgba(120,215,210,0)');poly(x,[[a-20,-M],[a+24,-M],[a+(i-6)*60+70,700],[a+(i-6)*60-40,700]],g)}}});
+sheet(-6.2,x=>{for(let i=0;i<120;i++)fish(x,rr(620,900),rr(260,400),rr(.16,.26),pick(['#9fd2cf','#74b4b8','#c3e6e0']),1)},{box:[560,220,960,440],th:1,tr:.5});
+sheet(-5.6,x=>poly(x,ridge(560,20,1.3,2),'#1d5464'),{box:[-M,500,W+M,1220],tr:.4});
+// water trapped between the two bulkheads
+const water=sheet(-3.4,x=>{const g=x.createLinearGradient(0,y0,0,y1);g.addColorStop(0,'#2fa8c8');g.addColorStop(1,'#12597e');x.fillStyle=g;x.fillRect(gx-150,y0+wt,300+90,HH-wt-wb)},{box:[gx-160,y0,gx+260,y1],tr:.6,cast:0,rimK:2});
+const air=sheet(-3.6,x=>{x.fillStyle='#17110d';x.fillRect(gx-150,y0+wt,390,HH-wt-wb)},{box:[gx-160,y0,gx+260,y1],cast:0,tr:.9,gl:.5,glow:x=>{const g=x.createRadialGradient(gx+20,y0+150,5,gx+20,y0+150,230);g.addColorStop(0,'#ffb45a');g.addColorStop(1,'#3a1c0800');x.fillStyle=g;x.fillRect(gx-150,y0+wt,390,HH-wt-wb)}});
+const side=(d,z,g)=>{const e=d<0?gx:gx+GAP,far=d<0?-M-200:W+M+260,box=d<0?[-M,y0-20,gx+6,y1+20]:[gx+GAP-6,y0-20,W+M+200,y1+20];
+ // inside of the tube, lit
+ const inn=sheet(z-.3,x=>{x.fillStyle='#3a2a1c';const a=d<0?-M:gx+GAP+150,b=d<0?gx-150:W+M+200;x.fillRect(a,y0+wt,b-a,HH-wt-wb);x.fillStyle='#17181d';x.fillRect(a,y1-wb-14,b-a,14)},{box,grp:g,tr:.5,cast:0,gl:1.15,glow:x=>{const a=d<0?-M:gx+GAP+150,b=d<0?gx-150:W+M+200,G_=x.createLinearGradient(0,y0+wt,0,y1-wb);G_.addColorStop(0,'#ffd898');G_.addColorStop(.6,'#c9782c');G_.addColorStop(1,'#4a260c');x.fillStyle=G_;x.fillRect(a,y0+wt,b-a,HH-wt-wb);x.fillStyle='#fff8e6';for(let X=a+40;X<b;X+=130)x.fillRect(X,y0+wt+3,56,7);x.fillStyle='#8a4c1a';for(let j=1;j<6;j++)x.fillRect(a,y0+wt+60+j*22,b-a,2)}});
+ const con=sheet(z,x=>{x.fillStyle='#b4beba';x.fillRect(d<0?-M:e,y0,d<0?e+M:W+M+200-e,wt);x.fillRect(d<0?-M:e,y1-wb,d<0?e+M:W+M+200-e,wb);x.globalCompositeOperation='source-atop';for(let i=0;i<420;i++)stone(x,rr(-M,W+260),pick([rr(y0,y0+wt),rr(y1-wb,y1)]),rr(2,6),pick(['#7d878480','#dfe6e180','#5f6a6860']));x.strokeStyle='#8a4a2a';x.lineWidth=4;for(const Y of[y0+9,y0+wt-9,y1-wb+10,y1-10]){x.beginPath();x.moveTo(-M,Y);x.lineTo(d<0?gx-16:gx+GAP+16,Y);if(d>0){x.moveTo(gx+GAP+16,Y);x.lineTo(W+300,Y)}x.stroke()}
+  // steel bulkhead with ribs
+  x.globalCompositeOperation='source-over';const b=d<0?gx-150:gx+GAP+126;x.fillStyle='#c46a22';x.fillRect(b,y0+wt,24,HH-wt-wb);x.fillStyle='#7a3c10';for(let j=0;j<6;j++)x.fillRect(d<0?b-16:b+24,y0+wt+14+j*36,16,9);x.fillStyle='#4e2810';x.fillRect(b+8,y0+wt,4,HH-wt-wb)},{box,grp:g,live:g,tr:.2,th:5,rimK:1.3});return[inn,con]};
+const Lf=side(-1,-2.6,1),Rt=side(1,-2.6,2);
+// rubber ring, seen where the cut passes through roof and floor
+const nose=(Y,h)=>sheet(-2.2,x=>{x.fillStyle='#0c0e11';x.beginPath();x.moveTo(gx+GAP,Y+4);x.lineTo(gx+GAP-22,Y+5);x.quadraticCurveTo(gx+2,Y+h*.3,gx,Y+h/2);x.quadraticCurveTo(gx+2,Y+h*.7,gx+GAP-22,Y+h-5);x.lineTo(gx+GAP,Y+h-4);x.closePath();x.fill();x.strokeStyle='#5b6670';x.lineWidth=2.5;x.stroke();x.fillStyle='#39424a';x.beginPath();x.arc(gx+36,Y+h/2,6,0,7);x.fill()},{box:[gx-4,Y-4,gx+GAP+4,Y+h+4],rim:'#cfe0ff',rimK:3,tr:.3});
+const N1=nose(y0,wt),N2=nose(y1-wb,wb);
+// gravel bed and clay
+sheet(-1.9,x=>{x.fillStyle='#5f5442';x.fillRect(-M,y1,W+2*M,90);for(let j=0;j<6;j++)for(let i=0;i<90;i++)stone(x,-M+i*14+rr(-5,5),y1+5+j*12+rr(-3,3),rr(5,10),pick(['#7d6f55','#6a5d46','#8b7c60','#564b39']))},{box:[-M,y1-8,W+M,y1+100],tr:.36});
+[['#2e2a26',1066],['#1c1c20',1250],['#101116',1530]].forEach(([c,Y],i)=>sheet(-1.4+i*.5,x=>{poly(x,ridge(Y,14,1.4+i*.3,i*2+4),c);x.globalCompositeOperation='source-atop';for(let k=0;k<130;k++)stone(x,rr(-M,W+M),rr(Y,Y+260),rr(3,12),pick(['#ffffff10','#00000030','#ffe9c00c']))},{box:[-M,Y-40,W+M,H+M],tr:.26}));
+// pump pipe through the old piece
+const pipe=sheet(-2.0,x=>{x.strokeStyle='#2f9d5c';x.lineWidth=17;x.lineJoin='round';x.beginPath();x.moveTo(gx-60,y1-wb-16);x.lineTo(gx-60,y1-wb-70);x.lineTo(-M,y1-wb-70);x.stroke();x.strokeStyle='#8fe0b0';x.lineWidth=3;x.stroke();x.fillStyle='#e8b03a';x.beginPath();x.arc(gx-250,y1-wb-70,34,0,7);x.fill();x.fillStyle='#17202b';x.beginPath();x.arc(gx-250,y1-wb-70,14,0,7);x.fill()},{box:[-M,y1-wb-120,gx,y1-wb+4],tr:.3,th:3,cast:0});
+const flow=[...Array(9)].map((_,i)=>sheet(-1.95,x=>{x.fillStyle='#bfeaff';x.beginPath();x.arc(100,100,6,0,7);x.fill()},{box:[88,88,112,112],cast:0,recv:0,th:0,gl:1.5,glow:x=>{x.fillStyle='#8fdcff';x.beginPath();x.arc(100,100,6,0,7);x.fill()}}));
+const arr=[0,1,2,3].map(i=>sheet(-.9,x=>{const Y=y0+46+i*72;poly(x,[[1062,Y-13],[964,Y-13],[964,Y-31],[912,Y],[964,Y+31],[964,Y+13],[1062,Y+13]],'#3fb8e8')},{box:[900,y0+8+i*72,1074,y0+84+i*72],tr:.5,cast:1,live:0,gl:.7,glow:x=>{const Y=y0+46+i*72;poly(x,[[1062,Y-13],[964,Y-13],[964,Y-31],[912,Y],[964,Y+31],[964,Y+13],[1062,Y+13]],'#2f9fe0')}}));
+const la=lab(-.4,375,610,'ALREADY IN PLACE',{fs:30}),lb=lab(-.4,790,610,'NEW PIECE',{fs:30}),lr=lab(-.3,560,1110,'RUBBER RING',{fs:42,bg:'#17202b',c:'#fff6e4'}),lw=lab(-.3,560,520,'TRAPPED WATER',{fs:36,bg:'#2f9fc8',c:'#fff'}),lp=lab(-.3,830,1110,'SEA PRESSURE',{fs:42,bg:'#2f9fc8',c:'#fff'}),ls=lab(-.3,540,500,'SEALED',{fs:72,bg:'#2f9d5c',c:'#fff',r:-.03});
+const w=(a,n)=>E.W('seal',a,n),t0=E.cut('seal'),ru=w('rubber'),pu=w('pump'),tr=w('trapped'),sq=w('squeezes'),fl=w('flood'),se=w('seals');
+return t=>{const k=E.k,pp=E.pop,dr=k(t,pu+.2,sq-pu-.4),c=k(t,sq-.15,.9),dx=(1-k(t,t0+.2,1.6,E.out))*260-c*30+Math.sin(t*60)*1.5*k(t,sq,.1)*(1-k(t,sq+.7,.1));
+for(const m of Rt)mv(m,dx);const jw=(GAP+dx)/GAP;for(const m of[N1,N2]){m.scale.set(1,1,1);const u=c>0?1-c*.48:1;mv(m,c>0?-c*15:dx,0,1);m.scale.set(u,1+c*.22,1)}
+clip(water,0,(150+GAP+126+dx+10)/420,dr*.96,1);op(water,dr<.99?1:0);clip(air,0,(150+GAP+126+dx+10)/420);
+mv(pipe,-(1-k(t,pu-.3,.6,E.out))*620);flow.forEach((m,i)=>{const u=((t*.9+i/9)%1),on=dr>.01&&dr<.98;op(m,on?1:0);mv(m,gx-60-u*520-100+(u<0?0:0),y1-wb-70-100)});
+arr.forEach((m,i)=>{const a=pp(t,w('sea')-.1+i*.06);mv(m,-26*Math.abs(Math.sin(t*4+i*.3))*(c<1?1:.3),0,a)});
+mv(la,0,0,pp(t,t0+.8)*(1-k(t,tr-.4,.3)));mv(lb,0,0,pp(t,t0+1.2)*(1-k(t,tr-.4,.3)));mv(lr,0,0,pp(t,ru-.05)*(1-k(t,w('crews')-.1,.3)));mv(lw,0,0,pp(t,tr-.05)*(1-k(t,w('sea')-.2,.3)));mv(lp,0,0,pp(t,w('sea'))*(1-k(t,se,.3)));mv(ls,0,0,pp(t,se-.05));
+const z=1+.5*k(t,ru-.7,1.1)-.42*k(t,w('crews')-.3,1.1)+.3*k(t,fl-.5,2.4);cam(E.mix(540,570,k(t,ru-.7,1)),E.mix(900,930,k(t,ru-.7,1))-60*k(t,fl-.5,2),z,.14*Math.sin(t*.5),.08*Math.sin(t*.4))}}
