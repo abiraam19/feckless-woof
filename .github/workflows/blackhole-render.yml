@@ -1,0 +1,18 @@
+# Renders the black hole reel on 20 free GitHub machines. Starts when blackhole/RENDER.json changes.
+name: blackhole-render
+on: { push: { paths: ['blackhole/RENDER.json'] } }
+permissions: { contents: write }
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy: { fail-fast: false, matrix: { part: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19] } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: blackhole }
+      - run: |
+          mkdir -p /tmp/n && cd /tmp/n && npm init -y >/dev/null && npm i -s playwright@1.56.0 three@0.170.0 && npx playwright install --with-deps chromium-headless-shell chromium >/dev/null 2>&1; which ffmpeg || sudo apt-get install -y -qq ffmpeg >/dev/null
+          cd $GITHUB_WORKSPACE/blackhole; rm -rf node_modules; ln -s /tmp/n/node_modules node_modules; node part.cjs ${{ matrix.part }} 20
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"; git add -f blackhole/parts; git commit -qm "Black hole reel: part ${{ matrix.part }}"
+          for i in $(seq 1 25); do git pull -q --rebase origin $GITHUB_REF_NAME && git push -q origin HEAD:$GITHUB_REF_NAME && break; sleep $((RANDOM%4+1)); done
