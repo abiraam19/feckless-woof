@@ -1,0 +1,1 @@
+cd /home/user/feckless-woof/island2; while [ $(ls m60/m*.mp4 2>/dev/null | wc -l) -lt 40 ]; do [ -f out/STOP2 ] && break; (cd ..; git pull -q --no-rebase --no-edit origin claude/isometric-infographic 2>/dev/null); for k in $(seq 0 39); do bash merge.sh $k; done; sleep 4; done; echo done
