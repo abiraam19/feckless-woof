@@ -1,0 +1,62 @@
+// Paper lightbox engine: flat cut sheets, light from behind, soft shadows from every sheet onto the ones behind.
+import*as T from'three';export{T};
+const Q=new URLSearchParams(location.search),SS=+(Q.get('ss')||1),K=devicePixelRatio*SS;export const W=1080,H=1920,U=120,D=26,M=70;
+let sd=7;export const seed=n=>sd=n,rn=()=>(sd=sd*16807%2147483647)/2147483647,rr=(a,b)=>a+(b-a)*rn(),pick=a=>a[rn()*a.length|0];
+export const R=new T.WebGLRenderer({canvas:document.querySelector('canvas'),preserveDrawingBuffer:true});R.setPixelRatio(K);R.setSize(W,H,false);R.outputColorSpace=T.LinearSRGBColorSpace;R.autoClear=false;
+export const S=new T.Scene,C=new T.PerspectiveCamera(2*Math.atan(8/D)*180/Math.PI,W/H,1,60);C.position.z=D;
+const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+const tx=(c,o={})=>{const t=new T.CanvasTexture(c);t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.anisotropy=4;t.premultiplyAlpha=true;t.colorSpace=T.NoColorSpace;Object.assign(t,o);return t};
+// paper tooth: pulp clouds + fibres
+const nz=(()=>{const n=1024,c=cv(n,n),x=c.getContext('2d');x.fillStyle='#808080';x.fillRect(0,0,n,n);for(let i=0;i<900;i++){const a=rn()*n,b=rn()*n,r=rr(14,90),v=rn()<.5?0:255;for(const dx of[-n,0,n])for(const dy of[-n,0,n]){if(a+dx<-r||a+dx>n+r||b+dy<-r||b+dy>n+r)continue;const g=x.createRadialGradient(a+dx,b+dy,0,a+dx,b+dy,r);g.addColorStop(0,`rgba(${v},${v},${v},.05)`);g.addColorStop(1,`rgba(${v},${v},${v},0)`);x.fillStyle=g;x.fillRect(a+dx-r,b+dy-r,2*r,2*r)}}for(let i=0;i<9000;i++){const v=rn()<.5?0:255;x.strokeStyle=`rgba(${v},${v},${v},${rr(.05,.2)})`;x.lineWidth=rr(.5,1.3);const a=rn()*n,b=rn()*n,t=rn()*6.3,l=rr(3,16);x.beginPath();x.moveTo(a,b);x.quadraticCurveTo(a+Math.cos(t)*l*.5+rr(-3,3),b+Math.sin(t)*l*.5+rr(-3,3),a+Math.cos(t)*l,b+Math.sin(t)*l);x.stroke()}return tx(c,{wrapS:T.RepeatWrapping,wrapT:T.RepeatWrapping,premultiplyAlpha:false})})();
+const blank=tx(cv(4,4));
+export const G={uL:{value:new T.Vector3(-.42,.75,1)},uAmb:{value:.34},uKey:{value:1.0},uKeyC:{value:new T.Color('#ffe9cf')},uAmbC:{value:new T.Color('#9fc4e8')},uLed:{value:[...Array(6)].map(()=>new T.Vector4(0,0,1,0))},uLedC:{value:[...Array(6)].map(()=>new T.Color())},uSoft:{value:.5}};
+const VS=`varying vec2 vU;varying vec3 vW;void main(){vU=uv;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`;
+const FS=`precision highp float;varying vec2 vU;varying vec3 vW;uniform sampler2D tM,tG,tN,c0,c1,c2,c3;uniform vec4 r0,r1,r2,r3;uniform vec4 cz;uniform vec3 uL,uKeyC,uAmbC,uRim;uniform float uAmb,uKey,uSoft,uTr,uGl,uBl,uTpu,uSh,uOp,uTh,uFl;uniform vec2 uPx;uniform vec4 uLed[6];uniform vec3 uLedC[6];
+float al(sampler2D t,vec4 r,vec2 p,float l){vec2 u=(p-r.xy)/(2.*r.zw)+.5,k=step(abs(u-.5),vec2(.5));return k.x*k.y*textureLod(t,u,l).a;}
+float sh(sampler2D t,vec4 r,float z){float d=z-vW.z;if(d<=.001)return 0.;vec2 p=vW.xy+uL.xy/uL.z*d;float b=.035+d*uSoft*.34,l=max(0.,log2(b*uTpu*.55)),s=0.;for(int i=0;i<7;i++){float a=float(i)*2.4;s+=al(t,r,p+vec2(cos(a),sin(a))*b*sqrt(float(i)/7.),l);}
+ float o=0.,B=.18+d*.5,lo=log2(B*uTpu*.7);for(int i=0;i<4;i++){float a=float(i)*1.571+.6;o+=al(t,r,vW.xy+vec2(cos(a),sin(a))*B*.5,lo);}return min(1.,s/7.*.82+o/4.*.3);}
+vec4 mp(sampler2D t,vec2 u){if(uBl<.5)return texture2D(t,u);float l=log2(uBl);vec4 s=vec4(0);for(int i=0;i<8;i++){float a=float(i)*2.4;s+=textureLod(t,u+vec2(cos(a),sin(a))*uPx*uBl*sqrt((float(i)+.5)/8.),max(0.,l-.6));}return s/8.;}
+void main(){vec4 m=mp(tM,vU);float a=m.a;vec2 e=vec2(.35,.95)*uTh*uPx;float ab=max(texture2D(tM,vU+e).a,texture2D(tM,vU+e*.5).a);float side=clamp(ab-a,0.,1.);
+ if(max(a,side)<.004)discard;vec3 c=pow(m.rgb/max(a,.004),vec3(2.2));
+ vec2 q=vW.xy*.34+vW.z*.37;float n0=texture2D(tN,q).r,nx=texture2D(tN,q+vec2(.0022,0)).r-n0,ny=texture2D(tN,q+vec2(0,.0022)).r-n0;float tooth=1.+(-nx*.9+ny*1.3)*1.5*uFl;
+ float s=1.;if(cz.x>-90.)s*=1.-.95*sh(c0,r0,cz.x);if(cz.y>-90.)s*=1.-.8*sh(c1,r1,cz.y);if(cz.z>-90.)s*=1.-.6*sh(c2,r2,cz.z);if(cz.w>-90.)s*=1.-.5*sh(c3,r3,cz.w);s=mix(1.,s,uSh);
+ vec3 L=vec3(0);for(int i=0;i<6;i++){vec2 d=vW.xy-uLed[i].xy;float f=exp(-dot(d,d)/(uLed[i].z*uLed[i].z));L+=uLedC[i]*uLed[i].w*f;}
+ float cl=.72+.75*(texture2D(tN,vW.xy*.11+vW.z).r-.5)+.25;
+ float up=texture2D(tM,vU+vec2(-.3,1.)*uPx*2.2).a,dn=texture2D(tM,vU-vec2(-.3,1.)*uPx*3.5).a;float rim=clamp(a-up,0.,1.),bot=clamp(a-dn,0.,1.);
+ vec3 lit=uAmbC*uAmb*(.45+.55*s)+uKeyC*uKey*s;vec3 o=c*lit*tooth*(1.-.4*bot)+rim*uRim*(.25+.75*s)*(c*1.1+.05)+c*L*uTr*cl*(.18+.82*s);
+ vec3 g=mp(tG,vU).rgb;o+=pow(g,vec3(2.2))*uGl;
+ vec3 ec=(pow(textureLod(tM,vU+e,1.).rgb/max(ab,.01),vec3(2.2))*.55+.05)*(lit*.8+L*uTr*2.2+.05);
+ vec3 f=o*a+ec*side*(1.-a);float fa=max(a,side);gl_FragColor=vec4(f*uOp,fa*uOp);}`;
+export const sheets=[];
+// draw(x) works in screen pixels; the sheet is scaled so it lands there whatever its depth. box=[x0,y0,x1,y1] limits texture size.
+export const sheet=(z,draw,o={})=>{const b=o.box||[-M,-M,W+M,H+M],w=b[2]-b[0],h=b[3]-b[1],k=K*(o.k||1),mk=f=>{const c=cv(Math.round(w*k),Math.round(h*k)),x=c.getContext('2d');x.scale(k,k);x.translate(-b[0],-b[1]);x.lineJoin=x.lineCap='round';f(x);return tx(c)};
+ const f=(D-z)/D,m=new T.Mesh(new T.PlaneGeometry(w/U*f,h/U*f)),t=mk(draw),u={...G,tM:{value:t},tG:{value:o.glow?mk(o.glow):blank},tN:{value:nz},uTr:{value:o.tr??.3},uGl:{value:o.gl??3},uBl:{value:(o.blur||0)*k},uTpu:{value:U*k/f},uSh:{value:o.recv??1},uOp:{value:o.op??1},uTh:{value:(o.th??3.2)*k},uFl:{value:o.flat??1},uPx:{value:new T.Vector2(1/(w*k),1/(h*k))},uRim:{value:new T.Color(o.rim||'#ffe6c4').multiplyScalar(o.rimK??.9)},cz:{value:new T.Vector4(-99,-99,-99,-99)}};
+ for(let i=0;i<4;i++){u['c'+i]={value:blank};u['r'+i]={value:new T.Vector4(0,0,1,1)}}
+ m.material=new T.ShaderMaterial({uniforms:u,vertexShader:VS,fragmentShader:FS,transparent:true,depthTest:false,depthWrite:false,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor});
+ m.position.set(((b[0]+b[2])/2-W/2)/U*f,(H/2-(b[1]+b[3])/2)/U*f,z);m.userData={u,t,w:w/U*f/2,h:h/U*f/2,cast:o.cast??1,home:m.position.clone(),f};m.renderOrder=1000+z*50;S.add(m);sheets.push(m);return m};
+export const led=(i,x,y,r,k,c,z=-4)=>{const f=(D-z)/D;G.uLed.value[i].set((x-W/2)/U*f,(H/2-y)/U*f,r/U*f,k);G.uLedC.value[i].set(c)};
+const rt=(w,h,m)=>new T.WebGLRenderTarget(w,h,{type:T.HalfFloatType,generateMipmaps:m,minFilter:m?T.LinearMipmapLinearFilter:T.LinearFilter,depthBuffer:false});
+const A=rt(W*K,H*K,false),B=rt(W*K/2,H*K/2,true),qs=new T.Scene,qc=new T.OrthographicCamera(-1,1,1,-1,0,1),qm=new T.Mesh(new T.PlaneGeometry(2,2));qs.add(qm);
+const pv=`varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}`,th=new T.ShaderMaterial({uniforms:{t:{value:A.texture},k:{value:.75}},vertexShader:pv,fragmentShader:`varying vec2 v;uniform sampler2D t;uniform float k;void main(){vec3 c=texture2D(t,v).rgb;float l=max(c.r,max(c.g,c.b));gl_FragColor=vec4(min(c,vec3(9.))*smoothstep(k,k+.9,l),1.);}`,depthTest:false});
+export const P={uB:{value:.55},uV:{value:.5},uE:{value:1.05},uSat:{value:1.08},uT:{value:0}};
+const fin=new T.ShaderMaterial({uniforms:{...P,t:{value:A.texture},b:{value:B.texture},r:{value:new T.Vector2(B.width,B.height)}},vertexShader:pv,fragmentShader:`varying vec2 v;uniform sampler2D t,b;uniform vec2 r;uniform float uB,uV,uE,uSat,uT;
+vec3 bl(float l){vec2 p=exp2(l)/r;vec3 s=vec3(0);for(int i=0;i<8;i++){float a=float(i)*.785+l;s+=textureLod(b,v+vec2(cos(a),sin(a))*p*(i%2==0?.9:.45),l).rgb;}return s/8.;}
+float h(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2))+uT)*43758.5);}
+void main(){vec3 c=texture2D(t,v).rgb+uB*(bl(1.)*.35+bl(2.5)*.3+bl(4.)*.3+bl(5.3)*.3+bl(6.6)*.25);c*=uE;vec2 q=v-.5;c*=1.-uV*smoothstep(.25,.8,length(q*vec2(.9,1.)));float l=dot(c,vec3(.3,.6,.1));c=mix(vec3(l),c,uSat);c=max(c,0.);c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14);c=pow(clamp(c,0.,1.),vec3(1./2.2));c+=(h(gl_FragCoord.xy)-.5)*.016;gl_FragColor=vec4(c,1.);}`,depthTest:false});
+const v4=m=>new T.Vector4(m.position.x,m.position.y,m.userData.w*m.scale.x,m.userData.h*m.scale.y);
+export const link=()=>{const v=sheets.filter(m=>m.visible&&m.userData.cast);for(const m of sheets){const f=v.filter(c=>c.position.z>m.position.z+.01).sort((a,b)=>a.position.z-b.position.z).slice(0,4),z=[-99,-99,-99,-99];f.forEach((c,i)=>{const u=m.userData.u;u['c'+i].value=c.userData.t;u['r'+i].value=v4(c);z[i]=c.position.z});m.userData.u.cz.value.set(...z)}};
+export const render=()=>{link();R.setRenderTarget(A);R.setClearColor(0x010204,1);R.clear();R.render(S,C);qm.material=th;R.setRenderTarget(B);R.render(qs,qc);qm.material=fin;R.setRenderTarget(null);R.render(qs,qc)};
+// drawing helpers
+export const img=u=>new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.src=u});
+export const poly=(x,p,f)=>{x.beginPath();p.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.closePath();if(f){x.fillStyle=f;x.fill()}};
+export const wave=(y,a,l,ph=0)=>{const p=[[-M,H+M]];for(let i=-M;i<=W+M;i+=6)p.push([i,y-a*(Math.abs(Math.sin(i/l+ph))**.8)*1.0+a*.4*Math.sin(i/l*.37+ph*2)]);p.push([W+M,H+M]);return p};
+export const ridge=(y,a,f=1,s=1)=>{const p=[[-M,H+M]];for(let i=-M;i<=W+M;i+=9)p.push([i,y+a*(Math.sin(i*.004*f+s)+.5*Math.sin(i*.011*f+s*3)+.22*Math.sin(i*.031*f+s*7)+.1*Math.sin(i*.083*f+s))]);p.push([W+M,H+M]);return p};
+export const stone=(x,cx,cy,r,f)=>{const n=8+(rn()*4|0),a0=rn()*6;x.beginPath();for(let i=0;i<n;i++){const a=a0+i/n*6.283,q=r*rr(.78,1.08);x.lineTo(cx+Math.cos(a)*q*1.15,cy+Math.sin(a)*q*.86)}x.closePath();x.fillStyle=f;x.fill()};
+export const grass=(x,cx,cy,h,f,n=7)=>{x.strokeStyle=f;for(let i=0;i<n;i++){const l=h*rr(.5,1),b=rr(-.4,.4)*l;x.lineWidth=rr(3,6);x.beginPath();x.moveTo(cx+i*5-n*2.5,cy);x.quadraticCurveTo(cx+i*5-n*2.5-b*.4,cy-l*.55,cx+i*5-n*2.5+b,cy-l);x.stroke()}};
+export const fish=(x,cx,cy,s,f,d=1)=>{x.save();x.translate(cx,cy);x.scale(s*d,s);x.beginPath();x.moveTo(-30,0);x.quadraticCurveTo(-4,-15,26,0);x.quadraticCurveTo(-4,13,-30,0);x.moveTo(22,0);x.lineTo(42,-12);x.lineTo(37,0);x.lineTo(42,12);x.closePath();x.moveTo(-8,-9);x.quadraticCurveTo(2,-19,10,-8);x.fillStyle=f;x.fill();x.restore()};
+// bird: a = wing beat (-1..1)
+export const bird=(x,cx,cy,s,f,a=.4,r=0,sx=1)=>{x.save();x.translate(cx,cy);x.scale(sx,1);x.rotate(r);x.scale(s,s);x.fillStyle=f;const wing=(ox,ph,L,q)=>{const u=ph*Math.PI/180,g=Math.sign(Math.sin(u))||1,V=(l,c)=>[ox+Math.cos(u)*l+g*Math.sin(u)*c,-3-Math.sin(u)*l+g*Math.cos(u)*c];const m=(l,c)=>x.lineTo(...V(l*L,c*q)),z=(a,b,c,d,e,h)=>x.bezierCurveTo(...V(a*L,b*q),...V(c*L,d*q),...V(e*L,h*q));x.beginPath();x.moveTo(...V(-4,-13*q));z(.18,-20,.38,-24,.5,-17);z(.68,-8,.86,-2,1,13);m(.88,11);m(.93,20);m(.8,15);m(.83,25);m(.7,17);m(.71,28);m(.58,18);z(.42,22,.2,26,0,17);x.closePath();x.fill()};const h=62+52*a;wing(-8,h+24,92,.86);wing(2,h,104,1);x.beginPath();x.moveTo(-84,-6);x.lineTo(-62,-12);x.bezierCurveTo(-56,-18,-47,-17,-42,-10);x.bezierCurveTo(-22,-13,10,-12,30,-3);x.lineTo(66,-9);x.lineTo(56,0);x.lineTo(66,8);x.lineTo(28,6);x.bezierCurveTo(8,12,-16,10,-34,2);x.bezierCurveTo(-46,-3,-54,-4,-62,-7);x.closePath();x.fill();x.restore()};
+export const strip=(x,cx,cy,s,o={})=>{x.save();x.font=`${o.wt||600} ${o.fs||34}px ${o.f||'B'}`;x.letterSpacing=(o.ls??1)+'px';const w=x.measureText(s).width+(o.p||36),h=(o.fs||34)*1.5;x.translate(cx,cy);x.rotate(o.r||0);x.fillStyle=o.bg||'#f1e7d2';x.fillRect(o.l?0:-w/2,-h/2,w,h);x.fillStyle=o.c||'#17202b';x.textBaseline='middle';x.textAlign='left';x.fillText(s,(o.l?0:-w/2)+(o.p||36)/2,h*.04);x.restore();return w};
+// shadow-box frame: a full sheet with a soft wavy opening. l,t,r,b = opening edges in px
+export const cave=(z,c,[l,t,r,b],a,s,o={})=>sheet(z,x=>{x.fillStyle=c;x.fillRect(-M,-M,W+2*M,H+2*M);x.globalCompositeOperation='destination-out';x.fillStyle='#000';x.beginPath();const cx=(l+r)/2,cy=(t+b)/2,rx=(r-l)/2,ry=(b-t)/2,n=260,e=o.e||.42;for(let i=0;i<=n;i++){const q=i/n*6.2832,k=1+a*(Math.sin(q*5+s)+.6*Math.sin(q*9+s*2.3)+.35*Math.sin(q*14+s*4.1)),X=cx+rx*k*Math.sign(Math.cos(q))*Math.abs(Math.cos(q))**e,Y=cy+ry*(1+(k-1)*.5)*Math.sign(Math.sin(q))*Math.abs(Math.sin(q))**e;i?x.lineTo(X,Y):x.moveTo(X,Y)}x.fill();x.globalCompositeOperation='source-over';o.f&&o.f(x)},o);
+export const timed=(n)=>{const g=R.getContext(),t=performance.now();render();g.finish();const p=new Uint8Array(4);g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,p);console.log(n,'build',Math.round(t),'render',Math.round(performance.now()-t),'sheets',sheets.length)};
