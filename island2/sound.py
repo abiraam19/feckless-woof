@@ -70,7 +70,7 @@ def fx():
     CAM=json.load(open(H+'/out/cam.json'));hh=np.array([c[0] for c in CAM]);vz=np.array([c[1] for c in CAM]);vp=np.array([c[2] for c in CAM]);nf=len(CAM);alt=hh*2.45
     up=lambda v:np.interp(np.arange(N)/SR,np.arange(nf)/30,v)
     # the camera itself: a rush of air that follows every zoom and swing, and a deep whoosh through every cloud layer
-    sp_=np.clip(np.abs(vz)/2.2+np.clip(vp,0,3)/5,0,1);sp_=uniform_filter1d(sp_,5);n_=rg.normal(size=N+SR)
+    sp_=np.clip(np.abs(vz)/2.2+np.clip(vp,0,3)/5,0,1);sp_=np.maximum(0,uniform_filter1d(sp_,5));n_=rg.normal(size=N+SR)
     lo=flt(n_[:N],'band',[90,600]);hi=flt(rg.normal(size=N),'band',[700,5200]);wb=(lo*1.2*up(sp_)**1.3+hi*.45*up(np.clip(np.abs(vz)/2.6,0,1))**1.8)
     put(np.stack([wb*(1+.3*np.sin(np.arange(N)/SR*2.1)),wb*(1-.3*np.sin(np.arange(N)/SR*2.1))],1),0,-15,'dry')
     band=np.exp(-((alt-190)/75)**2)*np.clip(np.abs(vz)-.25,0,3);i=1
@@ -112,78 +112,103 @@ def fx():
     def ticks(a,z,k,db):
         for j in range(k):blip(a+(z-a)*(j/k)**.9,db,900+j*900/k,.4*np.sin(j))
     x=C_
-    # the join: gulls, sea and high wind on both sides
-    stream(0,3,-30);birds(1.6,x['split']+4,-31);thud(w('one','one')-.15,-6,2.2,58,22);boom(.42,-11,2.4);crowd(1.9,4.0,-24);u_=w('one','only')+.5;metal(u_,2.4,-12,64,.08,.4);thud(u_+.15,-7,2,55,22);splash(u_+.5,1.6,-14)
-    # two sides
-    c=w('split','build')-.2;crowd(x['split'],x['rules'],-22);hammer(c,c+.8,-17);c=w('split','keep')-.2;diesel(c,c+1.6,-18,.3,36);c=w('split','so')-.2;whoosh(c,-15,1);c=w('split','one')-.3
-    for j in range(2):thud(c+j*.25,-8,1.2,80,34);ding(c+j*.25,79+j*5,-19)
-    ticks(c,c+1.2,24,-27)
-    # rules and the first night
-    x_=x['rules']
-    for q,m in(('food',74),('water',79),('wounds',70)):v=w('rules',q)-.15;pop_(v,-13,500);ding(v,m,-19)
-    v=w('rules','infected')-.3;boom(v,-9,2.6);groan(v+.2,-13,.4);groan(v+.7,-15,-.5);v=w('rules','four')-.3;crickets(v-1.5,x['water']-.6,-34);stream(v-.6,x['water']-.8,-24);horde(v-.4,x['water']-.9,-17,4.5);ticks(v,v+.9,22,-25)
-    # water
-    a=A_('water');rain_(a-1.2,B_('water')-.3,-22);metal(a+.7,1.2,-19,420,.03,.02);v=w('water','three',0)-.2;ticks(v,v+1.0,26,-24);pop_(v+1.05,-12,700);v=w('water','catch')-.2
-    for j in range(16):tine(88+(j*5%12),v+j*.12,-29);pop_(v+j*.12+.04,-25,900+j*50)
-    v=w('water','wheels')-.3;stream(v+.2,x['wall'],-23);fire(v+.5,x['wall'],-23);bubbles(w('water','boil')-.4,x['wall'],-22,16)
-    # wall
-    a=A_('wall');z=x['bus'];v=w('wall','trench')-.3;air(a+.2,v+1.5,-21,200,1500,.2,.3,2,.4);hammer(w('wall','ring')-.6,B_('wall')+.4,-13)
-    for j in range(20):thud(w('wall','ring')-.3+j*.09,-13-j*.2,.35,120-j*2,55);clack(w('wall','ring')-.3+j*.09,-19,400+j*30,.7*np.sin(j))
-    v=w('wall','twice');ding(v,81,-18);thud(v,-9,1.2,72,32)
+    def snowy(a,z,db):d=z-a;put(st(lambda:nz(d,260,1500)*(.55+.45*uniform_filter1d(wob(d,0,1,1.1),16000)))*env(d,min(1.2,d/3),min(1,d/3))[:,None],a,db,'dry');t=tt(d);put(np.sin(ph(560+110*np.sin(pi2*.21*t)))*env(d,min(1.5,d/3),min(1.2,d/3)),a,db-13,'hall',.3)
+    def count_(v,k,d,base=69,up=0,db=-13):
+        for j in range(k):thud(v+j*d,db,.7,90,38);ding(v+j*d,base+(j if up else -j)%24,db-12)
+    def drops(v,db=-12):boom(v,db+3,2.6);thud(v,db,1.8,60,24)
+    # winter: the wind blows straight through the join
+    snowy(0,A_('recap')-.3,-24);drops(w('winter','winter')-.1,-10);crowd(1.8,A_('recap')-.6,-27);v=w('winter','food')-.6;ticks(v,v+1,24,-23);thud(v+1,-10,1.2,70,30)
+    # recap
+    a=A_('recap');z=x['count'];t=tt(.9);put(np.sin(ph(300+900*t/.9))*np.sin(pi2*14*t)*env(.9,.05,.2),a-.5,-17,'hall');birds(a+.4,a+4,-29);c=w('recap','built')-.3;hammer(c,c+1.4,-15)
+    for j in range(12):thud(c+j*.12,-15,.3,120,55)
+    c=w('recap','kept')-.2;diesel(c-.2,c+2,-18,.3,36);ding(w('recap','wall')-.2,79,-19);ding(c,84,-19);horde(w('recap','infected')-.5,z-.5,-18,6)
+    # count
+    a=A_('count');snowy(a-1,x['ice'],-28)
+    for q,m in(('ninety',74),('seventy',70)):v=w('count',q)-.1;drops(v,-11);ding(v,m,-15);ding(v+.1,m+7,-17)
+    diesel(w('count','road')-.6,x['ice'],-24,.3,28);fire(w('count','road')-.6,x['ice'],-25)
+    # ice
+    a=A_('ice');v=w('ice','freezes')-.3;stream(a-1.4,v+1.2,-20);snowy(a,x['cough'],-26)
+    for j in range(14):y_=v+j*.16+U(0,.1);clack(y_,-17-U(0,6),U(900,3200),U(-.7,.7));metal(y_,.9,-19,U(500,1500),-.1,.002,U(-.6,.6))
+    t=tt(2.2);put(np.sin(ph(900*np.exp(-t*1.2)+90))*env(2.2,.02,.9),v+.3,-17,'hall');horde(w('ice','now')-.9,x['cough']-.3,-22,6);riser(w('ice','now')-.6,w('ice','walk'),-19)
+    # cough
+    a=A_('cough');z=x['buses'];snowy(a-1,z,-25);fire(a,z-.8,-29)
+    for q in(w('cough','coughing')-.35,w('cough','coughing')+.55,w('cough','stop')+.1):
+        for j in range(2):t=tt(.22);put(flt(nz(.22,200,2600)*np.exp(-t*16),'band',[300,1800]),q+j*.27,-11,'room',.1);thud(q+j*.27,-19,.15,210,140)
+    j=a
+    while j<z-1:thud(j,-17,.35,62,38);thud(j+.24,-20,.3,56,34);j+=.92
+    v=w('cough','two',1)-.1;bell(v,-15,392);bell(v+.6,-17,330)
     # buses
-    a=A_('bus');z=x['raid'];v=w('bus','steel')
-    j=a-.4
-    while j<v+1.2:d=U(.15,.4);q=tt(d);put(nz(d,1800,9000)*(rg.random(len(q)//240+2)>.45).repeat(240)[:len(q)]*env(d,.01,.04),j,-20,'room',U(-.6,.6));j+=d+U(.1,.4)
-    metal(v,.9,-14,300,.02,.01);metal(v+.3,.9,-16,380,.02,.01);diesel(v+.8,z-.4,-19,-.2,34);diesel(v+1.0,z-.2,-21,.3,39);crickets(w('bus','never'),z-1.4,-35)
-    # raid
-    a=A_('raid');z=x['farm'];diesel(a-1.4,a+.6,-18,0,33);v=w('raid','wrong')-.2;boom(v,-7,2.6);horde(v-.6,z-.8,-18,8)
-    for j in range(9):shout(v+.3+j*.24,-24,U(-.7,.7))
-    v=w('raid','four')-.1
-    for j in range(4):thud(v+j*.25,-7,1.0,90,38);ding(v+j*.25,62-j*2,-19)
-    # farm
-    a=A_('farm');z=x['hunger'];birds(a-.6,z-1,-28);j=a
-    while j<z-1.4:thud(j,-19,.25,140,60);air(j,j+.2,-25,500,3000,.02,.12,2,U(-.5,.5));j+=U(.28,.5)
-    v=w('farm','more')-.2;ticks(v,v+1,26,-24);ding(v+1,79,-18);v=w('farm','food')-.3;ticks(v,v+.7,12,-23);thud(v+.75,-8,1.4,66,28)
-    # hunger, then harvest
-    a=A_('hunger');h_=w('hunger','comes');ticks(a-1.0,a-.2,30,-22);rain_(a-.8,h_-.8,-27);air(a,h_-.5,-26,90,500,.5,.4,1.3,.6);v=w('hunger','one',1)-.05
-    for j in range(3):thud(v+j*.9,-9,1.0,56,30);thud(v+j*.9+.22,-12,.8,52,28)
-    boom(h_-.1,-10,2.4);birds(h_,x['power'],-27);crowd(h_+.1,x['power']-.8,-19)
-    for j in range(12):ding(h_+.1+j*.09,67+(0,4,7,12,16,19,24)[j%7],-23);pop_(h_+.15+j*.12,-19,420+j*45)
-    # power
-    a=A_('power');z=x['horde'];stream(a-.2,w('power','noise')+.3,-19);j=a+.1
-    while j<w('power','noise')+1.5:metal(j,.5,-21,150,.05,.05,.2);thud(j+.1,-20,.3,110,60);j+=.55
-    v=w('power','light')-.3
-    for j in range(8):tine(76+(0,4,7,12)[j%4]+12*(j//4),v+j*.09,-23);clack(v+j*.09,-24,2100,.6*np.sin(j))
-    v=w('power','makes')+.1
-    for j in range(5):t=tt(1.6);put(np.sin(ph(210-60*t/1.6))*np.exp(-t*2.4),v+j*.45,-15,'hall');metal(v+j*.45,.8,-20,130,.03,.05)
-    v=w('power','infected')-.2;horde(v,z,-20,5);riser(v+.5,z,-17)
-    # the wall at night
-    a=A_('horde');z=x['river']
-    for j in range(7):bell(a-1.0+j*.42,-17)
-    crickets(a-1.5,a+.6,-33);v=w('horde','hit')-.1;horde(a-1.4,z-.6,-17,13);boom(v,-5,3)
-    for j in range(16):thud(v+j*.21+U(0,.08),-13-U(0,4),.7,85,34);metal(v+j*.21,.4,-22,150,.03,.02,U(-.6,.6))
-    for j in range(20):y_=v-.2+j*.17;air(y_,y_+.45,-19,700,5200,.05,.35,2.4,U(-.8,.8));shout(y_+.05,-28,U(-.8,.8)) if j%2 else None
-    v=w('horde','holds')-.05;thud(v,-4,2,58,22);ding(v,79,-15);ding(v+.12,86,-17);crowd(v+.2,z-.8,-17)
-    # the river
-    a=A_('river');z=x['snow'];stream(a-1,z-1,-19);diesel(a-.8,a+4.2,-19,-.2,38);diesel(a-.6,a+4.6,-21,.2,43);v=w('river','fourteen')-.3;horde(a-.6,z-.8,-18,13);boom(v,-7,2.8);crowd(a-.4,z-1.2,-22)
-    for j in range(16):shout(v+j*.27,-25,U(-.8,.8))
-    v=w('river','eleven')-.05
-    for j in range(11):thud(v+j*.13,-10-j*.3,.8,88-j*3,36);ding(v+j*.13,69-j,-24)
-    # snow and the count
-    a=A_('snow');z=x['runs'];air(a-1.6,z,-19,300,1600,1.2,.8,2.6,.8);t=tt(4.0);put(np.sin(ph(640+90*np.sin(pi2*.23*t)))*env(4.0,1.5,1.5),a-.8,-31,'hall')
-    for j in range(14):tine(86+(0,3,7,10,12)[j%5],a+.4+j*.31,-30)
-    for q,m in(('seventy',70),('ninety',74)):v=w('snow',q)-.1;riser(v-1.0,v,-20);boom(v,-7,2.6);ding(v,m,-15);ding(v+.1,m+7,-17);fire(v+.2,v+2.2,-25)
+    a=A_('buses');z=x['empty'];snowy(a-1,z,-21);horde(a-.4,z-.7,-18,8);drops(w('buses','infected')-.2,-11)
+    for j in range(8):shout(w('buses','find')+j*.27,-25,U(-.7,.7));metal(w('buses','find')+.15+j*.25,.5,-20,U(200,420),.02,.01,U(-.6,.6))
+    diesel(w('buses','person'),z,-19,0,36);v=w('buses','one')-.15;thud(v,-7,1.2,80,34);ding(v,60,-18)
+    # empty
+    a=A_('empty');z=x['drive'];v=w('empty','cut')-.2
+    for j in range(12):metal(v+j*.11,.35,-23,2100+j*130,0,.002,.6*np.sin(j))
+    v=w('empty','two')-.5;q=w('empty','forty')-.35;ticks(v,q,34,-20)
+    for j in range(8):thud(v+(q-v)*j/8,-17,.3,110,60)
+    thud(q+.2,-5,2.4,52,20);bell(q+.2,-17,262);v=w('empty','starve');thud(v-.2,-9,2.2,48,20);air(v-1.5,z,-24,200,900,1,.8,2,.6)
+    # drive
+    a=A_('drive');z=x['spring'];diesel(a-.3,w('drive','two',1)-.4,-19,-.2,37);snowy(a,z,-29)
+    for j in range(6):pen_=a+.8+j*.5;t=tt(.3);put(nz(.3,1800,7000)*(.5+.5*np.sin(pi2*19*t))*env(.3,.02,.05),pen_,-24,'room',.5*(-1)**j)
+    v=w('drive','one')-.15;ticks(v-.9,v,10,-20);thud(v,-7,1.5,64,28);v=w('drive','two',1)-.2
+    for j in range(9):clack(v+j*.24,-22-j*.6,U(260,420),.5*(-1)**j)
+    horde(v+1.4,z-1.2,-23,4);v=w('drive','come')-.3;thud(v,-6,2,56,22);ding(v,58,-18);ding(v+.3,55,-20)
+    # spring
+    a=A_('spring');z=x['horde'];birds(a-.8,z-1.2,-26);stream(a-.8,a+4,-23)
+    for j in range(20):pop_(a-.4+j*.13+U(0,.05),-23,900+U(0,900),U(-.6,.6))
+    for j in range(9):ding(a-.3+j*.10,67+(0,4,7,12,16,19,24,28,31)[j],-23)
+    j=w('spring','plant')-.3
+    while j<z-1.4:thud(j,-20,.25,140,60);j+=U(.28,.5)
+    v=w('spring','hundred')-.3;ticks(v,v+1.1,26,-23);v=w('spring','year')-.1;thud(v,-7,1.5,64,28);clack(v,-13,700)
+    # the wall, again
+    a=A_('horde');z=x['road']
+    for j in range(7):bell(a-1.0+j*.42,-18)
+    rain_(a-1.4,z+4.4,-24);v=w('horde','hit')-.1;horde(a-1.4,z-.6,-21,13);boom(v,-5,3)
+    for q in(a+.5,v+2.2):t=tt(2.4);put(nz(2.4,28,700)*np.exp(-t*1.6),q,-12,'hall',.3)
+    for j in range(14):thud(v+j*.23+U(0,.08),-13-U(0,4),.7,85,34);metal(v+j*.23,.4,-24,150,.03,.02,U(-.6,.6))
+    for j in range(16):y_=v-.1+j*.2;air(y_,y_+.45,-21,700,5200,.05,.35,2.4,U(-.8,.8))
+    v=w('horde','hold')-.2;thud(v,-4,2.2,58,22);ding(v,79,-15);ding(v+.12,86,-17);crowd(v+.2,z-.8,-20)
+    # mud
+    a=A_('road');z=x['hide'];horde(a-.4,w('road','gone')+.6,-22,9)
+    j=a
+    while j<w('road','sixteen'):diesel(j,j+.7,-17,.2*(-1)**int(j*2),52);air(j,j+.6,-22,300,2400,.05,.3,2,.3);j+=.85
+    for j in range(8):shout(a+.8+j*.3,-26,U(-.7,.7))
+    v=w('road','sixteen')-.2
+    for j in range(16):thud(v+j*.10,-12-j*.25,.7,86-j*2,36);ding(v+j*.10,69-j,-25)
+    # the count goes dark
+    a=A_('hide');z=x['final'];v=w('hide','count')-.1;air(v-.1,v+.4,-14,500,5000,.03,.2,2,.5);lock(v+.15,-10,300);birds(a+1.6,w('hide','walls'),-30);v=w('hide','finding')
+    for j in range(5):thud(v+j*.3,-16,.3,120,60);clack(v+j*.3,-19,500)
+    j=a;d_=.5
+    while j<z+.6:clack(j,-18,1900 if int(j*4)%2 else 1500,.2);j+=d_;d_=max(.09,d_*.955)
+    riser(z-2.4,A_('final')-.1,-13)
+    # the count
+    a=A_('final');v=w('final','thirty')-.1;boom(a-.5,-9,2.0)
+    for j in range(37):blip(v+j*.021,-23,700+j*24,.4*np.sin(j))
+    thud(v+.8,-4,2.2,58,22);ding(v+.8,79,-14);ding(v+.9,84,-16);v=w('final','fifty')-.7
+    for j in range(50):blip(v+j*.018,-23,600+j*26,.4*np.sin(j))
+    thud(v+.92,-2,2.6,54,20);boom(v+.92,-7,3)
+    for j in range(6):ding(v+.92+j*.08,67+(0,4,7,12,16,19)[j],-16)
+    crowd(v+1.0,x['runs']+.2,-22)
+    for j in range(46):clap(v+1.05+U(0,x['runs']-v-1.2),-32+U(-5,2),U(-.8,.8))
     # a thousand runs
-    a=x['runs']+.75;v=w('runs','nine')-.1
-    for j in range(60):clack(a+(v-a)*j/60,-21,900+j*26,.7*np.sin(j));tine(72+(j*7%24),a+(v-a)*j/60,-31)
-    boom(v,-9,2.2);ding(v,81,-16);pop_(v+.3,-14,900)
-    # food against winter
-    a=A_('twist');v=w('twist','forty')-.2;ticks(v,v+.6,14,-22);thud(v+.6,-10,1.2,72,32);v=w('twist','winter')-.1;ticks(v,v+.9,30,-21);boom(v+.9,-6,3);crickets(a-.4,x['end'],-37);air(a-.5,x['end']+.5,-22,250,1300,.8,.8,2.4,.8);fire(a,x['end'],-27)
-    # the year runs backwards into day one
-    a=x['end']+.75;ticks(a,D-.4,60,-21);t=tt(D-a-.3);put(np.sin(ph(900-640*(t/t[-1])))*np.sin(pi2*11*t)*env(D-a-.3,.3,.3),a,-23,'hall');swell(a,D-.05,-17);stream(D-2.2,D+.4,-30);birds(D-1.2,D-.1,-32)
+    a=x['runs']+.65;v=w('runs','six')-.2
+    for j in range(46):clack(a+(v-a)*j/46,-22,900+j*30,.7*np.sin(j));tine(72+(j*7%24),a+(v-a)*j/46,-32)
+    ding(w('runs','nine')-.1,81,-17);v=w('runs','end')-.3;q=w('runs','twenty')-.1
+    for j in range(40):clack(v+(q-v)*j/40,-20,2200-j*30,.7*np.sin(j*2));tine(96-(j*5%26),v+(q-v)*j/40,-31)
+    boom(q,-9,2.4);ding(q,74,-16)
+    # why
+    a=A_('why');fire(a,x['end'],-30);birds(a,x['end'],-33);v=w('why','four')-.4
+    for j in range(4):thud(v+j*.15,-10,.7,88,36);ding(v+j*.15,66,-22)
+    v=w('why','hunger')-.2
+    for j in range(41):tine(84+(j*5%12),v+j*.032,-24);pop_(v+j*.032,-25,700+j*12)
+    thud(v+1.35,-6,2.2,54,22)
+    # food first, and round to winter again
+    a=A_('end');v=w('end','log');thud(v,-13,.6,110,50);v=w('end','fill')-.2
+    for j in range(12):thud(v+j*.17,-13,.35,105,52);pop_(v+j*.17,-20,300)
+    metal(v,1.2,-20,140,.05,.1);ding(w('end','barn'),79,-19);crickets(w('end','know')-.6,D-1.2,-35);snowy(D-2.6,D+1.2,-25);riser(w('end','coming')-1.4,D-.02,-18)
 A_=lambda k:LN[k]['a'];B_=lambda k:LN[k]['b']
 fx()
-B_=LT[LT.index('# ================= voices'):].replace("/tmp/lt-","/tmp/ap-")
+B_=LT[LT.index('# ================= voices'):].replace("/tmp/lt-","/tmp/i2-")
 for o_,n_ in(("/dub/","/dub2/"),("duck(M,.20,.60)",".9*duck(M,.20,.55)"),("TGT=6.5","TGT=12.5"),("V=1.3*vo","V=1.42*vo"),("np.clip(sp,0,1),6000","np.clip(sp,0,1),24000"),("G,int(.12*SR)","G,int(.7*SR)"),(",.12,1.8)",",.15,1.1)")):assert o_ in B_,o_;B_=B_.replace(o_,n_)
 for k_ in B:B[k_]=B[k_][:N+PAD]
 a_="# voice activity from";assert a_ in B_;B_=B_.replace(a_,"for z_ in(X,M):z_[:PAD]+=z_[N:N+PAD];z_[N:]=z_[:PAD]\n"+a_)          # tails past the end ring on over the beginning
