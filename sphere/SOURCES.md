@@ -12,7 +12,9 @@
 - 17,600 seated guests: https://www.severud.com/icons/sphere/
 - Distances and lines of sight to the High Roller, Eiffel Tower deck, Strat and Sands Avenue: calculated from the 3D map
 
-**From general knowledge, not re-checked against a source:** pucks about hockey-puck size, the Statue of Liberty at 305 ft with its base, the Strip at 4.2 miles, the footbridge to the Venetian (its exact route is approximate).
+- Hockey-puck size and the footbridge to the Venetian: https://populous.com/project/sphere , https://neon.reviewjournal.com/entertainment/the-sphere-everything-you-need-to-know (the bridge's exact route here is approximate)
+- Statue of Liberty, 305 ft from ground to torch: https://www.nps.gov/stli/historyculture/statue-statistics.htm
+- The Strip: published lengths differ (4.2 to 4.5 miles), so the film says "over four miles"
 
 **Simplified or illustrated:** the inside of the building (layer sizes are estimated from published totals), fewer seats drawn than the real 17,600, everything shown on the screens, the exaggerated movement of the steel.
 
