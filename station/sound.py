@@ -69,85 +69,109 @@ def ship(a,z,db):d=z-a;t=tt(d);put(st(lambda:sum(g*np.sin(pi2*f*(1+U(-.002,.002)
 def fx():
     for n,k in enumerate(O[1:]):
         whoosh(C_[k]+.02,-21,.9,.5*(-1)**n)
-        if k in('bridge','joint','idea','xray','eight','test'):boom(C_[k],-17,1.5)
-    def lap(a,z,db):
-        d=z-a;put(st(lambda:nz(d,180,2400)*(.35+.65*uniform_filter1d(wob(d,0,1,1.6),14000)))*env(d,min(.8,d/3),min(.8,d/3))[:,None],a,db,'dry')
-        x=a+.4
-        while x<z-.6:splash(x,.9,db+1,U(-.7,.7));x+=U(1.2,2.4)
-    def train(a,z,db,cl_=.42):
-        d=z-a;put(st(lambda:nz(d,45,420)+.35*nz(d,700,2600)*(.6+.4*uniform_filter1d(wob(d,0,1,8),3000)))*env(d,min(.9,d/3),min(.9,d/3))[:,None],a,db,'dry');t=tt(d);put(np.sin(ph(330+60*np.sin(pi2*.12*t)))*env(d,.8,.8),a,db-13,'hall')
+        if k in('idea','night','stack','inside','done'):boom(C_[k],-15,1.6)
+    def train(a,z,db,cl_=.5,fi=.9,fo=.9):
+        d=z-a;put(st(lambda:nz(d,45,420)+.35*nz(d,700,2600)*(.6+.4*uniform_filter1d(wob(d,0,1,8),3000)))*env(d,min(fi,d/3),min(fo,d/3))[:,None],a,db,'dry');t=tt(d);put(np.sin(ph(260+90*np.minimum(1,t/3)))*env(d,.5,.8),a,db-12,'hall')
         x=a+.3
         while x<z-.2:clack(x,db-3,420,.3);clack(x+.11,db-5,380,.3);x+=cl_*2
+    def crickets(a,z,db):
+        d=z-a;t=tt(d);put(np.sin(pi2*4300*t)*(np.sin(pi2*17*t)>0)*(np.sin(pi2*.9*t)>-.2)*env(d,.4,.4),a,db,'room',.6);put(np.sin(pi2*3700*t)*(np.sin(pi2*13*t)>.1)*(np.sin(pi2*.7*t+2)>0)*env(d,.4,.4),a,db-3,'room',-.6)
+    def town(a,z,db):
+        air(a,z,db,120,1400,.4,.4,1.2,.6);x=a+.4
+        while x<z-.6:air(x,x+1.3,db+3,200,1500,.5,.7,1.6,U(-.7,.7));x+=U(1.2,2.2)
+        x=a+.3
+        while x<z-.2:clack(x,db+1,U(260,420),U(-.6,.6));x+=U(.22,.4)
+    def birds(a,z,db):
+        x=a
+        while x<z:
+            f=U(2300,3600);p=U(-.8,.8)
+            for j in range(int(U(2,5))):t=tt(.09);put(np.sin(ph(f*(1+.25*np.sin(np.pi*t/.09))))*env(.09,.01,.04),x+j*.12,db,'hall',p)
+            x+=U(.5,1.3)
+    def tick(a,z,db,stp=1.):
+        x=a;n=0
+        while x<z:clack(x,db+(0 if n%2==0 else -3),1900 if n%2==0 else 1500,.2);n+=1;x+=stp
+    def diesel(a,z,db,p=0,f=31):
+        d=z-a;t=tt(d);y=np.tanh(2*sum(g*np.sin(pi2*f*m*t+m) for m,g in((1,1),(2,.8),(3,.5),(5,.25))))+.4*nz(d,60,600);put(y*env(d,min(.4,d/3),min(.5,d/3))*(1+.15*np.sin(pi2*f/2*t)),a,db,'room',p)
+    def backup(a,z,db,p=0):
+        x=a
+        while x<z:t=tt(.36);put((np.sin(pi2*1180*t)+.3*np.sign(np.sin(pi2*1180*t)))*env(.36,.01,.03),x,db,'room',p);x+=.72
+    def worksite(a,z,db):
+        air(a,z,db-6,60,300,.4,.4,1.2,.6);diesel(a,z,db-4,.5,24);x=a+.5
+        while x<z-.3:
+            clack(x,db+2,U(500,1700),U(-.8,.8))
+            if rg.random()<.3:metal(x,.5,db-2,U(300,900),.02,.01,U(-.7,.7))
+            x+=U(.35,1.0)
     def horn2(x,db):
         for f in(311,370,466):q=tt(.9);put((np.sin(pi2*f*q)+.4*np.sin(pi2*2*f*q)+.2*np.sin(pi2*3*f*q))*env(.9,.04,.35),x,db,'hall',.3)
-    def ratchet(a,z,db,f=900):
-        x=a
-        while x<z:clack(x,db,f,U(-.6,.6));x+=.055
-    def welds(a,z,db):
-        x=a
-        while x<z:d=U(.25,.7);q=tt(d);put(nz(d,1800,9000)*(rg.random(len(q)//240+2)>.45).repeat(240)[:len(q)]*env(d,.01,.04),x,db,'room',U(-.7,.7));x+=d+U(.25,.8)
-    def siteb(a,z,db):
-        air(a,z,db-6,60,300,.4,.4,1.2,.6);welds(a+.3,z-.3,db)
-        x=a+.5
-        while x<z-.3:clack(x,db+3,U(500,1700),U(-.8,.8));x+=U(.35,1.0)
-    # 1 the dive: it starts before the join, and the fall rushes through
-    air(0,4.6,-15,60,1400,.02,.8,2.6,.8);riser(.8,4.2,-16);boom(4.35,-9,3);x=1.6;ping(x,-21,988);ping(x+.12,-22,1318);quindar(x+.5,-31)
-    lap(4.3,C_['bridge'],-25);train(4.6,C_['bridge']+.2,-21);horn2(6.1,-24)
-    # 2 the bridge
-    x=C_['bridge'];l=w('bridge','no')-.35;lap(x,l,-22);whoosh(l,-16,1.2);thud(l+.05,-9,1.8,60,26);bubbles(l+.2,C_['water'],-27,8);air(l,C_['rails'],-24,50,360,.6,.6,1.2,.5)
-    q=w('bridge','eighteen')-.1;thud(q,-12,1.0,85,38)
-    for n in range(9):clack(q+n*.05,-22,300+n*40,.6*np.sin(n))
-    q=w('bridge','fifty')-.1
-    for n in range(5):metal(q+.1+n*.16,1.6,-20,110+n*22,.02,.01,.6*(-1)**n)
-    # 3 water
-    lap(C_['water'],C_['rails'],-21);r=w('water','rises')-.3;riser(r,r+1.1,-21);whoosh(w('water','falls'),-20,1.2);p=w('water','push')-.25;splash(p,1.6,-12);swell(p-.2,p+.5,-15);i=w('water','tilt')-.2;metal(i,1.3,-15,74,-.05,.08);splash(i+.1,1.2,-16,.5);q=w('water','twist')-.2;metal(q,1.6,-13,58,.06,.08);boom(q,-13,1.8)
-    # 4 wheels on rails
-    x=C_['rails'];s=w('rails','always')-.45;train(x,s+.3,-14,.36);horn2(x+.5,-20);whoosh(s,-18,.7);train(s,C_['joint'],-26,.5);ding(s+.75,84,-19);ratchet(s+.25,s+.9,-28,1500)
-    # 5 the photo becomes a model
-    x=C_['joint'];clack(x+.06,-13,1700);d=1.4;t=tt(d);put(np.sin(ph(400+1100*t/d))*(.5+.5*np.sin(pi2*22*t))*env(d,.05,.1),x+.55,-26,'room');air(x+.5,x+2,-22,900,7000,.2,.3,3,.4);lap(x+2,C_['bend'],-25);f=w('joint','floating')-.25;riser(f-.9,f,-19);thud(f,-9,1.6,58,24)
-    for n in range(3):thud(f+.6+n*.6,-15,.7,70,34)
-    # 6 sharp, gentle
-    x=C_['bend'];j=w('bend','jump')-.3;g=w('bend','bend',1)-.3;train(x+.1,j,-21,.3);metal(j,1.0,-9,620,-.2,.01);thud(j+.02,-8,1.0,130,45)
-    for n in range(10):clack(j+.05+n*.05,-14-n,U(500,2600),U(-.7,.7))
-    thud(j+.75,-9,1.2,80,30);train(g+.1,C_['idea'],-21,.3);ding(g+.35,81,-19);ding(g+.47,86,-20)
-    # 7 hologram
-    x=C_['idea'];b=w('idea','track',1)-.3;l=w('idea',"let's")-.35;t=tt(2.4);put(np.sin(ph(180+240*(t/2.4)))*(.6+.4*np.sin(pi2*9*t))*env(2.4,.5,.6),x,-25,'hall')
-    for n in range(5):servo(l-1.6+n*.16,l-.6+n*.1,-24,120+n*30,50,.6*(-1)**n)
-    boom(b,-12,2);ding(b+.05,86,-20);riser(l,C_['wings'],-20)
-    # 8 worksite
-    x=C_['wings'];siteb(x,w('bearings','bowl')-1.1,-26);servo(x+.1,x+3.6,-21,70,25);thud(x+2.0,-8,1.6,75,28);metal(x+2.0,1.6,-16,150,-.03,.01);thud(x+3.8,-7,1.8,70,26);metal(x+3.8,1.8,-15,130,-.03,.01);h=w('wings','hinge')-.35;whoosh(h,-20,.8);lock(h+.45,-9,220)
-    x=C_['bearings'];b=w('bearings','bowl')-1.1
-    for n in range(34):clack(x+.15+(b-x-.5)*n/34,-19,1200+(n*37%9)*110,.8*np.sin(n));tine(74+(n*5%12),x+.15+(b-x-.5)*n/34,-32)
-    whoosh(b,-17,.9);s=w('bearings','slide')-.3;i=w('bearings','tilt')-.2;m=w('bearings','settles')-.3;metal(s-.25,.8,-14,300,.01,.01);thud(s-.1,-11,.8,95,45)
-    for n in range(5):air(s+n*.75,s+n*.75+.6,-21,500,4200,.2,.3,2,.6*(-1)**n)
-    metal(i,.9,-20,210,.08,.05);ding(m+.5,79,-18);ding(m+.62,86,-19)
-    x=C_['bars'];siteb(x,C_['xray'],-27)
-    for n in range(17):thud(x+.35+2.1*n/17,-14,.4,130,70);metal(x+.35+2.1*n/17,.5,-22,340+n*14,-.02,.004,.7*np.sin(n))
-    x=C_['lay'];metal(x,2.4,-14,240,.03,.5);air(x,x+2.3,-17,300,3200,.4,.3,1.4,.6);lock(x+2.3,-7,180);boom(x+2.32,-10,2.2);riser(x+2.4,C_['xray'],-21)
-    # 9 X-ray, slow motion
-    x=C_['xray'];z=C_['eight'];wv=w('xray','wave')-.3;h=w('xray','hinge')-.3;b=w('xray','bearings')-.3;g=w('xray','one')-.3;t=tt(1.2);put(np.sin(ph(1500*np.exp(-2.4*t)+60))*env(1.2,.02,.5),x+.2,-17,'hall');d=z-x;t=tt(d);put(st(lambda:sum(q*np.sin(pi2*f*(1+U(-.002,.002))*t+U(0,6)) for f,q in((49,1),(73.4,.6),(98,.4),(147,.2))))*env(d,1,1)[:,None],x,-22,'hall');swell(wv-.3,wv+1.3,-12);splash(wv+.3,2.6,-14);metal(h,2.4,-15,66,.05,.5);thud(h+.3,-12,1.2,70,30)
-    for n in range(8):air(b+n*.28,b+n*.28+.5,-23,700,5200,.15,.25,2.4,.8*np.sin(n*2))
-    riser(g-.2,g+1.0,-18);boom(g+1.1,-9,3)
-    for n in range(17):tine(74+(0,4,7,9,12,16,19)[n%7],g+.1+n*.06,-27)
-    # 10 eight
-    x=C_['eight']
-    for n in range(4):thud(x+.25+n*.12,-12,.7,90,42);ding(x+.25+n*.12,79+n*2,-23)
-    a=w('eight','two')-.2;b=w('eight','eight')-.25;pop_(a,-16,560);boom(b,-9,2.4);ding(b,86,-18);lap(x,C_['test'],-27)
-    # 11 desert
-    x=C_['test'];z=C_['weight'];train(x,z+.2,-15,.27);air(x,z,-25,250,2200,.5,.5,1.3,.7);r=w('test','real')-.3;horn2(r+.3,-19);f=w('test','fifty')-.35
-    for n in range(18):blip(f+n*.045,-29,800+n*40)
-    boom(f+.9,-13,1.8)
-    # 12 the breakdown
-    x=C_['weight'];gr=w('weight','gravel')-.3;sq=w('weight','squeezed')-.3;lock(x+.3,-10,200);servo(x+.3,x+1.8,-20,80,90);lap(x,C_['end'],-28);q=w('weight','six')-.2;thud(q,-9,1.6,60,26)
-    for n in range(80):clack(gr+n*.032+U(0,.03),-24-U(0,6),U(900,3600),U(-.9,.9))
-    air(gr,gr+2.4,-20,1200,7000,.2,.6,2,.5);riser(gr+.4,gr+2.4,-22);ratchet(sq,sq+.9,-19,700);metal(sq,2.2,-12,92,.10,.3)
-    for n in range(12):metal(sq+n*.05,.9,-23,200+n*30,.05,.01,.7*np.sin(n))
-    thud(sq+1.0,-8,1.6,70,26)
-    # 13 home and up
-    x=C_['end'];up=x+3.1;train(x,up+.3,-16,.4);lap(x,up+.3,-24);horn2(x+.9,-20);riser(up-.6,up+1.6,-17);air(up-.2,D,-15,60,1400,1.4,.02,2.6,.8);whoosh(up+.2,-14,2.2)
-    for n in range(10):ping(up+.8+n*.2,-27,880*2**((0,4,7,12,16)[n%5]/12),.7*np.sin(n))
+    def setdown(x,db=-7):thud(x,db,1.7,68,25);metal(x,1.2,db-9,140,-.03,.01);clack(x+.03,db-4,300)
+    # the last train and the clock: the bed starts before the join and carries through it
+    e=w('end','tonight')-.4;c=w('open','this')-.25;tick(0,C_['old'],-15);crickets(0,C_['old'],-36);train(0,c+.4,-16,.42,.01,.8);thud(w('open','clock')-.1,-10,1.2,70,30);boom(c,-13,2);x=w('open','sunrise')-.7;ding(x,79,-21);riser(x,C_['old'],-21)
+    # old
+    x=C_['old'];town(x,C_['idea'],-25);birds(x+.2,C_['idea'],-31);metal(x+.5,.5,-22,1900,0,.005);ding(w('old','1948')-.3,76,-20);n_=w('old','normal')-.3
+    for n in range(60):clack(n_+.4+2.6*n/60,-22,900+n*18,.6*np.sin(n))
+    thud(n_+3.0,-12,.9,90,40)
+    # idea
+    x=C_['idea'];p=w('idea','print')-.3;q=w('idea','put')-.3;t=tt(2.4);put(np.sin(ph(180+240*(t/2.4)))*(.6+.4*np.sin(pi2*9*t))*env(2.4,.5,.6),x,-25,'hall')
+    for n in range(4):servo(p+n*.1,p+.9,-25,120+n*30,50,.6*(-1)**n);lock(q+.9+n*.17,-13+n,260+n*40,.6*(-1)**n)
+    ding(q+1.6,86,-19)
+    # robot
+    x=C_['robot'];r=w('robot','robot')-.55;l=w('robot','layer')-.3;z=C_['pieces'];air(x,r,-22,200,2600,.1,.4,2,.6);ping(x+.3,-23,988);whoosh(r,-17,.8)
+    y=r
+    while y<z-.4:d=U(.5,1.1);servo(y,min(z,y+d),-20,U(110,190),U(30,90),U(-.4,.4));y+=d
+    air(r,z,-25,300,1900,.2,.3,1.6,.3);bubbles(l,z,-29,14)
+    for n in range(3):v=w('robot','layer',n)-.05;thud(v,-13,.5,110,60);pop_(v,-18,380+n*70)
+    # pieces
+    x=C_['pieces'];air(x,C_['drive'],-29,80,700,.4,.4,1.2,.7);f=w('pieces','four')-.15
+    for n in range(4):thud(f+n*.13,-10,.9,85-n*5,35)
+    h=w('pieces','every')-.3;whoosh(h,-18,1.2);ping(h+.6,-20,660)
+    # fill
+    b=w('fill','drop')-.2;c=w('fill','fill')-.2;q=w('fill','earthquake')-.5
+    for n in range(12):metal(b+n*.14+.1,.7,-18,420+n*47,.01,.004,.7*np.sin(n))
+    air(c,c+2.1,-15,120,1500,.3,.4,1.6,.3);bubbles(c+.1,c+2,-22,18);d=C_['drive']-q;t=tt(d);put(st(lambda:nz(d,22,140)*(.6+.4*np.sin(pi2*5*t)))*env(d,.2,.6)[:,None],q,-6,'dry')
+    for n in range(14):clack(q+.1+n*.12,-19,U(200,700),U(-.7,.7))
+    # drive
+    x=C_['drive'];z=C_['night'];v=w('drive','all')-.35;diesel(x,v+.6,-17,-.3,34);diesel(x+.1,v+.5,-18,.3,39);horn2(x+.3,-24);whoosh(v+.7,-12,1.8);riser(v,v+1.25,-17);boom(v+1.3,-10,2)
+    for n in range(16):thud(v+1.4+n*.06,-20,.3,140+n*12,80);clack(v+1.4+n*.06,-24,700+n*60,.7*np.sin(n))
+    town(v+1.6,z,-27)
+    # night
+    x=C_['night'];g=w('night','go')-.12;crickets(x,g,-33);tick(w('night','three')-.2,g,-13)
+    y=x+.4
+    while y<g:clack(y,-25,U(200,300),U(-.6,.6));y+=.19
+    riser(g-1.6,g,-17)
+    for n in range(3):thud(g+n*.1,-8+n,.8,100,45);clack(g+n*.1,-11,2100,.6*(n-1));zap(g+n*.1,.18,-24)
+    boom(g,-7,2.6)
+    # lift
+    x=C_['lift'];z=C_['swap'];worksite(x,z,-25);servo(x+.2,z-1,-20,75,30,.3);metal(x+.3,.9,-17,210,.04,.05,.3);air(x+.8,x+4,-26,100,600,.6,.8,1.2,.4);setdown(z-.95)
+    # swap
+    x=C_['swap'];z=C_['stack'];o=w('swap','pulls')-.35;b=w('swap','backs')-.7;worksite(x,z,-27);diesel(o,o+2.8,-15,-.2,40);backup(b+.1,z-.1,-24,-.3);diesel(b,z,-17,-.3,30);air(z-.5,z,-19,1500,6000,.02,.3,2,.2)
+    # stack
+    a=[C_['stack'],w('stack','piece',1)-.35,w('stack','then')-.3,C_['inside']]
+    worksite(a[0],a[3],-26)
+    for i in range(3):
+        d=a[i+1]-a[i];servo(a[i]+.05,a[i+1]-.4,-20,80+10*i,40,.3*(-1)**i);setdown(a[i]+(d-.2 if i<2 else d*.8-.1),-8 if i<2 else -5)
+    boom(a[2]+(a[3]-a[2])*.8-.1,-7,2.8);ding(a[2]+(a[3]-a[2])*.8,81,-18)
+    # inside
+    x=C_['inside'];t=tt(1.2);put(np.sin(ph(1500*np.exp(-2.4*t)+60))*env(1.2,.02,.5),x+.2,-18,'hall');air(x,C_['done'],-28,60,300,.5,.5,1.2,.5)
+    for i in range(4):lock(x+.3+i*.12,-14,240+i*50,.6*(-1)**i)
+    for k_,f_ in(('printed',620),('steel',980),('solid',220)):v=w('inside',k_)-.3;pop_(v+.2,-15,f_);whoosh(v,-22,.7)
+    metal(w('inside','steel')-.2,1.2,-15,520,.02,.02);thud(w('inside','solid')-.2,-8,1.6,62,26);z=C_['done']
+    for i in range(4):lock(z-.35+i*.07,-13,200+i*40)
+    # done: the crew cheers and claps
+    x=C_['done'];z=C_['dawn'];crickets(x,z,-34)
+    for n in range(70):clap(x+1.0+U(0,z-x-1.2),-27+U(-5,2),U(-.8,.8))
+    d=z-x-1.1;t=tt(d);put(st(lambda:nz(d,500,1800)*(.6+.4*uniform_filter1d(wob(d,0,1,5),4000)))*env(d,.5,.8)[:,None],x+1.0,-24,'hall')
+    # dawn
+    x=C_['dawn'];z=C_['why'];f=w('dawn','first')-.6;birds(x,z,-27);air(x,z,-30,100,900,.5,.5,1.2,.6);train(f+.1,z-.3,-15,.36,1.4,1.2);horn2(f+.5,-20);t=tt(1.2);put(nz(1.2,2200,7000)*env(1.2,.3,.5),z-1.5,-25,'room');ding(w('dawn','brand')-.1,86,-18)
+    # why
+    x=C_['why'];z=C_['end'];town(x,z,-28);birds(x,z,-32)
+    for n in range(6):pop_(w('why','oranges')-.25+n*.08,-19,420+n*60,.6*np.sin(n*2))
+    v=w('why','silver')-.35
+    for n in range(8):tine(79+(0,4,7,12,16,19,24,28)[n],v+n*.06,-24)
+    v=w('why','thirty')-.35;thud(v,-10,1.2,75,32);ding(v+.05,84,-19)
+    # end: a day in five seconds, then the platform again
+    x=C_['end'];town(x,e,-24);birds(x,x+2.4,-30);blip(x+.7,-22,1760);blip(x+.8,-22,2350);train(x+.1,e-.5,-22,.5);riser(e-1.4,e,-22);whoosh(e,-18,1);crickets(e-.6,D+.4,-36);tick(D-np.floor(D-e),D-.01,-15);train(e,D+.01,-20,.6,1.2,.01);ding(e+.2,76,-22);ding(e+.42,72,-22)
 fx()
-B_=LT[LT.index('# ================= voices'):].replace("/tmp/lt-","/tmp/rl-")
+B_=LT[LT.index('# ================= voices'):].replace("/tmp/lt-","/tmp/sn-")
 for o_,n_ in(("/dub/","/dub2/"),("duck(M,.20,.60)",".9*duck(M,.20,.55)"),("TGT=6.5","TGT=12.5"),("V=1.3*vo","V=1.42*vo"),("np.clip(sp,0,1),6000","np.clip(sp,0,1),24000"),("G,int(.12*SR)","G,int(.7*SR)"),(",.12,1.8)",",.15,1.1)")):assert o_ in B_,o_;B_=B_.replace(o_,n_)
 for k_ in B:B[k_]=B[k_][:N+PAD]
 a_="# voice activity from";assert a_ in B_;B_=B_.replace(a_,"for z_ in(X,M):z_[:PAD]+=z_[N:N+PAD];z_[N:]=z_[:PAD]\n"+a_)          # tails past the end ring on over the beginning

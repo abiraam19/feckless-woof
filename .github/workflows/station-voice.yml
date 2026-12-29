@@ -5,8 +5,8 @@ permissions: { contents: write }
 jobs:
   voice:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
-    strategy: { fail-fast: false, matrix: { line: [open, old, idea, robot, pieces, fill, drive, night, lift, swap, stack, inside, done, dawn, why, end] } }
+    timeout-minutes: 15
+    strategy: { fail-fast: false, matrix: { line: [night], copy: [0, 1, 2] } }
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: "station\nvoices" }
