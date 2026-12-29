@@ -1,0 +1,7 @@
+out/
+clips/
+final/
+dub/
+dub2/
+node_modules
+__pycache__

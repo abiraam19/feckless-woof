@@ -1,0 +1,22 @@
+# Records webb reel lines: narration lines on separate free GitHub machines. Starts when webb/VOICE.json changes: {"lines":["tide","dusk"]}
+name: webb-voice
+on: { push: { paths: ['webb/VOICE.json'] } }
+permissions: { contents: write }
+jobs:
+  voice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy: { fail-fast: false, matrix: { line: [hook, why, fold, gold, test, launch, road, shield, pins, cold, wings, align, reveal, past, cliffs, end], copy: [1, 2] } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "webb\nvoices" }
+      - run: |
+          pip install -q uv; (sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg libsndfile1) >/dev/null 2>&1 &
+          uv venv -q /tmp/tv --python 3.12; uv pip install -q -p /tmp/tv/bin/python torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          uv pip install -q -p /tmp/tv/bin/python torchcodec==0.7.0 transformers==4.57.3 voxcpm==2.0.3 faster-whisper==1.2.1 librosa soundfile onnxruntime scipy; wait
+          export OMP_WAIT_POLICY=ACTIVE HF_HUB_DISABLE_XET=1 MALLOC_MMAP_MAX_=0 MALLOC_TRIM_THRESHOLD_=8589934592 MALLOC_TOP_PAD_=268435456
+          /tmp/tv/bin/python -c "from huggingface_hub import snapshot_download as s;s('openbmb/VoxCPM2',local_dir='/tmp/vox',max_workers=8,ignore_patterns=['*.mp4','assets/*'])"
+          cd webb; mkdir -p dub; /tmp/tv/bin/python -u dub.py /tmp/vox /tmp/none ${{ matrix.line }}; ls -la dub
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"; git fetch -q origin $GITHUB_REF_NAME; git ls-tree -r FETCH_HEAD --name-only | grep -q webb/farm/${{ matrix.line }}.wav && exit 0; mkdir -p webb/farm; cp webb/dub/${{ matrix.line }}.* webb/farm/; git add -f webb/farm; git diff --cached --quiet && exit 0; git commit -qm "Webb reel: voice ${{ matrix.line }}"
+          for i in 1 2 3 4 5 6; do git pull -q --rebase origin $GITHUB_REF_NAME && git push -q origin HEAD:$GITHUB_REF_NAME && break; sleep 2; done
