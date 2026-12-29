@@ -6,3 +6,4 @@ dub2/
 node_modules
 __pycache__
 cf/
+parts/

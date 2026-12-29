@@ -106,7 +106,7 @@ def fx():
  x=C_['road'];riser(x+.4,x+2.2,-21);air(x+.3,x+2.8,-25,200,2600,.8,.8,2,.6);count(w('road','million')-.3,w('road','million')+1.8,-29,40)
  x=w('road','four')-.2
  for n in range(4):lock(x+.05+n*.225,-19,330+n*70);ping(x+.05+n*.225,-24,660*2**(n*3/12))
- boom(w('road','no'),-13,2.4)
+ x=w('road','where')-.15;whoosh(x,-20,1);boom(x,-14,3);air(x,C_['heat'],-29,60,420,.8,.6,1.2,.4)
  # 8 heat
  x=w('heat','sees')-.5;scan(x,x+1.5,-27,200,1100);riser(x,x+1.4,-24);boom(x+1.45,-15,1.6);x=w('heat','faintest')-.4;t=tt(3.2);f=900*np.exp(-t*.75)+90;put(np.sin(ph(f))*env(3.2,.2,1.2),x,-27,'hall');put(np.sin(ph(f*1.5))*env(3.2,.2,1.2),x+.12,-31,'hall',.4)
  x=w('heat','incredibly')-.1;air(x,x+1.6,-24,1800,8000,.2,.8,2,.6)

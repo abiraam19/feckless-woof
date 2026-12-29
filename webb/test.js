@@ -1,3 +1,0 @@
-import{T,W,H,X,P,ink,clear,finish}from'./gl.js';import*as M from'./model.js';
-const Q=[()=>{M.pose({});M.look(35,12,30,0,2.5,0)},()=>{M.pose({pal:.5});M.look(35,12,34,0,3,0)},()=>{M.pose({pal:1,tower:1,boom:.5});M.look(40,22,44,0,2,0)},()=>{M.pose({pal:1,tower:1,boom:1,tens:1,sms:.5});M.look(35,18,46,0,2,0)},()=>{M.pose({pal:1,tower:1,boom:1,tens:1,sms:1,wing:1});M.look(28,14,46,0,2,0)},()=>{M.look(4,6,40,0,3,0)},()=>{M.style('paper');M.stage.visible=true;M.look(35,18,46,0,2,0)},()=>{M.stage.visible=false;M.style('holo');M.look(120,25,46,0,2,0)},()=>{M.style('therm');M.TH.k.value=1;M.look(60,6,46,0,1,0)},()=>{M.style('');M.look(200,-22,46,0,1,0)}];
-window.frame=t=>{clear();X.clearRect(0,0,W,H);Q[t|0]();M.sky(1);M.shot();ink();finish()};window.done=1;
