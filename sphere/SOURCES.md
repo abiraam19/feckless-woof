@@ -3,7 +3,8 @@
 **Map and pictures**
 - Buildings (14,604, with outlines and heights), roads: Overture Maps Foundation, release 2026-12-16 (includes OpenStreetMap data, © OpenStreetMap contributors, ODbL)
 - Aerial pictures from space to street: USGS The National Map (public domain). Mountains: public elevation tiles (Mapzen/AWS). Earth: NASA imagery
-- Building colours, signs, searchlights and traffic are artistic. The Sphere, High Roller, Eiffel Tower and Strat were modelled by hand at their mapped positions and heights
+- Lakes, pools: Overture Maps. Resort lighting colours are chosen to resemble the real ones
+- Signs, searchlights and traffic are artistic. The Sphere, High Roller, Eiffel Tower and Strat were modelled by hand at their mapped positions and heights
 
 **Facts**
 - 366 ft high, 516 ft wide, 1.2 million LED pucks with 48 LEDs each, 160,000 sq ft screen, 1,586 loudspeaker modules: https://neon.reviewjournal.com/sphere/heres-the-sphere-by-the-numbers-2881041/ and https://www.jonpeddie.com/news/the-sphere-in-las-vegas/

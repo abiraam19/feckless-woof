@@ -160,7 +160,16 @@ def fx():
  for n in range(44):blip(x+n*.022,-30,1200+(n*29%31)*90,.9*np.sin(n))
  for q in(.95,1.75,2.45):whoosh(x+q,-19,.7);pop_(x+q+.1,-17,700)
  x=w('end','anything')-.15;whoosh(x,-17,1.2);riser(x+.2,D-.15,-19);air(x+.4,D+1.0 if False else D-.02,-24,80,1200,.9,.02,2,.6)
-fx()
+ # fireworks over the Strip: a whistle, a far-off thump, then crackle
+def fworks():
+ F_=(0,.55,1.0,1.6,2.2,2.9,3.5,4.2,4.9,5.6)
+ for x0,z in((w_('sphere','wins')-.2,C_['where']-.1),(w_('end','million')-.1,D-1.4)):
+     for i,f in enumerate(F_):
+         x=x0+f
+         if x>z:continue
+         p=.7*(-1)**i;q=tt(.75);put(np.sin(ph(900+1500*q/.75))*env(.75,.3,.1),x-.8 if x>.8 else x,-39,'hall',p);thud(x+.05,-17,1.1,85,34);air(x+.05,x+.9,-27,300,3500,.01,.7,2,p)
+         for n in range(14):clack(x+.35+n*.055+U(0,.04),-33-n*.4,2200+(n*37%9)*300,p+.2*np.sin(n))
+fx();fworks()
 B_=LT[LT.index('# ================= voices'):].replace("/tmp/lt-","/tmp/sp-")
 for o_,n_ in(("/dub/","/dub2/"),("duck(M,.20,.60)",".9*duck(M,.20,.55)"),("TGT=6.5","TGT=9.0"),("np.clip(sp,0,1),6000","np.clip(sp,0,1),24000"),("G,int(.12*SR)","G,int(.7*SR)"),(",.12,1.8)",",.3,1.1)")):assert o_ in B_,o_;B_=B_.replace(o_,n_)
 for k_ in B:B[k_]=B[k_][:N+PAD]
