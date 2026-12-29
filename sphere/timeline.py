@@ -1,6 +1,6 @@
 """Times the film from the recorded words. Before the recordings exist it uses an estimate, so the picture can be built."""
 import json,os,re,script as M
-H=os.path.dirname(os.path.abspath(__file__));GAP={'earth':1.0,'strip':0.8,'sphere':0.8,'where':0.55,'wheel':0.55,'eiffel':0.55,'strat':0.55,'free':0.9,'apart':1.3,'skin':0.55,'breathe':0.55,'gap':0.7,'dome':0.55,'concrete':0.8,'screen':0.55,'sound':0.9,'seats':1.2,'concert':1.5,'movie':1.5,'worlds':1.3,'end':0.3};BRK=.12;t=.45;L=[];seg=[]
+H=os.path.dirname(os.path.abspath(__file__));GAP={'earth':1.1,'strip':1.3,'sphere':.9,'where':1.1,'wheel':0.55,'eiffel':0.55,'strat':0.55,'free':1.6,'apart':3.1,'skin':0.55,'breathe':0.55,'gap':.8,'dome':0.55,'concrete':0.8,'screen':0.55,'sound':0.9,'seats':1.4,'concert':3.6,'movie':3.2,'worlds':2.6,'end':0.3};BRK=.12;t=.45;L=[];seg=[]
 if any(os.path.exists(f'{H}/dub/{p[0]}.json') for p in M.PASS):
     import numpy as np,soundfile as sf
     from scipy.ndimage import uniform_filter1d as uf
@@ -53,4 +53,4 @@ for pid,_,_,ls in M.PASS:
     if out:z[:k0]*=np.linspace(0,1,k0)
     y=np.concatenate(out+[z]);st,en=ns,ne;dur=len(y)/sr;sf.write(f'{H}/dub2/{pid}.wav',y,sr)
     seg.append(dict(p=pid,s=0,e=dur,at=round(t,3)));L.append(dict(id=pid,a=round(t,3),b=round(t+dur-.1,3),w=[round(t+v,3) for v in st],e=[round(t+v,3) for v in en],t=want));t+=dur-.1+GAP[pid]
-json.dump(dict(dur=round(round(t*24)/24,6),seg=seg,lines=L),open(H+'/timeline.json','w'));print('length',round(t,2),'real voices',len(seg));print(' '.join(f"{l['id']}:{l['a']:.1f}-{l['b']:.1f}" for l in L))
+json.dump(dict(dur=round(round(t*24)/24,6),seg=seg,lines=L,bpm=round(t*117/60/16)*16*60/(round(t*24)/24)),open(H+'/timeline.json','w'));print('length',round(t,2),'real voices',len(seg));print(' '.join(f"{l['id']}:{l['a']:.1f}-{l['b']:.1f}" for l in L))
