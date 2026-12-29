@@ -75,7 +75,7 @@ def fx():
     for n in range(24):ping(z+.2+n*.13,-29+n*.1,880*2**((0,3,7,10,12,15)[n%6]/12),.7*np.sin(n))
     e=C_['launch'];riser(e-.9,e,-19);quindar(w('home','path'),-31)
     # 2 ignition
-    x=C_['launch'];ig=x+.35;radio(x-.0,x+.5,-30);clack(ig-.12,-15,900);thud(ig,-6,2.4,70,26);rocket(ig,C_['stage']+.25,-8,.5,.5);air(ig+.1,ig+3.5,-17,500,6500,.3,1.8,3,.4);boom(ig+.9,-7,3);metal(ig+.9,1.6,-22,95,.02,.05)
+    x=C_['launch'];ig=x+.35;radio(x-.0,x+.5,-30);clack(ig-.12,-15,900);thud(ig,-6,2.4,70,26);rocket(ig,C_["stage"]+.25,-10,.5,.5);air(ig+.1,ig+3.5,-17,500,6500,.3,1.8,3,.4);boom(ig+.9,-7,3);metal(ig+.9,1.6,-22,95,.02,.05)
     # 3 staging
     x=w('stage','boosters')-.1;c=w('stage','eight')-.25;g=w('stage','gone')-.55;rocket(C_['stage'],x,-14,.05,.12);thud(x,-8,1.4,110,34)
     for n in range(4):clack(x+n*.035,-10-n,1900-300*n,.6*(-1)**n)
@@ -126,7 +126,7 @@ def fx():
     for n in range(20):blip(a+n*.06,-30,1000+n*45)
     boom(a+1.3,-9,2.6)
     # 15 fire
-    x=C_['fire'];z=C_['cabin'];plasma(x-.1,z+.02,-9,.15,.03);rocket(x,z,-18,.4,.05,1);p=w('fire','plasma')-.2;boom(p,-9,2.8);f=w('fire','four')-.4;t=tt(1.4);put(np.sin(ph(200+1400*(t/1.4)**1.4))*env(1.4,.1,.1),f,-25,'room');boom(f+1.4,-10,2.2);m=w('fire','hotter')-.2;metal(m,1.6,-20,140,-.1,.02);air(m,m+1.2,-22,2500,9000,.02,1,3,.3)
+    x=C_['fire'];z=C_['cabin'];plasma(x-.1,z+.02,-12,.15,.03);rocket(x,z,-18,.4,.05,1);p=w('fire','plasma')-.2;boom(p,-9,2.8);f=w('fire','four')-.4;t=tt(1.4);put(np.sin(ph(200+1400*(t/1.4)**1.4))*env(1.4,.1,.1),f,-25,'room');boom(f+1.4,-10,2.2);m=w('fire','hotter')-.2;metal(m,1.6,-20,140,-.1,.02);air(m,m+1.2,-22,2500,9000,.02,1,3,.3)
     for n in range(int((z-f)/.5)):quindar(f+n*.5,-33,1040,-.4)
     # 16 inside: the same fire, heard through the wall
     z2=C_['chute'];x=z;thud(x,-10,1.8,60,26);d=z2-x;put(st(lambda:nz(d,24,130)*(.7+.3*uniform_filter1d(wob(d,0,1,3),8000)))*env(d,.05,.3)[:,None],x,-19,'dry');ship(x,z2,-31)
@@ -146,7 +146,7 @@ def fx():
     whoosh(hh+1.0,-16,2.2)
 fx()
 B_=LT[LT.index('# ================= voices'):].replace("/tmp/lt-","/tmp/ar-")
-for o_,n_ in(("/dub/","/dub2/"),("duck(M,.20,.60)",".9*duck(M,.20,.55)"),("TGT=6.5","TGT=9.5"),("np.clip(sp,0,1),6000","np.clip(sp,0,1),24000"),("G,int(.12*SR)","G,int(.7*SR)"),(",.12,1.8)",",.3,1.1)")):assert o_ in B_,o_;B_=B_.replace(o_,n_)
+for o_,n_ in(("/dub/","/dub2/"),("duck(M,.20,.60)",".9*duck(M,.20,.55)"),("TGT=6.5","TGT=12.5"),("V=1.3*vo","V=1.42*vo"),("np.clip(sp,0,1),6000","np.clip(sp,0,1),24000"),("G,int(.12*SR)","G,int(.7*SR)"),(",.12,1.8)",",.15,1.1)")):assert o_ in B_,o_;B_=B_.replace(o_,n_)
 for k_ in B:B[k_]=B[k_][:N+PAD]
 a_="# voice activity from";assert a_ in B_;B_=B_.replace(a_,"for z_ in(X,M):z_[:PAD]+=z_[N:N+PAD];z_[N:]=z_[:PAD]\n"+a_)          # tails past the end ring on over the beginning
 a_="f=int(.02*SR);m[-f:]*=np.linspace(1,0,f)[:,None]";assert a_ in B_;B_=B_.replace(a_,"")
