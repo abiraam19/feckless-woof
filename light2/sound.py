@@ -121,87 +121,98 @@ def fx():
         for j in range(2):t=tt(.22);put(flt(nz(.22,200,2600)*np.exp(-t*16),'band',[300,1800]),v+j*.27,db,'room',p);thud(v+j*.27,db-8,.15,210,140)
     # the light itself: a soft glass tone on every flash, all through the film. Louder when we are close to it
     near=np.interp(np.arange(len(LTK))/60,np.arange(nf)/30,np.clip((150-hh)/110,0,1));i=0
-    zones=[(w('light','light')-.2,B_('light')+.6,-17),(w('tower','top'),A_('vote')-.6,-13),(x['code'],A_('msg')-.2,-14),(w('msg','ever'),D,-22)]
+    zones=[(w('light','flashing')-.4,B_('light')+.4,-17),(w('signal','short')-.1,B_('signal')+1.6,-9),(w('dark','keep')-.3,B_('dark')+.8,-14),(w('fire','lights')-.1,B_('fire')+1.2,-12),(x['answer'],w('answer','light'),-20),(D-3,D,-24)]
     while i<len(LTK):
         if LTK[i]:
             j=i
             while j<len(LTK) and LTK[j]:j+=1
             v=i/60;d=(j-i)/60;g=max([z[2] for z in zones if z[0]<=v<=z[1]] or [-36]);t=tt(d+.35);put((np.sin(pi2*1046.5*t)+.45*np.sin(pi2*1568*t)+.2*np.sin(pi2*3136*t))*np.where(t<d,1,np.exp(-(t-d)*16))*np.minimum(1,t/.008),v,g,'hall',.25);clack(v,g-7,2600,.25);i=j
         i+=1
-    crickets(0,x['farm'],-33);surf(0,x['farm']+.4,-24);surf(D-7,D+.5,-26);boom(.35,-12,2.6)
-    # the farm
-    a=A_('farm');birds(a+.4,x['rules']-1.5,-31);v=w('farm','goats')
-    for j in range(5):goat(v-.1+j*.35,-19-j,U(-.7,.7))
-    crowd(a+1,a+4,-28)
-    for q in('fields','goats','five'):pop_(w('farm',q)-.1,-14,520);ding(w('farm',q)-.1,79,-22)
-    for j,q in enumerate(('clean','power','medicine')):v=w('farm',q)-.1;thud(v,-9,1,78-j*8,32);ding(v,66-j*3,-20)
-    # rules
-    a=A_('rules');surf(a,x['water'],-22);crickets(a,x['water'],-34)
-    for j,q in enumerate(('year','meal','fever')):v=w('rules',q)-.1;pop_(v,-13,480+j*90);ding(v,74+j*3,-20)
-    v=w('rules','infected')-.3;drops(v,-10);horde(v,x['water']-.7,-20,4.5)
-    # water
-    a=A_('water');crowd(a,a+3,-27);v=w('water','well');bubbles(v-.3,v+1.4,-20,12);thud(v,-9,1.3,64,28);v=w('water','fifteen')
-    for j in range(5):cough(v-.4+j*.55,-15-j%2*3,U(-.6,.6))
-    ticks(v-.4,v+.4,15,-23);ding(v+.4,63,-17);rain_(w('water','catch')-1,B_('water')+.6,-24)
-    for j,q in enumerate(('push','sand','charcoal')):v=w('water',q);air(v-.1,v+.6,-17,1200-j*300,6000-j*1500,.05,.4,2,.4*(j-1));pop_(v,-14,500+j*120);ding(v,76+j*4,-20)
-    stream(w('water','charcoal'),x['wind']+.6,-22)
-    # wind
-    a=A_('wind');z=x['tide'];snowy(a-1,w('wind','fridge')+.4,-29);v=w('wind','windmill')-.5;hammer(v,v+1.1,-16);j=v+.6
-    while j<w('wind','fridge')+.6:t=tt(1.0);put(nz(1.0,90,700)*np.sin(np.pi*t/1.0)**2,j,-20,'dry',.4*np.sin(j*3));metal(j+.5,.5,-26,240,.06,.05);j+=.87
-    stream(w('wind','pumping')-.2,w('wind','fridge')+.4,-24);v=w('wind','smokehouse')-.5;hammer(v,v+.9,-16);fire(v+.5,z,-21)
-    # the big tide
-    a=A_('tide');z=x['tower'];rain_(a-1,z+.4,-26);surf(a-.6,z,-18);v=w('tide','moon')-.4;t=tt(3);put(np.sin(ph(220+110*t/3))*env(3,1.2,1.2),v,-21,'hall');ding(v+.3,74,-17);riser(w('tide','sea')-1.2,w('tide','infected')-.2,-15);v=w('tide','infected')-.2;drops(v,-6);horde(v-.3,z-.4,-19,9)
-    for j in range(7):bell(v+.2+j*.4,-20)
-    for j in range(9):shout(v+.4+j*.27,-25,U(-.7,.7));splash(v-.8+j*.3,.7,-19,U(-.7,.7))
-    # fence and tower
-    a=A_('tower');z=x['vote'];crickets(a,z,-33);hammer(a-.2,w('tower','watchtower')+.7,-14)
-    for j in range(22):thud(a+.1+j*.075,-15,.3,115,55)
-    v=w('tower','watchtower');thud(v+.4,-8,1.4,66,28);surf(w('tower','top')+.4,z,-22)
-    # the vote
-    a=A_('vote');crowd(a-.4,w('vote','every')-.1,-17);v=w('vote','answer');ding(v,79,-18);pop_(v,-13,600);v=w('vote','trap');thud(v,-7,1.4,60,26);v=w('vote','vote')
-    for j in range(7):clap(v+j*.13,-18,U(-.6,.6))
-    v=w('vote','every')
-    for j in range(14):clack(v+j*.09,-15-j*.4,2000-j*60,U(-.7,.7));tine(84-j,v+j*.09,-28)
-    thud(v+1.3,-7,2.2,54,20);crickets(v+1,x['winter'],-31)
-    # winter
-    a=A_('winter');z=x['boat'];snowy(a-1.2,z-.6,-26);v=w('winter','tanks')
-    for j in range(10):y_=v+j*.13;clack(y_,-24-U(0,6),U(900,3200),U(-.7,.7));metal(y_,.8,-30,U(600,1600),-.1,.002,U(-.6,.6))
-    for j in range(4):cough(w('winter','cough')-.2+j*.62,-27-j,U(-.7,.7))
-    v=w('winter','thirty')-.05
-    for j in range(10):thud(v+j*.1,-12-j*.4,.9,80-j*2,34);ding(v+j*.1,70-j,-31)
-    # the boat
-    a=A_('boat');z=x['box'];t=tt(2.6)
-    for q in(a-.4,a+3.4):put(sum(g*np.sin(pi2*f*t+.3*np.sin(pi2*f*t)) for f,g in((73.4,1),(110,.7),(146.8,.4)))*env(2.6,.4,.9),q,-17,'hall',-.3)       # a foghorn
-    surf(a-1,z+4,-19);j=a+.6
-    while j<w('boat','fire')-.2:splash(j,.7,-19,.2);metal(j+.12,.3,-25,180,.05,.05);j+=.95
-    v=w('boat','straight');riser(v-.6,w('boat','fire')-.1,-13)
-    for j in range(8):bell(v+j*.32,-18)
-    v=w('boat','fire')-.35
-    for j in range(24):y_=v+j*.05;air(y_,y_+.7,-19,600,4200,.05,.55,2.4,U(-.8,.8))
-    drops(v+1.0,-4);air(v+.9,v+3.2,-10,90,1800,.08,1.8,1.4,.6);fire(v+.9,x['spring']-3,-16);crowd(v,z-.4,-20)
-    # the boxes
-    v=w('box','jumps');splash(v+.35,1.8,-8,.2);bubbles(v+.4,v+2.4,-19,16);j=v+1
-    while j<w('box','boxes'):splash(j,.4,-20-(j-v)*2,.3);j+=.5
-    v=w('box','white')
-    for j in range(4):thud(v+j*.25,-17,.4,150,90);ding(v+j*.25,81-j*4,-21);splash(v+j*.25,.4,-23,.4*(j-1.5))
-    # spring
-    a=A_('spring');z=x['book'];birds(a-1,z-.6,-26);stream(a-1,a+2,-27)
-    for j in range(9):ding(a-.5+j*.10,67+(0,4,7,12,16,19,24,28,31)[j],-24)
-    v=w('spring','thirty')-.05;thud(v,-8,1.8,58,24);ding(v,74,-17)
-    # the book
-    a=A_('book');z=x['code'];crickets(a-.6,z,-32);fire(a,z,-30)
-    for j in range(5):v=w('book','last')-1.3+j*.28;air(v,v+.24,-19,900,5200,.03,.15,2,.2);clack(v+.2,-26,1200)
-    for j in range(10):pop_(w('book','last')+j*.13,-22,700+j*60);tine(79+(0,4,7,12,16)[j%5],w('book','last')+j*.13,-28)
-    # the message
-    a=A_('code');crickets(a,x['msg'],-33);surf(a+1,x['msg'],-26);j=a+.6
-    while j<x['msg']:air(j,j+.13,-26,2400,8000,.02,.05,2,.1);j+=U(.2,.45)
-    riser(x['msg']-2.6,x['msg']+.3,-16);v=w('msg','we')-.05;boom(v,-5,3)
+    crickets(0,x['works'],-33);surf(0,x['works']+.4,-24);surf(D-7,D+.5,-26);boom(.35,-12,2.6);v=w('light','three')
+    for j in range(3):pop_(v+j*.12,-15,420+j*80)
+    v=w('light','nobody');thud(v,-9,1.6,58,24)
+    def hum(a,z,db,f=100):
+        d=z-a;t=tt(d);put((np.sin(pi2*f*t)+.5*np.sin(pi2*2*f*t)+.25*np.sin(pi2*3*f*t))*(1+.1*np.sin(pi2*3.1*t))*env(d,min(.6,d/3),min(.6,d/3)),a,db,'dry')
+    def tin(v,db,p=0):metal(v,.35,db,U(900,1700),.01,.002,p);clack(v,db-3,U(900,1500),p)
+    # the Works
+    a=A_('works');z=x['rules'];birds(a-.4,a+2,-30);crowd(a,a+2.4,-28);stream(w('works','dam')-.6,w('works','hospital'),-17);hum(w('works','power')-.3,z-.6,-27)
+    for j,q in enumerate(('dam','power','clean','hospital')):v=w('works',q)-.1;thud(v,-9,1,78-j*6,32);ding(v,66+j*4,-19)
+    clack(w('works','power')-.05,-9,260);v=w('works','soil')-.1;drops(v,-8);air(v,v+1.2,-18,120,900,.05,.9,1.4)
+    # the clock starts
+    a=A_('rules');z=x['shelf'];v=w('rules','same')
+    ticks(v-.4,w('rules','clock'),34,-22);surf(w('rules','tides')-.6,w('rules','infected')+1,-18);horde(w('rules','infected')-.4,z-1.4,-23,4.);snowy(w('rules','tides')-.3,w('rules','infected')+1,-28)
+    v=w('rules','clock')-.05;thud(v,-7,1.5,62,26);ding(v,79,-16)
+    # the shelf
+    a=A_('shelf');z=x['signal'];rain_(a-1.2,z+.3,-26);crowd(a,z-.4,-30);j=a+.3
+    while j<z-.6:tin(j,-23-U(0,5),U(-.7,.7));j+=U(.14,.3)
+    v=w('shelf','ninety');ticks(v-.15,v+.65,20,-20);ding(v+.7,81,-15);thud(v+.7,-10,1,70,30)
+    # the lamp
+    a=A_('signal');z=x['fish'];crickets(a,z,-33);surf(a,w('signal','nurse'),-24);v=w('signal','climbs')-.3;j=v
+    while j<w('signal','short')-.4:metal(j,.3,-24,420,.03,.02,.2);thud(j,-20,.15,160,90);j+=.24
+    for q,n_ in(('short',0),('long',0),('long',1)):v=w('signal',q,n_)+.18;clack(v,-8,1500);thud(v,-13,.6,90,40)
+    # fishing
+    a=A_('fish');z=x['dark'];surf(a-.8,z,-19);birds(a,z-1,-25);diesel(a-.4,z-.4,-25,.3,27);j=w('fish','fish')-.3
+    while j<z-1:splash(j,.8,-17-U(0,4),U(-.6,.6));j+=U(.5,.9)
+    v=w('fish','little');pop_(v,-13,560);ding(v+.6,76,-18)
+    # the Farm goes dark
+    a=A_('dark');z=x['greens'];rain_(a-1,z-.2,-27);crickets(a,w('dark','dark'),-33);v=w('dark','window')
+    for j in range(12):clack(v+j*.11,-16-j*.5,1900-j*80,U(-.7,.7));tine(84-j,v+j*.11,-28)
+    drops(v+1.5,-7);snowy(v+1.4,z-1,-30)
+    # greens under lamps
+    a=A_('greens');z=x['ration'];hum(a,z,-22);hum(w('greens','hang'),z,-31,200);stream(w('greens','lamps'),z,-24);v=w('greens','hang')-.25
+    for j in range(5):lock(v+j*.16,-13,320+j*30,(j-2)*.3);zap(v+j*.16+.06,.12,-24);ding(v+j*.16,72+(0,4,7,12,16)[j],-20)
+    v=w('greens','grow')-.4
+    for j in range(16):y_=v+j*.09;tine(79+(0,2,4,7,9,12)[j%6],y_,-24);air(y_,y_+.12,-26,2500,7000,.01,.08,2,U(-.6,.6))
+    ding(w('greens','grow')+.5,84,-15)
+    # winter rations
+    a=A_('ration');z=x['hold'];snowy(a-1.2,z-.4,-24);v=w('ration','twenty',1)-.1;thud(v,-6,2.2,54,22);t=tt(3);put(sum(g_*np.sin(pi2*f*t)*np.exp(-t*q) for f,g_,q in((130.8,1,1.1),(262,.5,1.6),(361,.35,2.4),(523,.2,3))),v,-13,'hall')
+    j=a+1
+    while j<v:tin(j,-26,U(-.6,.6));j+=U(.22,.4)
+    v=w('ration','cut');metal(v,.7,-13,1700,.01,.002);air(v-.12,v+.12,-15,1500,8000,.02,.1,2);tin(v+.35,-17)
+    # two hundred
+    a=A_('hold');z=x['boat'];v=w('hold','hundred',1)-.1;boom(v,-8,2.4);crowd(v,z-.3,-18)
+    for j in range(8):shout(v+.1+j*.14,-24,U(-.7,.7));clap(v+.2+j*.13,-21,U(-.6,.6))
+    ding(v,72,-15);ding(v+.14,76,-16)
+    # fog and oars
+    a=A_('boat');z=x['fire'];t=tt(2.8)
+    for q in(a-.5,w('boat','box')+1.2):put(sum(g*np.sin(pi2*f*t+.3*np.sin(pi2*f*t)) for f,g in((73.4,1),(110,.7),(146.8,.4)))*env(2.8,.4,1.),q,-18,'hall',-.3)
+    surf(a-1,z+4,-20)
+    for j in range(4):thud(w('boat','loads')-.3+j*.24,-14,.35,130,70,);clack(w('boat','loads')-.3+j*.24,-20,300)
+    j=w('boat','rows')-.4
+    while j<z+.4:splash(j,.75,-17,.2);metal(j+.12,.3,-24,180,.05,.05);j+=.95
+    for q in('we','have','medicine'):v=w('boat',q)-.05;thud(v,-10,1,72,30);ding(v,{'we':69,'have':74,'medicine':78}[q],-15)
+    # fire arrows, the swim, the lamp
+    a=A_('fire');z=x['hunger'];v=w('fire','boat')-.4
+    for j in range(20):y_=v-.35+j*.05;air(y_,y_+.7,-19,600,4200,.05,.55,2.4,U(-.8,.8))
+    for j in range(6):shout(a+.1+j*.2,-23,U(-.7,.7))
+    drops(v+1.0,-5);air(v+.9,v+3.2,-11,90,1800,.08,1.8,1.4,.6);fire(v+.9,w('fire','home')+.3,-17);v=w('fire','swims')-.5;splash(v,1.6,-10,.2);bubbles(v,v+1.6,-19,14);j=v+.7
+    while j<w('fire','night')+.2:splash(j,.45,-20,.3);j+=.48
+    v=w('fire','lights');clack(v-.08,-11,1400);boom(v,-10,2.6);ding(v,79,-15);ding(v+.12,86,-17)
+    # hunger
+    a=A_('hunger');z=x['answer'];birds(a-.6,a+1,-31);v=w('hunger','empty');thud(v,-8,1.8,56,24);metal(v,1.2,-22,300,.02,.004);snowy(v,w('hunger','right'),-30);v=w('hunger','takes')
+    for j in range(13):thud(v+j*.13,-14-j*.3,.8,76-j*2,34);tine(74-j,v+j*.13,-27)
+    v=w('hunger','twenty')-.05;drops(v,-8);crickets(w('hunger','right')-.3,z,-32)
+    for j in range(3):goat(w('hunger','farm')+j*.5,-25,U(-.6,.6))
+    ding(w('hunger','full'),76,-18)
+    # the answer: the Farm's lamp, one octave of warmth below ours
+    a=A_('answer');z=x['shared'];crickets(a,z,-33);surf(a,z,-25);v=w('answer','light')+.1;MF=[(0,1),(2,5),(6,9),(12,13),(20,21),(22,23),(24,25),(26,27),(30,31),(32,35),(38,39),(40,41),(42,43),(44,47),(50,51),(58,59),(60,61),(62,65),(66,67),(70,73),(74,77),(78,81),(84,87),(88,91),(92,95),(98,101),(102,103),(104,105)]
+    boom(v,-8,2.8);ding(v,72,-14)
+    for r_ in range(2):
+        for p_,q_ in MF:
+            y_=v+(p_+114*r_)*.052;d=(q_-p_)*.052
+            if y_>z-.3:break
+            t=tt(d+.3);put((np.sin(pi2*784*t)+.4*np.sin(pi2*1175*t))*np.where(t<d,1,np.exp(-(t-d)*16))*np.minimum(1,t/.008),y_,-14 if r_<1 else -19,'hall',-.25)
+    crowd(w('answer','somebody')-.2,z-.4,-22);v=w('answer','we')-.05;boom(v,-5,3)
     for j in range(8):ding(v+j*.07,67+(0,4,7,12,16,19,24,28)[j],-16)
-    v=w('msg','medicine',1)-.3;drops(v,-9);ding(v,79,-16)
-    v=w('end','twenty')-.05;thud(v,-6,2.2,54,22);ding(v,67,-15);v=w('end','fifty');thud(v,-6,2.4,50,20);ding(v,63,-15)
+    # the year again
+    a=A_('shared');z=x['end'];ticks(a-.1,w('shared','apart')-.2,40,-22);surf(a,z,-26);riser(w('shared','night'),w('shared','apart')-.1,-17);v=w('shared','night');ding(v,79,-16);ding(v+.2,83,-17)
+    v=w('shared','ninety')-.1;thud(v,-7,1.6,56,24);ding(v,62,-16);v=w('shared','one',1);ticks(v-.2,v+.9,24,-20);boom(v+.95,-5,3)
+    for j in range(8):ding(v+.95+j*.06,69+(0,4,7,12,16,19,24,28)[j],-16)
+    # a thousand runs, a causeway
+    a=A_('end');ticks(a,w('end','single'),60,-24);ding(w('end','single'),84,-15);v=w('end','all')-.4;hammer(v,v+1.9,-15);crowd(v,v+2.6,-21);v=w('end','one');ding(v,79,-15);crickets(v+.8,D,-34)
 A_=lambda k:LN[k]['a'];B_=lambda k:LN[k]['b']
 fx()
-B_=LT[LT.index('# ================= voices'):].replace("/tmp/lt-","/tmp/lt1-")
+B_=LT[LT.index('# ================= voices'):].replace("/tmp/lt-","/tmp/lt2-")
 for o_,n_ in(("/dub/","/dub2/"),("duck(M,.20,.60)",".9*duck(M,.20,.55)"),("TGT=6.5","TGT=12.5"),("V=1.3*vo","V=1.42*vo"),("np.clip(sp,0,1),6000","np.clip(sp,0,1),24000"),("G,int(.12*SR)","G,int(.7*SR)"),(",.12,1.8)",",.15,1.1)")):assert o_ in B_,o_;B_=B_.replace(o_,n_)
 for k_ in B:B[k_]=B[k_][:N+PAD]
 a_="# voice activity from";assert a_ in B_;B_=B_.replace(a_,"for z_ in(X,M):z_[:PAD]+=z_[N:N+PAD];z_[N:]=z_[:PAD]\n"+a_)          # tails past the end ring on over the beginning
