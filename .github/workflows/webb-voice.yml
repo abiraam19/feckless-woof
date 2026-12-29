@@ -6,7 +6,7 @@ jobs:
   voice:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
-    strategy: { fail-fast: false, matrix: { line: [hook, why, fold, gold, test, launch, road, shield, pins, cold, wings, align, reveal, past, cliffs, end], copy: [1, 2] } }
+    strategy: { fail-fast: false, matrix: { line: [heat, air, end], copy: [1, 2, 3, 4] } }
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: "webb\nvoices" }
