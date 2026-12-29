@@ -1,4 +1,4 @@
-"""Soundtrack: the orchestra from score.py plus synthesised space effects placed by word times. Instruments come from tilt-shift/thriller.py and last-train/sound.py."""
+"""Soundtrack: the orchestra from score.py plus synthesised water, train and worksite effects placed by word times. Instruments come from tilt-shift/thriller.py and last-train/sound.py."""
 import sys,os,json,subprocess,re,time
 import numpy as np,soundfile as sf
 from scipy.signal import butter,sosfilt,fftconvolve,resample_poly
@@ -68,84 +68,86 @@ def beepcode(a,z,db):
 def ship(a,z,db):d=z-a;t=tt(d);put(st(lambda:sum(g*np.sin(pi2*f*(1+U(-.002,.002))*t+U(0,6)) for f,g in((58,1),(87.5,.5),(116,.45),(233,.12)))+.25*nz(d,150,700))*env(d,.8,.8)[:,None],a,db,'dry')
 def fx():
     for n,k in enumerate(O[1:]):
-        if k not in('launch','cabin'):whoosh(C_[k]+.02,-21,.9,.5*(-1)**n)
-        if k not in('cabin','moon','coast','free'):boom(C_[k],-18,1.4)
-    # 1 the fireball; its roar carries across the join
-    z=w('home','this')-.2;plasma(0,z+.1,-13,.01,.35);plasma(D-1.5,D+.02,-13,1.4,.01);riser(D-1.9,D-.02,-17);boom(z+.02,-10,2.6);whoosh(z,-15,1.0)
-    for n in range(24):ping(z+.2+n*.13,-29+n*.1,880*2**((0,3,7,10,12,15)[n%6]/12),.7*np.sin(n))
-    e=C_['launch'];riser(e-.9,e,-19);quindar(w('home','path'),-31)
-    # 2 ignition
-    x=C_['launch'];ig=x+.35;radio(x-.0,x+.5,-30);clack(ig-.12,-15,900);thud(ig,-6,2.4,70,26);rocket(ig,C_["stage"]+.25,-10,.5,.5);air(ig+.1,ig+3.5,-17,500,6500,.3,1.8,3,.4);boom(ig+.9,-7,3);metal(ig+.9,1.6,-22,95,.02,.05)
-    # 3 staging
-    x=w('stage','boosters')-.1;c=w('stage','eight')-.25;g=w('stage','gone')-.55;rocket(C_['stage'],x,-14,.05,.12);thud(x,-8,1.4,110,34)
-    for n in range(4):clack(x+n*.035,-10-n,1900-300*n,.6*(-1)**n)
-    air(x,x+1.8,-17,400,5000,.01,1.5,2,.3);rocket(x,c+.1,-21,.1,.2,1);whoosh(c,-18,.7);quindar(c+.35);radio(c+.65,c+1.4,-31);quindar(c+1.45,-28,2475)
-    for n in range(5):lock(g+n*.03,-13-n,260+n*70,.4*(-1)**n)
-    thud(g,-10,1.4,80,30);air(g,g+1.6,-22,300,2600,.02,1.3,2,.2);servo(g+.1,g+1.5,-28,90,-30)
-    # 4 around the Earth
-    x=C_['orbit'];ship(x,C_['coast'],-33);beepcode(x+.5,C_['tli'],-33);d=w('orbit','day')-.3;whoosh(d+.5,-22,1.8);h=w('orbit','high')+.1;ping(h,-21,1046);tine(84,h+.05,-23)
-    x=w('orbit','testing')-.15;pop_(x,-18,520);clack(x+.06,-20,1500);quindar(x+.5,-31);radio(x+.8,x+1.8,-32);quindar(x+1.85,-31,2475)
-    # 5 the burn
-    b=w('tli','burn')-.2;m=w('tli','toward')-.3;thud(b,-9,1.6,80,30);rocket(b,m+.35,-15,.12,.5);riser(m-.8,m+.5,-18);whoosh(m+.5,-15,1.6);boom(m+.55,-13,2.4)
-    for n in range(int((m-b)/.14)):blip(b+n*.14,-34,1700)
-    # 6 coasting
-    x=C_['coast'];m=w('coast','moon')-.35;ship(x,C_['moon']+3.4,-30);beepcode(x+.4,C_['moon'],-34);e=w('coast','earth')-.25;whoosh(e,-22,2.0);x=e+.35;pop_(x,-19,520);clack(x+.06,-21,1500);whoosh(m,-19,1.0);x=m+.7;pop_(x,-19,560);clack(x+.06,-21,1500)
-    # 7 behind the Moon: the radio breaks up and dies
-    x=C_['moon'];f=w('moon','four')-.2;r=w('moon','forty')-.2;whoosh(x+.8,-16,2.6);air(x,f,-25,50,260,.5,.8,1,.5);whoosh(f,-19,.8);ping(f+.35,-20,1318);quindar(f+.7,-29);radio(f+1.0,r+.3,-25);air(r,r+.75,-17,500,7000,.02,.05,5,.3);thud(r+.75,-13,1.6,60,28);quindar(r+.4,-24,2475)
-    # 8 the record
-    x=C_['record'];d=1.7;t=tt(d);put(np.sin(ph(260+900*(t/d)**1.5))*(.5+.5*np.sin(pi2*16*t))*env(d,.05,.1),x+.35,-29,'room')
-    for n in range(26):blip(x+.35+1.7*(n/26)**.8,-30,1000+n*34,.5*np.sin(n))
-    boom(x+2.05,-13,2.6);n_=w('record','no')-.2;pop_(n_-.3,-18,520);clack(n_-.24,-20,1500);ding(n_+.5,84,-17);ding(n_+.62,88,-19)
-    # 9 gravity
-    g=w('free','gravity')-.3;s=w('free','sends')-.3;d=s-g;t=tt(d+.6);put(np.sin(ph(70+45*np.sin(pi2*.8*t)))*env(d+.6,.4,.5),g,-19,'hall');whoosh(s+.4,-14,2.2);riser(s-.5,s+.6,-20)
-    for n in range(8):ping(s+.6+n*.12,-26,784*2**((0,3,5,7,10,12,15,17)[n]/12),.6*np.sin(n))
-    # 10 a hundred and three
-    x=C_['problem'];l=w('problem','last')-.2;c=w('problem','chunks')-.1;swell(x,l,-17);boom(l,-9,2.8);metal(l,1.8,-20,82,-.05,.05);servo(l+.1,l+2.1,-27,80,40)
-    for n in range(103):
-        a=c+1.6*(n/103);clack(a,-23-U(0,5),U(260,900),U(-.8,.8))
-    boom(c+1.62,-10,2.4)
-    # 11 the teardown
-    o=w('layers','open')-.25;x=C_['layers'];lock(o,-9,200);servo(o,o+2.4,-20,110,130);air(o,o+2.2,-22,300,3400,.2,.8,2,.4)
-    for n in range(186):clack(o+.15+2.1*(n/186)**.85,-26-U(0,5),U(700,2600),U(-.9,.9))
-    c=w('layers','hundred')-.3
-    for n in range(28):blip(c+n*.05,-31,900+n*30,.5*np.sin(n))
-    thud(c+1.42,-13,.8,95,45);b=w('layers','burn')-.4;plasma(b,b+1.6,-20,.4,.6,3000);x=c+1.0;pop_(x,-19,520);clack(x+.06,-21,1500)
-    x=C_['under'];servo(x,x+1.1,-20,130,-50);lock(x+1.05,-11,240);metal(x+1.05,1.0,-22,300,.02,.02);b=w('under','titanium')-.75;servo(b,b+1.1,-20,150,60);lock(b+1.1,-9,170);metal(b+1.1,2.2,-15,420,-.02,.005);ding(b+1.12,79,-22)
-    # 12 gas, pressure, crack
-    x=C_['why'];g=w('why','gas')-.2;p=w('why','pressure')-.2;c=w('why','cracked')-.35;plasma(x,C_['fix'],-21,.3,.3,1800);bubbles(g,c,-24,16);air(g,c,-26,2500,9000,.5,.05,3,.2);riser(p-.2,c+.02,-13);t=tt(c-p);put(np.sin(ph(120+500*(t/(c-p))**2))*(t/(c-p))**1.5,p,-22,'room')
-    for n in range(7):clack(p+.25+n*.09,-15,1400-n*90,.6*np.sin(n*2))
-    thud(c,-6,1.6,130,38)
-    for n in range(12):clack(c+n*.045+U(0,.02),-11-n*.6,U(300,1500),U(-.8,.8))
-    air(c,c+1.6,-15,700,7000,.01,1.3,2,.3)
-    # 13 two paths
-    x=C_['fix'];whoosh(x+.75,-20,1.2,-.5);whoosh(x+1.6,-20,1.2,.5);ping(x+1.1,-24,880);c=w('fix','nasa')-.2;pop_(c+.3,-18,600);s=w('fix','shorter')-.2;whoosh(s+.6,-14,1.5);riser(s-.3,s+1.3,-20);ding(s+1.35,86,-19)
-    # 14 letting go, then the air
-    x=C_['sep'];l=w('sep','lets')-.1;h=w('sep','twenty')-.2;ship(x,h,-31);quindar(x+.3);radio(x+.6,l-.2,-31)
-    for n in range(5):lock(l+n*.028,-10-n,240+n*80,.5*(-1)**n)
-    air(l,l+2.0,-18,900,8000,.01,1.7,3,.3);thud(l,-9,1.4,90,32);plasma(h,C_['fire']+.1,-13,2.4,.2);riser(h,h+2.6,-15);a=w('sep','almost')-.3
-    for n in range(20):blip(a+n*.06,-30,1000+n*45)
-    boom(a+1.3,-9,2.6)
-    # 15 fire
-    x=C_['fire'];z=C_['cabin'];plasma(x-.1,z+.02,-12,.15,.03);rocket(x,z,-18,.4,.05,1);p=w('fire','plasma')-.2;boom(p,-9,2.8);f=w('fire','four')-.4;t=tt(1.4);put(np.sin(ph(200+1400*(t/1.4)**1.4))*env(1.4,.1,.1),f,-25,'room');boom(f+1.4,-10,2.2);m=w('fire','hotter')-.2;metal(m,1.6,-20,140,-.1,.02);air(m,m+1.2,-22,2500,9000,.02,1,3,.3)
-    for n in range(int((z-f)/.5)):quindar(f+n*.5,-33,1040,-.4)
-    # 16 inside: the same fire, heard through the wall
-    z2=C_['chute'];x=z;thud(x,-10,1.8,60,26);d=z2-x;put(st(lambda:nz(d,24,130)*(.7+.3*uniform_filter1d(wob(d,0,1,3),8000)))*env(d,.05,.3)[:,None],x,-19,'dry');ship(x,z2,-31)
-    for q,(l_,h_) in enumerate(((250,900),(300,1400),(250,900),(300,1400))):air(x+.25+q*.95,x+1.1+q*.95,-30,l_,h_,.35,.4,1.2,.2)
-    beepcode(x+.3,z2,-34);c=w('cabin','cool')-.4;ding(c+.1,81,-20)
-    # 17 canopies
-    x=C_['chute']
-    for n in range(3):thud(x+.35+n*.12,-9-n,.7,140,55);air(x+.3+n*.12,x+1.2+n*.12,-15,200,3800,.02,.7,4,.6*(-1)**n)
-    air(x,C_['splash']+.4,-22,150,1600,.4,.4,1.2,.5);st_=w('chute','twenty')-.2;b=w('chute','nineteen')-.35;d=b-st_;t=tt(d);put(np.sin(ph(1500*np.exp(-3*t/d)+110))*env(d,.1,.2),st_,-28,'room');ding(b+.25,79,-17);ding(b+.37,86,-18)
-    # 18 water
-    x=C_['splash'];h=x+.42;c=w('splash','shield')-.3;thud(h,-6,1.8,90,28);splash(h,2.6,-9);splash(h+.25,2.0,-15,.5);air(x,c+.2,-25,200,1800,.2,.3,.8,.7);bubbles(h+.3,c,-27,12);pop_(h+.75,-19,520);n_=w('splash','nine')-.25
-    for n in range(9):q=n_+.8*(n+.5)/9;tine(74+(0,3,5,7,10,12,15,17,19)[n],q,-22);clack(q,-24,900)
-    boom(n_+.85,-13,2.2)
-    # 19 home again
-    x=C_['end'];hh=w('end','that')-.2;whoosh(x+.8,-19,2.2);whoosh(x+2.4,-19,2.0,-.5)
-    for n in range(20):ping(x+.3+n*.13,-28,880*2**((0,3,7,10,12,15)[n%6]/12),.7*np.sin(n))
-    whoosh(hh+1.0,-16,2.2)
+        whoosh(C_[k]+.02,-21,.9,.5*(-1)**n)
+        if k in('bridge','joint','idea','xray','eight','test'):boom(C_[k],-17,1.5)
+    def lap(a,z,db):
+        d=z-a;put(st(lambda:nz(d,180,2400)*(.35+.65*uniform_filter1d(wob(d,0,1,1.6),14000)))*env(d,min(.8,d/3),min(.8,d/3))[:,None],a,db,'dry')
+        x=a+.4
+        while x<z-.6:splash(x,.9,db+1,U(-.7,.7));x+=U(1.2,2.4)
+    def train(a,z,db,cl_=.42):
+        d=z-a;put(st(lambda:nz(d,45,420)+.35*nz(d,700,2600)*(.6+.4*uniform_filter1d(wob(d,0,1,8),3000)))*env(d,min(.9,d/3),min(.9,d/3))[:,None],a,db,'dry');t=tt(d);put(np.sin(ph(330+60*np.sin(pi2*.12*t)))*env(d,.8,.8),a,db-13,'hall')
+        x=a+.3
+        while x<z-.2:clack(x,db-3,420,.3);clack(x+.11,db-5,380,.3);x+=cl_*2
+    def horn2(x,db):
+        for f in(311,370,466):q=tt(.9);put((np.sin(pi2*f*q)+.4*np.sin(pi2*2*f*q)+.2*np.sin(pi2*3*f*q))*env(.9,.04,.35),x,db,'hall',.3)
+    def ratchet(a,z,db,f=900):
+        x=a
+        while x<z:clack(x,db,f,U(-.6,.6));x+=.055
+    def welds(a,z,db):
+        x=a
+        while x<z:d=U(.25,.7);q=tt(d);put(nz(d,1800,9000)*(rg.random(len(q)//240+2)>.45).repeat(240)[:len(q)]*env(d,.01,.04),x,db,'room',U(-.7,.7));x+=d+U(.25,.8)
+    def siteb(a,z,db):
+        air(a,z,db-6,60,300,.4,.4,1.2,.6);welds(a+.3,z-.3,db)
+        x=a+.5
+        while x<z-.3:clack(x,db+3,U(500,1700),U(-.8,.8));x+=U(.35,1.0)
+    # 1 the dive: it starts before the join, and the fall rushes through
+    air(0,4.6,-15,60,1400,.02,.8,2.6,.8);riser(.8,4.2,-16);boom(4.35,-9,3);x=1.6;ping(x,-21,988);ping(x+.12,-22,1318);quindar(x+.5,-31)
+    lap(4.3,C_['bridge'],-25);train(4.6,C_['bridge']+.2,-21);horn2(6.1,-24)
+    # 2 the bridge
+    x=C_['bridge'];l=w('bridge','no')-.35;lap(x,l,-22);whoosh(l,-16,1.2);thud(l+.05,-9,1.8,60,26);bubbles(l+.2,C_['water'],-27,8);air(l,C_['rails'],-24,50,360,.6,.6,1.2,.5)
+    q=w('bridge','eighteen')-.1;thud(q,-12,1.0,85,38)
+    for n in range(9):clack(q+n*.05,-22,300+n*40,.6*np.sin(n))
+    q=w('bridge','fifty')-.1
+    for n in range(5):metal(q+.1+n*.16,1.6,-20,110+n*22,.02,.01,.6*(-1)**n)
+    # 3 water
+    lap(C_['water'],C_['rails'],-21);r=w('water','rises')-.3;riser(r,r+1.1,-21);whoosh(w('water','falls'),-20,1.2);p=w('water','push')-.25;splash(p,1.6,-12);swell(p-.2,p+.5,-15);i=w('water','tilt')-.2;metal(i,1.3,-15,74,-.05,.08);splash(i+.1,1.2,-16,.5);q=w('water','twist')-.2;metal(q,1.6,-13,58,.06,.08);boom(q,-13,1.8)
+    # 4 wheels on rails
+    x=C_['rails'];s=w('rails','always')-.45;train(x,s+.3,-14,.36);horn2(x+.5,-20);whoosh(s,-18,.7);train(s,C_['joint'],-26,.5);ding(s+.75,84,-19);ratchet(s+.25,s+.9,-28,1500)
+    # 5 the photo becomes a model
+    x=C_['joint'];clack(x+.06,-13,1700);d=1.4;t=tt(d);put(np.sin(ph(400+1100*t/d))*(.5+.5*np.sin(pi2*22*t))*env(d,.05,.1),x+.55,-26,'room');air(x+.5,x+2,-22,900,7000,.2,.3,3,.4);lap(x+2,C_['bend'],-25);f=w('joint','floating')-.25;riser(f-.9,f,-19);thud(f,-9,1.6,58,24)
+    for n in range(3):thud(f+.6+n*.6,-15,.7,70,34)
+    # 6 sharp, gentle
+    x=C_['bend'];j=w('bend','jump')-.3;g=w('bend','bend',1)-.3;train(x+.1,j,-21,.3);metal(j,1.0,-9,620,-.2,.01);thud(j+.02,-8,1.0,130,45)
+    for n in range(10):clack(j+.05+n*.05,-14-n,U(500,2600),U(-.7,.7))
+    thud(j+.75,-9,1.2,80,30);train(g+.1,C_['idea'],-21,.3);ding(g+.35,81,-19);ding(g+.47,86,-20)
+    # 7 hologram
+    x=C_['idea'];b=w('idea','track',1)-.3;l=w('idea',"let's")-.35;t=tt(2.4);put(np.sin(ph(180+240*(t/2.4)))*(.6+.4*np.sin(pi2*9*t))*env(2.4,.5,.6),x,-25,'hall')
+    for n in range(5):servo(l-1.6+n*.16,l-.6+n*.1,-24,120+n*30,50,.6*(-1)**n)
+    boom(b,-12,2);ding(b+.05,86,-20);riser(l,C_['wings'],-20)
+    # 8 worksite
+    x=C_['wings'];siteb(x,w('bearings','bowl')-1.1,-26);servo(x+.1,x+3.6,-21,70,25);thud(x+2.0,-8,1.6,75,28);metal(x+2.0,1.6,-16,150,-.03,.01);thud(x+3.8,-7,1.8,70,26);metal(x+3.8,1.8,-15,130,-.03,.01);h=w('wings','hinge')-.35;whoosh(h,-20,.8);lock(h+.45,-9,220)
+    x=C_['bearings'];b=w('bearings','bowl')-1.1
+    for n in range(34):clack(x+.15+(b-x-.5)*n/34,-19,1200+(n*37%9)*110,.8*np.sin(n));tine(74+(n*5%12),x+.15+(b-x-.5)*n/34,-32)
+    whoosh(b,-17,.9);s=w('bearings','slide')-.3;i=w('bearings','tilt')-.2;m=w('bearings','settles')-.3;metal(s-.25,.8,-14,300,.01,.01);thud(s-.1,-11,.8,95,45)
+    for n in range(5):air(s+n*.75,s+n*.75+.6,-21,500,4200,.2,.3,2,.6*(-1)**n)
+    metal(i,.9,-20,210,.08,.05);ding(m+.5,79,-18);ding(m+.62,86,-19)
+    x=C_['bars'];siteb(x,C_['xray'],-27)
+    for n in range(17):thud(x+.35+2.1*n/17,-14,.4,130,70);metal(x+.35+2.1*n/17,.5,-22,340+n*14,-.02,.004,.7*np.sin(n))
+    x=C_['lay'];metal(x,2.4,-14,240,.03,.5);air(x,x+2.3,-17,300,3200,.4,.3,1.4,.6);lock(x+2.3,-7,180);boom(x+2.32,-10,2.2);riser(x+2.4,C_['xray'],-21)
+    # 9 X-ray, slow motion
+    x=C_['xray'];z=C_['eight'];wv=w('xray','wave')-.3;h=w('xray','hinge')-.3;b=w('xray','bearings')-.3;g=w('xray','one')-.3;t=tt(1.2);put(np.sin(ph(1500*np.exp(-2.4*t)+60))*env(1.2,.02,.5),x+.2,-17,'hall');d=z-x;t=tt(d);put(st(lambda:sum(q*np.sin(pi2*f*(1+U(-.002,.002))*t+U(0,6)) for f,q in((49,1),(73.4,.6),(98,.4),(147,.2))))*env(d,1,1)[:,None],x,-22,'hall');swell(wv-.3,wv+1.3,-12);splash(wv+.3,2.6,-14);metal(h,2.4,-15,66,.05,.5);thud(h+.3,-12,1.2,70,30)
+    for n in range(8):air(b+n*.28,b+n*.28+.5,-23,700,5200,.15,.25,2.4,.8*np.sin(n*2))
+    riser(g-.2,g+1.0,-18);boom(g+1.1,-9,3)
+    for n in range(17):tine(74+(0,4,7,9,12,16,19)[n%7],g+.1+n*.06,-27)
+    # 10 eight
+    x=C_['eight']
+    for n in range(4):thud(x+.25+n*.12,-12,.7,90,42);ding(x+.25+n*.12,79+n*2,-23)
+    a=w('eight','two')-.2;b=w('eight','eight')-.25;pop_(a,-16,560);boom(b,-9,2.4);ding(b,86,-18);lap(x,C_['test'],-27)
+    # 11 desert
+    x=C_['test'];z=C_['weight'];train(x,z+.2,-15,.27);air(x,z,-25,250,2200,.5,.5,1.3,.7);r=w('test','real')-.3;horn2(r+.3,-19);f=w('test','fifty')-.35
+    for n in range(18):blip(f+n*.045,-29,800+n*40)
+    boom(f+.9,-13,1.8)
+    # 12 the breakdown
+    x=C_['weight'];gr=w('weight','gravel')-.3;sq=w('weight','squeezed')-.3;lock(x+.3,-10,200);servo(x+.3,x+1.8,-20,80,90);lap(x,C_['end'],-28);q=w('weight','six')-.2;thud(q,-9,1.6,60,26)
+    for n in range(80):clack(gr+n*.032+U(0,.03),-24-U(0,6),U(900,3600),U(-.9,.9))
+    air(gr,gr+2.4,-20,1200,7000,.2,.6,2,.5);riser(gr+.4,gr+2.4,-22);ratchet(sq,sq+.9,-19,700);metal(sq,2.2,-12,92,.10,.3)
+    for n in range(12):metal(sq+n*.05,.9,-23,200+n*30,.05,.01,.7*np.sin(n))
+    thud(sq+1.0,-8,1.6,70,26)
+    # 13 home and up
+    x=C_['end'];up=x+3.1;train(x,up+.3,-16,.4);lap(x,up+.3,-24);horn2(x+.9,-20);riser(up-.6,up+1.6,-17);air(up-.2,D,-15,60,1400,1.4,.02,2.6,.8);whoosh(up+.2,-14,2.2)
+    for n in range(10):ping(up+.8+n*.2,-27,880*2**((0,4,7,12,16)[n%5]/12),.7*np.sin(n))
 fx()
-B_=LT[LT.index('# ================= voices'):].replace("/tmp/lt-","/tmp/ar-")
+B_=LT[LT.index('# ================= voices'):].replace("/tmp/lt-","/tmp/rl-")
 for o_,n_ in(("/dub/","/dub2/"),("duck(M,.20,.60)",".9*duck(M,.20,.55)"),("TGT=6.5","TGT=12.5"),("V=1.3*vo","V=1.42*vo"),("np.clip(sp,0,1),6000","np.clip(sp,0,1),24000"),("G,int(.12*SR)","G,int(.7*SR)"),(",.12,1.8)",",.15,1.1)")):assert o_ in B_,o_;B_=B_.replace(o_,n_)
 for k_ in B:B[k_]=B[k_][:N+PAD]
 a_="# voice activity from";assert a_ in B_;B_=B_.replace(a_,"for z_ in(X,M):z_[:PAD]+=z_[N:N+PAD];z_[N:]=z_[:PAD]\n"+a_)          # tails past the end ring on over the beginning
