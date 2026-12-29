@@ -1,30 +1,36 @@
-"""Re-dub: records whole passages (not single lines) in one designed narrator voice, 2+ takes, keeps the best.
-usage: dub.py <model_dir> <ref.wav> <ref_text> <scorer.onnx> <out_dir> <takes> [passage ids]"""
-import sys,os,json,re,time,difflib
-os.environ.setdefault('HF_HUB_DISABLE_XET','1');os.environ.setdefault('OMP_WAIT_POLICY','PASSIVE');os.environ.setdefault('KMP_BLOCKTIME','0')
+"""usage: dub.py <model_dir> <scorer.onnx> <fwd|rev>  records script.py into dub/ ; two machines work from opposite ends and stop when they meet"""
+import sys,os,json,re,time,difflib,subprocess
+os.environ.setdefault('HF_HUB_DISABLE_XET','1');os.environ.setdefault('OMP_WAIT_POLICY','PASSIVE')
 import torch,numpy as np,soundfile as sf,librosa,onnxruntime as ort
 from faster_whisper import WhisperModel
 from voxcpm import VoxCPM
-from script import L,PASS,RADIO
-torch.set_num_threads(4);md,ref,rtext,scorer,out,takes=sys.argv[1:7];takes=int(takes);only=sys.argv[7].split(',') if len(sys.argv)>7 else None
-os.makedirs(out,exist_ok=True);T={l[0]:l[-1] for l in L}
-asr=WhisperModel('small.en',compute_type='int8',cpu_threads=2);q=ort.SessionOptions();q.intra_op_num_threads=2;q.add_session_config_entry('session.intra_op.allow_spinning','0');S=ort.InferenceSession(scorer,q)
-NUM={'10000':'ten thousand','90':'ninety','8000':'eight thousand','3000':'three thousand','100':'one hundred','1200':'twelve hundred','1500':'fifteen hundred','1850':'eighteen fifty','1925':'nineteen twenty five','1985':'nineteen eighty five','bc':'b c','1':'one','2':'two','3':'three'}
-def nrm(s):return ' '.join(NUM.get(v,v) for v in re.sub(r'[^a-z0-9 ]','',re.sub(r'(\d)\s*,\s*(\d)',r'\1\2',s.lower().replace('-',' ').replace('mega city','megacity'))).split()).split()
+import script
+HERE=os.path.dirname(os.path.abspath(__file__));torch.set_num_threads(int(os.environ.get('TH','4')));md,scorer,way=sys.argv[1:4];PUSH=os.environ.get('PUSH')
+asr=WhisperModel('small.en',compute_type='int8',cpu_threads=2);S=ort.InferenceSession(scorer) if os.path.exists(scorer) else None
+NUM={'200':'two hundred','40':'forty','400':'four hundred','300':'three hundred','3':'three','35':'thirty five','111':'one hundred eleven','150':'one hundred fifty','1300':'thirteen hundred','1400':'fourteen hundred','180':'one hundred eighty','72':'seventy two','96':'ninety six','999':'nine hundred ninety nine','90':'ninety','litres':'liters','366':'three hundred and sixty six','32':'thirty two','1000':'thousand','1600':'sixteen hundred','17000':'seventeen thousand','100':'hundred','2021':'twenty twenty one','344':'three hundred and forty four','107':'a hundred and seven','388':'three hundred and eighty eight','18':'eighteen','10000':'ten thousand','2025':'twenty twenty five','2800':'two thousand eight hundred','13000':'thirteen thousand','87':'eighty seven','m87':'m eighty seven','55':'fifty five','2017':'twenty seventeen','6':'six','45':'forty five','130':'a hundred and thirty','89':'eighty nine','125':'a hundred and twenty five','14':'fourteen','84':'eighty four','70000':'seventy thousand','70':'seventy','11':'eleven','10':'ten','5':'five','4':'four','2':'two','1':'one'}
+def nrm(s):
+    s=re.sub(r'(\d),(\d)',r'\1\2',s).replace('%',' percent')
+    return ' '.join(NUM.get(v,v) for v in re.sub(r'[^a-z0-9 ]','',s.lower().replace('-',' ')).split()).split()
 def mos(x,sr):
+    if S is None:return 4.
     y=librosa.resample(x,orig_sr=sr,target_sr=16000);y=y/np.sqrt((y[np.abs(y)>.01]**2).mean())*.08;return float(S.run(None,{'wave':np.clip(y,-1,1)[None].astype(np.float32)})[0][0])
-m=VoxCPM.from_pretrained(md,load_denoiser=False,optimize=False);sr=m.tts_model.sample_rate
-for n,(pid,ids,style,text) in enumerate(PASS):
-    if only and pid not in only:continue
-    want=nrm(' '.join(T[i] for i in ids));best=None
-    if os.path.exists(f'{out}/{pid}.json'):b=json.load(open(f'{out}/{pid}.json'));best=(b['score'],)
-    for k in range(takes+2):
-        if best and (best[0]>float(os.environ.get('GOOD','4.0')) or (k>=takes and best[0]>0)):break
-        torch.manual_seed(1000+n*10+k+int(os.environ.get('SEED','0')));t0=time.time()
-        if pid=='-':x=m.generate(text=f'({RADIO}){text}',cfg_value=2.0,inference_timesteps=10)
-        else:x=m.generate(text=f'({style}){text}',reference_wav_path=ref,cfg_value=2.0,inference_timesteps=10)
-        x=np.asarray(x,np.float32);x,_=librosa.effects.trim(x,top_db=45,frame_length=2048,hop_length=512);x=np.concatenate([np.zeros(1200,np.float32),x,np.zeros(4800,np.float32)])
+m=VoxCPM.from_pretrained(md,load_denoiser=False,optimize=False);sr=m.tts_model.sample_rate;out=f'{HERE}/dub';os.makedirs(out,exist_ok=True);print('ready',flush=True)
+P=list(enumerate(script.PASS))
+if way=='rev':P=P[::-1]
+if way not in('fwd','rev'):P=[p for w in way.split(',') for p in P if p[1][0]==w]
+for n,(pid,ref,style,L) in P:
+    if os.path.exists(f'{out}/{pid}.json') or (way=='rev' and os.path.exists(f'{HERE}/farm/STOP')):continue
+    text=' '.join(l[1] for l in L);want=nrm(text);best=None
+    for a_,b_ in script.SAY.items():text=text.replace(a_,b_)
+    for k in range(2):
+        if best and best[2]['match']>.8:break
+        torch.manual_seed(1000+n*10+k);t0=time.time();x=np.asarray(m.generate(text=f'({style}){text}',reference_wav_path=f'{HERE}/../voices/{ref}',cfg_value=2.0,inference_timesteps=10),np.float32)
+        x,_=librosa.effects.trim(x,top_db=45,frame_length=2048,hop_length=512);x=np.concatenate([np.zeros(1200,np.float32),x,np.zeros(4800,np.float32)])
         sg,_=asr.transcribe(librosa.resample(x,orig_sr=sr,target_sr=16000),word_timestamps=True,beam_size=3,language='en');W=[(v.word.strip(),round(v.start,3),round(v.end,3)) for y in sg for v in y.words]
-        r=difflib.SequenceMatcher(None,want,nrm(' '.join(v[0] for v in W)),autojunk=False).ratio();q=mos(x,sr);score=q-(0 if r>.97 else 8*(1-r)+.3)
+        r=difflib.SequenceMatcher(None,want,nrm(' '.join(v[0] for v in W)),autojunk=False).ratio();q=mos(x,sr);score=q-(0 if r>.95 else 8*(1-r)+.3)
         print(pid,'take',k,f'{len(x)/sr:.1f}s in {time.time()-t0:.0f}s match {r:.2f} natural {q:.2f} |',' '.join(v[0] for v in W),flush=True)
-        if best is None or score>best[0]:best=(score,);sf.write(f'{out}/{pid}.wav',x,sr);json.dump(dict(score=score,mos=q,match=r,words=W,ids=ids),open(f'{out}/{pid}.json','w'))
+        if best is None or score>best[0]:best=(score,x,dict(score=score,mos=q,match=r,words=W,ids=[l[0] for l in L]))
+    if os.path.exists(f'{out}/{pid}.json'):continue
+    sf.write(f'{out}/{pid}.wav',best[1],sr);json.dump(best[2],open(f'{out}/{pid}.json','w'))
+    if PUSH:subprocess.run(f'cd {HERE} && git add -f dub/{pid}.wav dub/{pid}.json && git commit -qm "voice {pid}" && git push -q origin HEAD:{PUSH}',shell=True)
+print('DONE',flush=True)

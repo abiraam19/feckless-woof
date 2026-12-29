@@ -1,40 +1,23 @@
-# id, emotion, gap after, text
-L=[("h1",.8,.35,"Ten thousand years. One tiny island. Ninety seconds!"),
-("h2",.9,.25,"Don't blink! This little campfire is about to become a megacity."),
-("h3",.8,.55,"Oh, and keep your eye on the goat."),
-("a1",.8,.3,"Eight thousand B C. One family, one fire, and absolutely no plan."),
-("a2",1.0,.5,"Then somebody drops a seed, and boom! Farming!"),
-("b1",.8,.25,"Three thousand B C. Mud bricks, boats, and big ideas."),
-("b2",.9,.5,"Oh no. They invented taxes."),
-("c1",.9,.25,"The year one hundred. The Romans move in!"),
-("c2",.9,.5,"Roads! Temples! Hot baths! Suddenly, everybody smells amazing."),
-("d1",.9,.6,"And then, it all falls apart. Oops."),
-("e1",.9,.25,"The year twelve hundred. Castles! Knights! Dragons? No. Just knights."),
-("e2",.8,.5,"And the hot baths? Gone. Completely gone."),
-("f1",.85,.5,"Fifteen hundred. Big ships, bigger dreams, and the whole world sails into the harbor."),
-("g1",.9,.5,"Eighteen fifty. Full steam ahead! Trains, chimneys, and so much coughing."),
-("k1",.8,.5,"Nineteen twenty-five. Somebody flips a switch, and the night disappears."),
-("m1",.95,.5,"Nineteen eighty-five! Neon lights, traffic jams, and truly terrible hair."),
-("n1",.8,.5,"Today. Glass towers everywhere, and nobody is looking up."),
-("o1",.85,.6,"And tomorrow? The forest comes back, and the cars learn how to fly!"),
-("p1",.7,.4,"Ten thousand years. Same island. Same sunset."),
-("p2",.8,.6,"And yes. The goat made it."),
-("z1",.9,.3,"So, which year would you live in? Tell me in the comments!"),
-("z2",.8,1.0,"Follow for the next ten thousand.")]
-RADIO=""
-PASS=[
-("P1",["h1","h2","h3"],"playful, excited, grinning, hooking the listener, quick","Ten thousand years. One tiny island. Ninety seconds! Don't blink! This little campfire is about to become a megacity. Oh, and keep your eye on the goat."),
-("P2",["a1","a2"],"amused storyteller, then suddenly thrilled","Eight thousand BC. One family, one fire, and absolutely no plan. Then somebody drops a seed, and boom! Farming!"),
-("P3",["b1","b2"],"impressed, then comically horrified","Three thousand BC. Mud bricks, boats, and big ideas. Oh no. They invented taxes."),
-("P4",["c1","c2"],"grand and excited, then cheeky","The year one hundred. The Romans move in! Roads! Temples! Hot baths! Suddenly, everybody smells amazing."),
-("P5",["d1"],"slow, dramatic, then a sheepish little laugh","And then, it all falls apart. Oops."),
-("P6",["e1","e2"],"excited like a kid, then deadpan, then disappointed","The year twelve hundred. Castles! Knights! Dragons? No. Just knights. And the hot baths? Gone. Completely gone."),
-("P7",["f1"],"adventurous, full of wonder","Fifteen hundred. Big ships, bigger dreams, and the whole world sails into the harbor."),
-("P8",["g1"],"loud, energetic, then joking","Eighteen fifty. Full steam ahead! Trains, chimneys, and so much coughing."),
-("P9",["k1"],"hushed, amazed","Nineteen twenty-five. Somebody flips a switch, and the night disappears."),
-("P10",["m1"],"hyped, laughing at himself","Nineteen eighty-five! Neon lights, traffic jams, and truly terrible hair."),
-("P11",["n1"],"dry, a little sad","Today. Glass towers everywhere, and nobody is looking up."),
-("P12",["o1"],"hopeful, building to pure excitement","And tomorrow? The forest comes back, and the cars learn how to fly!"),
-("P13",["p1","p2"],"warm, touched, then a smile","Ten thousand years. Same island. Same sunset. And yes. The goat made it."),
-("P14",["z1","z2"],"friendly, curious, inviting","So, which year would you live in? Tell me in the comments! Follow for the next ten thousand."),
-]
+"""Walls vs. Wheels, Episode 1: The First 180 Days. Every count comes from sim.py. The last line runs straight into the first."""
+REF='2-true-crime-host.wav'
+S=[('one',"Day one. Two hundred people wake up on this island. And the only bridge out is gone."),
+('split',"Half of them say, build a wall. The other half say, keep moving. So they split. One hundred each, with the same forty days of food."),
+('rules',"We simulated every single day. The food, the water, the wounds, and the infected. Four hundred on day one. And every night, more of them wash ashore."),
+('water',"Day three. The taps run dry. A hundred people need three hundred liters a day, just to drink. The Walls catch rain off their roofs. The Wheels take it from the river, and boil it."),
+('wall',"Day six. The Walls start digging. First a trench. Then a ring of sharpened logs, twice as tall as a man."),
+('bus',"The Wheels weld steel onto three old buses. And they never sleep in the same place twice."),
+('raid',"But on day thirty five, a supply run goes wrong. Four of them don't come back."),
+('farm',"Behind the wall, they're planting potatoes. But potatoes need more than a hundred days. And the food won't last that long."),
+('hunger',"By day one hundred eleven, the Walls have one day of food left. One. And then, the harvest comes in."),
+('power',"Now they get bold. A water wheel on the river gives them light. But it also makes noise. And the infected follow noise."),
+('horde',"Day one hundred fifty. Thirteen hundred of them hit the wall, in the dark. And the wall holds."),
+('river',"But the Wheels have no wall. Fourteen hundred catch them at the river. Eleven people don't make it across."),
+('snow',"Day one hundred eighty. The first snow. Seventy two are left on the road. Ninety six are left behind the wall."),
+('runs',"We ran it a thousand times. The Walls were ahead in nine hundred ninety nine."),
+('twist',"But look at their food. Forty days left. And winter lasts ninety."),
+('end',"Half a year down, half a year to go. And it all started on")]
+SAY={}
+B='confident, warm, upbeat, cinematic storytelling'
+STY=dict(one='gripping, ominous, excited',rules='excited, explaining the game',raid='tense, then quiet',hunger='desperate, then relieved',horde='urgent, dramatic, then triumphant',river='tense, sad',snow='quiet, cold, dramatic',runs='amazed',twist='low, ominous',end='building, mid-sentence, leading into what comes next')
+PASS=[(i,REF,STY.get(i,B),[(i,x)]) for i,x in S]
+if __name__=='__main__':print(sum(len(x.split()) for _,x in S),'words')
