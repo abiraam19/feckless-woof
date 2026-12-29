@@ -1,0 +1,8 @@
+out/
+mock/
+final/
+dub/
+dub2/
+parts/
+node_modules
+__pycache__
