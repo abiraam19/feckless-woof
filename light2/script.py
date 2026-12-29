@@ -7,7 +7,7 @@ S=[('light',"This island has been flashing the same three words across the water
 ('signal',"From the dam, they can see green fields on the other island. So a nurse climbs up with a lamp. Short. Long. Long."),
 ('fish',"While they wait, they fish. The nets bring in a little over a third of what they eat."),
 ('dark',"Then one night, every window on the other island goes dark. They fear the worst. And they keep flashing anyway."),
-('greens',"Day seventy. Plenty of power, no soil. So they hang lamps in the turbine hall, and grow greens in trays of water."),
+('greens',"Plenty of power, no soil. So they hang lamps in the turbine hall, and grow greens in trays of water."),
 ('ration',"Then winter shrinks the catch. By day one hundred twenty one, there's twenty five days of food left. So every plate gets cut by a third."),
 ('hold',"But it works. Day two hundred, and all one hundred are still alive."),
 ('boat',"So in thick fog, the nurse loads a boat and rows for the other side. And in every box are those three words. We have medicine."),

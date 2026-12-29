@@ -146,11 +146,11 @@ def fx():
     for j,q in enumerate(('push','sand','charcoal')):v=w('water',q);air(v-.1,v+.6,-17,1200-j*300,6000-j*1500,.05,.4,2,.4*(j-1));pop_(v,-14,500+j*120);ding(v,76+j*4,-20)
     stream(w('water','charcoal'),x['wind']+.6,-22)
     # wind
-    a=A_('wind');z=x['tide'];snowy(a-1,w('wind','fridge')+.4,-24);v=w('wind','windmill')-.5;hammer(v,v+1.1,-16);j=v+.6
-    while j<w('wind','fridge')+.6:t=tt(1.0);put(nz(1.0,90,700)*np.sin(np.pi*t/1.0)**2,j,-14,'dry',.4*np.sin(j*3));metal(j+.5,.5,-26,240,.06,.05);j+=.87
+    a=A_('wind');z=x['tide'];snowy(a-1,w('wind','fridge')+.4,-29);v=w('wind','windmill')-.5;hammer(v,v+1.1,-16);j=v+.6
+    while j<w('wind','fridge')+.6:t=tt(1.0);put(nz(1.0,90,700)*np.sin(np.pi*t/1.0)**2,j,-20,'dry',.4*np.sin(j*3));metal(j+.5,.5,-26,240,.06,.05);j+=.87
     stream(w('wind','pumping')-.2,w('wind','fridge')+.4,-24);v=w('wind','smokehouse')-.5;hammer(v,v+.9,-16);fire(v+.5,z,-21)
     # the big tide
-    a=A_('tide');z=x['tower'];rain_(a-1,z+.4,-26);surf(a-.6,z,-13);v=w('tide','moon')-.4;t=tt(3);put(np.sin(ph(220+110*t/3))*env(3,1.2,1.2),v,-21,'hall');ding(v+.3,74,-17);riser(w('tide','sea')-1.2,w('tide','infected')-.2,-15);v=w('tide','infected')-.2;drops(v,-6);horde(v-.3,z-.4,-15,9)
+    a=A_('tide');z=x['tower'];rain_(a-1,z+.4,-26);surf(a-.6,z,-18);v=w('tide','moon')-.4;t=tt(3);put(np.sin(ph(220+110*t/3))*env(3,1.2,1.2),v,-21,'hall');ding(v+.3,74,-17);riser(w('tide','sea')-1.2,w('tide','infected')-.2,-15);v=w('tide','infected')-.2;drops(v,-6);horde(v-.3,z-.4,-19,9)
     for j in range(7):bell(v+.2+j*.4,-20)
     for j in range(9):shout(v+.4+j*.27,-25,U(-.7,.7));splash(v-.8+j*.3,.7,-19,U(-.7,.7))
     # fence and tower
@@ -164,11 +164,11 @@ def fx():
     for j in range(14):clack(v+j*.09,-15-j*.4,2000-j*60,U(-.7,.7));tine(84-j,v+j*.09,-28)
     thud(v+1.3,-7,2.2,54,20);crickets(v+1,x['winter'],-31)
     # winter
-    a=A_('winter');z=x['boat'];snowy(a-1.2,z-.6,-17);v=w('winter','tanks')
-    for j in range(10):y_=v+j*.13;clack(y_,-17-U(0,6),U(900,3200),U(-.7,.7));metal(y_,.8,-20,U(600,1600),-.1,.002,U(-.6,.6))
-    for j in range(6):cough(w('winter','cough')-.2+j*.62,-16-j,U(-.7,.7))
+    a=A_('winter');z=x['boat'];snowy(a-1.2,z-.6,-26);v=w('winter','tanks')
+    for j in range(10):y_=v+j*.13;clack(y_,-24-U(0,6),U(900,3200),U(-.7,.7));metal(y_,.8,-30,U(600,1600),-.1,.002,U(-.6,.6))
+    for j in range(4):cough(w('winter','cough')-.2+j*.62,-27-j,U(-.7,.7))
     v=w('winter','thirty')-.05
-    for j in range(10):thud(v+j*.1,-10-j*.4,.9,80-j*2,34);ding(v+j*.1,70-j,-24)
+    for j in range(10):thud(v+j*.1,-12-j*.4,.9,80-j*2,34);ding(v+j*.1,70-j,-31)
     # the boat
     a=A_('boat');z=x['box'];t=tt(2.6)
     for q in(a-.4,a+3.4):put(sum(g*np.sin(pi2*f*t+.3*np.sin(pi2*f*t)) for f,g in((73.4,1),(110,.7),(146.8,.4)))*env(2.6,.4,.9),q,-17,'hall',-.3)       # a foghorn
@@ -178,7 +178,7 @@ def fx():
     for j in range(8):bell(v+j*.32,-18)
     v=w('boat','fire')-.35
     for j in range(24):y_=v+j*.05;air(y_,y_+.7,-19,600,4200,.05,.55,2.4,U(-.8,.8))
-    drops(v+1.0,-4);air(v+.9,v+3.2,-10,90,1800,.08,1.8,1.4,.6);fire(v+.9,x['spring']-3,-12);crowd(v,z-.4,-20)
+    drops(v+1.0,-4);air(v+.9,v+3.2,-10,90,1800,.08,1.8,1.4,.6);fire(v+.9,x['spring']-3,-16);crowd(v,z-.4,-20)
     # the boxes
     v=w('box','jumps');splash(v+.35,1.8,-8,.2);bubbles(v+.4,v+2.4,-19,16);j=v+1
     while j<w('box','boxes'):splash(j,.4,-20-(j-v)*2,.3);j+=.5
