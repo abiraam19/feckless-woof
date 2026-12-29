@@ -14,7 +14,7 @@ S=[('open',"The last train leaves, and the clock starts. This little town in Jap
 ('inside',"Now pull it apart, and look inside. Printed mortar on the outside. Steel and concrete in the middle. A solid base under everything."),
 ('done',"Two hours. That's all it took to put the whole building up."),
 ('dawn',"By five in the morning, the crew is finished. And when the first train rolls in, there's a brand new station waiting."),
-('why',"It even has oranges and silver fish on the walls, the pride of this town. And small towns everywhere are watching."),
+('why',"It even has oranges and silver fish on the walls, the pride of this town. And the railway says it cost about thirty percent less."),
 ('end',"Today, about five hundred people use it every day. And tonight, right on time,")]
 SAY={}
 B='confident, warm, upbeat, cinematic storytelling'
