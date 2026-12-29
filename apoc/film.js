@@ -138,7 +138,7 @@ const wr=t=>{const g=(a,b)=>k(t,a,.35)*(1-k(t,b,.3));let q;
  pin('WATER WHEEL',M.WHP.x+2,M.WHP.z,pop(t,w('power','wheel')-.1)*(1-k(t,w('power','makes')-.1,.2)),AM,8,-150,46);for(let i=0;i<5;i++){const a=w('power','makes')+.1+i*.45,u=(t-a)/2.2;if(u>0&&u<1&&t<tN)ring3(M.WHP.x,M.WHP.z,10+190*u,RD,(1-u)*.9,5)}q=g(w('power','infected')-.2,B_('power')+.8);route(RE,k(t,w('power','infected')-.2,1.6,lin),RD,q,9);
  // horde
  chip('1,323 AT THE WALL',540,376,pop(t,w('horde','thirteen')-.1)*(1-k(t,w('horde','wall',1)-.2,.15)),{fs:54,c:RD});q=pop(t,w('horde','holds')-.05)*(1-k(t,B_('horde')+.8,.3));bigN('IT HOLDS','ONE PERSON LOST',600,q,OG,170);
- chip('1,453 BEHIND THEM',540,376,pop(t,w('river','fourteen')-.1)*(1-k(t,w('river','eleven')-.2,.15)),{fs:54,c:RD});q=pop(t,w('river','eleven')-.05)*(1-k(t,B_('river')+.7,.3));bigN('−11','WHEELS',600,q,RD);
+ chip('1,453 BEHIND THEM',540,376,pop(t,w('river','fourteen')-.1)*(1-k(t,w('river','eleven')-.2,.15)),{fs:54,c:RD});chip('MANY CAME STRAIGHT FROM THE WALL',540,462,pop(t,w('river','fourteen')+.45)*(1-k(t,w('river','eleven')-.2,.15)),{fs:36,c:AM});q=pop(t,w('river','eleven')-.05)*(1-k(t,B_('river')+.7,.3));bigN('−11','WHEELS',600,q,RD);
  // count
  q=pop(t,w('snow','seventy')-.1)*(1-k(t,w('snow','ninety')-.35,.2));bigN('72','WHEELS ALIVE',610,q,TE,300);q=pop(t,w('snow','ninety')-.1)*(1-k(t,B_('snow')+.8,.3));bigN('96','WALLS ALIVE',610,q,OG,300);
  // a thousand runs
