@@ -18,6 +18,7 @@ F.walkers=t=>{const o=[];if(t>T_.gate&&t<T_.guards)LV.forEach(([i,t0],c)=>{if(t<
 // the bitten: they fall back from the broken wall
 const BT=[0,1,2].map(v=>SIM.v[['sick','guard','meet'][v]].inf.filter(x=>x[0]==16&&x[1]==-2).map(x=>x[2]));
 F.actor=(v,i,t,md,s)=>{if(s==4&&!(v==G&&md=='petition'))return undefined;
+ if(v==R&&SIM.role[i]=='guard'&&s==2&&t>T_.guards-.8&&t<T_.storm){const b=base(v,i,t,'night',0);return[b[0],b[1],b[2],4,7.35]}
  if(md=='queue'){const j=SR.indexOf(i);if(j>=0){const u=k(t,inT,.8);if(j==0&&t>inT+.7&&t<n('queue','seventeen')-.3)return null;if(t>n('queue','seventeen')-.1&&j>0){const z=cl((t-n('queue','seventeen')-j*.05)*.55),d=door(SIM.house[i],Math.floor(i/25)),a=Q(j-1);return z>=1?[d[0],d[1],Math.atan2(-d[1],-d[0]),4]:[mix(a[0],d[0],sm(z)),mix(a[1],d[1],sm(z)),Math.atan2(d[1]-a[1],d[0]-a[0]),1]}const p=j==0?[0,LB[1]+mix(7.4,5.4,u)]:Q(j,-u);return[p[0],p[1],-PI/2,u>.02&&u<.98?1:0]}}
  if(md=='petition'){const j=SG.indexOf(i);if(j>=0){const a=PI/2+(j-5.5)*.19,r=9.2+(j%2)*1.3;return[r*Math.cos(a),LB[1]+r*Math.sin(a),-PI/2+(j-5.5)*.1,j%3==0?3:4]}if(i==28){const u=((t-T_.argue+.6)*.2)%1;return[mix(-8,0,cl(u*1.6)),mix(6,LB[1]+5.8,cl(u*1.6)),Math.atan2(-9,8),u<.62?1:0]}}
  if(t>T_.breach-.6&&t<T_.cross-.5){const j=BT[v].indexOf(i);if(j>=0){const u=k(t,n('breach','three')+j*.12,1.2);return[-5.5+j*2.2,mix(30,21,u),PI/2,u<1?1:4]}}
@@ -27,7 +28,7 @@ F.attack=(v,t)=>v==B?Math.max(k(t,T_.wall+.2,3.0,sm)*(1-k(t,T_.homes-.3,.6)),k(t
 F.lurk=t=>k(t,T_.recap+.3,.5);
 F.mark=(v,i,t,s)=>{if(s==0)return 0;if(s==3)return .9;return v==R&&t>T_.queue-.5&&t<T_.wall?.5:v==G&&t>T_.argue-.5&&t<T_.gate?.5:.95};
 F.lit=(v,t)=>v==2&&t<0?0:1-.75*k(t,tD+.2,.5);F.labOn=(v,t)=>1-k(t,tD-.1+[0,.45,.9][v],.35);F.hid=(v,t)=>t>T_.left+.2;F.showSick=()=>1;F.noDose=t=>t>tD+.4;F.spoil=()=>0;F.hudOut=DU-2.2;
-F.trader=()=>null;
+F.trader=()=>null;const lost=[...Array(25)].map((_,h)=>{for(let d=9;d<=14;d++)for(let m=0;m<4;m++)if(st(B,h+m*25,d)==4)return 1;return 0});F.litH=(v,h,t)=>v==B&&lost[h]&&t>T_.homes-.5&&t<T_.market?1-k(t,n('homes','windows')-.5+h1(h,3)*2.2,.25):1;
 // fire arrows from the wall in the storm
 F.fires=t=>{const o=[];for(let v=0;v<3;v++){const t0=v==B&&t<T_.homes?T_.wall+1.2:T_.storm+1.6,t1=v==B&&t<T_.homes?T_.homes-.6:n('breach','three')+1.4;if(t<t0||t>t1)continue;for(let i=0;i<26;i++){const u=((t-t0)*.9+h1(i,81+v))%1.15;if(u>1)continue;const a=PI/2+(h1(i,82)-.5)*1.5+.0,r0=34,r1=44+16*h1(i,83+Math.floor((t-t0)*.9+h1(i,81+v))),p=L(v,r0*Math.cos(a),r0*Math.sin(a)),q=L(v,r1*Math.cos(a),r1*Math.sin(a));o.push([mix(p[0],q[0],u),mix(11,5,u)+15*u*(1-u),mix(p[1],q[1],u),u>.92?6:1.6,1.1])}}return o};
 F.stage=t=>{M.VIAL.forEach(q=>q.visible=false);const put=(v,p,s=1.4,rz=0)=>{const q=M.VIAL[v],w=L(v,p[0],p[1]);q.visible=true;q.position.set(w[0],3.8+p[2],w[1]);q.rotation.set(rz,window.TT*1.6,0);q.scale.setScalar(s)};
@@ -43,7 +44,7 @@ ck(T_.market-.0,G,0,4,40,46,96),ck(n('market','people')+.1,G,9,0,-30,36,30),ck(n
 [T_.chart+.1,0,0,30,50,470],[n('chart','thirty'),10,10,22,52,520],[B_('chart')+.4,0,0,14,52,500],
 ck(T_.argue+.3,G,0,2,-30,46,54),ck(n('argue','sick')+.1,G,0,1,-16,38,27),ck(n('argue','lab')+.1,G,0,-1,4,32,20),ck(B_('argue')+.4,G,0,-1,22,34,26),
 ck(T_.gate+.1,R,0,30,100,46,70),ck(gd[0]+.2,R,0,38,150,38,34),ck(gd[1]+.4,R,0,40,158,38,34),ck(gd[2]+.4,R,0,41,166,40,40),ck(gd[3]+.3,R,0,42,172,42,48),ck(B_('gate')+.4,R,0,46,176,48,84),
-ck(T_.guards+.2,R,-8,32,150,40,60),ck(n('guards','sick')+.1,R,-17,29.6,172,32,27,3.2),ck(n('guards','twenty'),R,-6,33,150,36,40,2),ck(B_('guards')+.4,R,0,30,130,44,70),
+ck(T_.guards+.2,R,-8,32,150,40,60),ck(n('guards','falling')-.1,R,31.0,12.8,182,42,30,3),ck(n('guards','it')-.1,R,31.0,12.8,192,40,24,3),ck(n('guards','twenty'),R,-6,33,150,36,40,2),ck(B_('guards')+.4,R,0,30,130,44,70),
 [T_.storm+.2,-20,10,60,46,420],ck(n('storm','storm')+.5,B,0,46,-150,48,96),ck(n('storm','twenty')-.32,B,0,44,-140,46,80),
 ck(n('storm','twenty')-.02,R,0,41,140,42,46),ck(n('storm','twenty',1)-.30,R,0,40,150,40,40),ck(n('storm','twenty',1)-.02,G,0,41,18,42,46),ck(n('storm','forty')-.30,G,0,40,28,40,40),ck(n('storm','forty')-.02,B,0,41,-100,42,50),ck(B_('storm')+.3,B,0,39,-90,40,40),
 ck(n('breach','walls')+.2,B,0,36,-84,38,30),ck(n('breach','three',1)-.30,B,0,35,-80,38,30),ck(n('breach','three',1)-.02,R,0,33,142,40,34),ck(n('breach','four')-.30,R,0,32,150,40,31),ck(n('breach','four')-.02,G,0,33,20,40,34),ck(n('breach','six')-.30,G,0,32,28,40,31),ck(n('breach','six')-.02,B,0,33,-102,40,34),ck(B_('breach')+.5,B,0,34,-90,44,60),
@@ -57,6 +58,7 @@ F.under=(t,lt)=>{let q;q=g(t,T_.lines+.3,T_.queue-.2);if(q>0)web(R,day(t),q,{mee
 };
 const inf_=(v,d)=>DAY(v,d)[2]+DAY(v,d)[3];
 F.draw=(t,lt)=>{let q;
+ chip('MEANWHILE, ON DAY 11',540,430,pop(t,T_.market+.15)*(1-k(t,n('market','line')-.2,.25)),{fs:62,c:AM});
  bigN('100','DAY 8, STILL HOME IN RED',560,pop(t,n('recap','red')-.1)*(1-k(t,T_.lines-.4,.25)),RD,320);
  bigN('18','SICK AT THE SAME TIME',560,pop(t,n('lines','eighteen')-.05)*(1-k(t,T_.queue-.3,.25)),GN,320);
  chip('ONE DOSE',540,430,pop(t,n('queue','one'))*(1-k(t,n('queue','seventeen')-.2,.2)),{fs:74,c:CY});bigN('17','SENT HOME',560,pop(t,n('queue','seventeen')-.05)*(1-k(t,T_.wall-.4,.25)),RD,300);
