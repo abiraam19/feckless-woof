@@ -38,7 +38,7 @@ export const st=(k_,i,d)=>+SIM.v[RU[k_]].days[cl(d,1,30)-1][7][i],DAY=(k_,d)=>SI
 export const L=M.loc,POS=[0,1,2].map(()=>[...Array(100)].map(()=>[0,0,0])),TR={p:[0,0,0]};
 export const F={};     // the episode fills this in: CK, dayKeys, hourKeys, rain, fog, mode(k,t), actor(k,i,t), zed(k,t), draw(t), ...
 export const dayF=t=>key(F.DK,t,lin)[0],day=t=>Math.floor(dayF(t)+1e-6),tod=t=>(key(F.HK,t,lin)[0]%24+24)%24;
-let CKc;export const cam=t=>{CKc=CKc||F.CK.map(c=>[c[0],c[1],c[2],c[3],c[4],Math.log(c[5]),c[6]||0]);const q=key(CKc,t,x=>io(x)*.6+sm(x)*.4);q[4]=Math.exp(q[4]);q[3]=Math.max(q[3],20);return q};
+let CKc;export const cam=t=>{if(!CKc){CKc=[];F.CK.forEach((c,i)=>{const b=F.CK[i-1];if(b&&Math.hypot(c[1]-b[1],c[2]-b[2])>95&&c[5]<125&&b[5]<125&&c[0]-b[0]>.42)CKc.push([c[0]-.32,b[1],b[2],b[3]+7,b[4],Math.log(b[5]*.92),b[6]||0]);CKc.push([c[0],c[1],c[2],c[3],c[4],Math.log(c[5]),c[6]||0])});for(let i=1;i<CKc.length;i++)if(CKc[i][0]<=CKc[i-1][0])console.log('error camera order',i,CKc[i-1][0],CKc[i][0])}const q=key(CKc,t,x=>io(x)*.6+sm(x)*.4);q[4]=Math.exp(q[4]);q[3]=Math.max(q[3],20);return q};
 const FV=14,setCam=([x,z,az,el,h,dy])=>{const c=M.cam,d=h/2/Math.tan(FV*PI/360),a=az*PI/180,e=el*PI/180,y=mix(4,Math.max(4,M.ht(x,z)),1-ss_(110,300,h))+(dy||0);c.fov=FV;c.near=Math.max(1,d*.05);const w_=ss_(45,75,h),td=.50*h/Math.tan(e)+3;M.S.ct.value=h<200?d-td:0;M.S.cv.value=h<200?d-mix(h*.5+4,h*.8+15,w_):0;c.far=d*3+900;c.position.set(x+d*Math.cos(e)*Math.sin(a),y+d*Math.sin(e),z+d*Math.cos(e)*Math.cos(a));c.up.set(0,1,0);c.lookAt(x,y,z);c.updateProjectionMatrix();c.updateMatrixWorld();return c.position.y};
 const lerp3=(a,b,q)=>a.map((v,i)=>mix(v,b[i],q));
 const light=(t,c)=>{const h=tod(t),r=F.rain(t),fg=F.fog(t),dn=cl((h-5.2)/1.6)*(1-cl((h-18.2)/1.9)),gold=Math.max(0,1-Math.abs(h-6.6)/1.7)+Math.max(0,1-Math.abs(h-18.2)/1.9),night=1-dn,an=(h-12)/12*PI,D_=dn>.02?[-Math.sin(an)*.95,.25+.75*Math.max(0,Math.cos(an)),.50]:[-.42,.80,.40],l=Math.hypot(...D_),e=cl(c[4]*.95,30,290);M.sunSet(c[0],c[1],e,D_.map(v=>v/l));const gy=Math.max(r,fg*.8);
@@ -78,7 +78,7 @@ const CP=[];for(const l of J.lines){let b=[],s=0;const fl=e=>{if(b.length)CP.pus
 const cap=document.querySelector('#cap');
 
 export const go=()=>{window.camTrack=()=>{const o=[];for(let t=0;t<DU;t+=1/30){const c=cam(t),d=cam(t+1/30);o.push([+(c[4]).toFixed(1),+(Math.log(d[4]/c[4])*30).toFixed(3),+(Math.hypot(d[0]-c[0],d[1]-c[1])*30/c[4]).toFixed(3)])}return o};window.lampTrack=()=>[];
-window.frame=async t=>{window.TT=t;P.uB.value=.42;P.uE.value=1.0;P.uSh.value=.0010;P.uT.value=(t*24%97)*.013;P.uS.value=1.14;P.uV.value=.50;clear();X.globalCompositeOperation='source-over';X.clearRect(0,0,W,H);
+window.frame=async t=>{window.TT=t;P.uB.value=.42;P.uE.value=ss_(-.1,.35,t)*(1-ss_(DU-.75,DU-.08,t));P.uSh.value=.0010;P.uT.value=(t*24%97)*.013;P.uS.value=1.14;P.uV.value=.50;clear();X.globalCompositeOperation='source-over';X.clearRect(0,0,W,H);
  const c=cam(t),c2=cam(t+.03),c1=cam(t-.03);setCam(c);const vz=Math.log(c2[4]/c1[4])/.06,vp=Math.hypot(c2[0]-c1[0],c2[1]-c1[1])/.06/c[4];const lt=light(t,c);people(t);infected(t);lamps(t,lt);M.life(t,c[4]);F.stage(t);M.shot();
  {const f=F.fog(t);if(f>.01){fu.k.value=.55*f;fu.t.value=t;fu.c.value.setRGB(...[.16,.27,.32].map(v=>v*(lt.night*.9+.5)));pass(fm,A)}}
  F.under(t,lt);weather(t,c[4],lt);

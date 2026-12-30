@@ -14,13 +14,13 @@ const Q=(j,s=0)=>{const x=j+s;return x<1?[0,LB[1]+7.4]:[.3*Math.sin(x*1.7)+ (x>9
 const LV=[];[13,14,15,16].forEach((d,q)=>{let c=0;for(let i=0;i<100;i++)if(st(R,i,d)==4&&st(R,i,d-1)!=4)LV.push([i,gd[q]-.2+(c++)*.16])});
 const walk=(i,t,t0,c)=>{const u=Math.max(0,t-t0)*5.4,pt=[[-3+(c%3)*3,20-(c%4)*1.6],[-1.5+(c%3)*1.5,33],[-1.6+(c%3)*1.6,46],[-7+(c%5)*3.4,66],[-8+(c%5)*4,90]];let d=u;for(let q=1;q<pt.length;q++){const l=Math.hypot(pt[q][0]-pt[q-1][0],pt[q][1]-pt[q-1][1]);if(d<l||q==pt.length-1){const f=Math.min(1,d/l);return[mix(pt[q-1][0],pt[q][0],f),mix(pt[q-1][1],pt[q][1],f),Math.atan2(pt[q][1]-pt[q-1][1],pt[q][0]-pt[q-1][0]),1]}d-=l}};
 F.walkers=t=>{const o=[];if(t>T_.gate&&t<T_.guards)LV.forEach(([i,t0],c)=>{if(t<t0||t>t0+16)return;const s=walk(i,t,t0,c),p=L(R,s[0],s[1]);o.push([p[0],p[1],M.hdg(R,s[2]),.8])});
- if(t>T_.homes-.2&&t<T_.market-.2)for(let j=0;j<18;j++){const t0=n('homes','eighteen')-1.7+j*.19;if(t<t0)continue;const s=walk(j,t,t0,j),p=L(B,s[0],s[1]);o.push([p[0],p[1],M.hdg(B,s[2]),.8])}return o};
+ if(t>T_.homes-.2&&t<T_.market-.2)for(let j=0;j<18;j++){const t0=n('homes','eighteen')-1.7+j*.19;if(t<t0)continue;const s=walk(j,t,t0,j),p=L(B,s[0],s[1]);o.push([p[0],p[1],M.hdg(B,s[2]),.8])}if(t>n('breach','break')-.2&&t<T_.cross-.4)for(let v=0;v<3;v++)for(let j=0;j<9;j++){const u=cl((t-n('breach','break')-h1(j,v)*1.2)*3.2,0,15+3*h1(j,5)),p=L(v,(j-4)*.8*(1+u*.08),42-u);o.push([p[0],p[1],M.hdg(v,-PI/2+(j-4)*.12),u>=15?.5:1.2])}return o};
 // the bitten: they fall back from the broken wall
 const BT=[0,1,2].map(v=>SIM.v[['sick','guard','meet'][v]].inf.filter(x=>x[0]==16&&x[1]==-2).map(x=>x[2]));
 F.actor=(v,i,t,md,s)=>{if(s==4&&!(v==G&&md=='petition'))return undefined;
  if(md=='queue'){const j=SR.indexOf(i);if(j>=0){const u=k(t,inT,.8);if(j==0&&t>inT+.7&&t<n('queue','seventeen')-.3)return null;if(t>n('queue','seventeen')-.1&&j>0){const z=cl((t-n('queue','seventeen')-j*.05)*.55),d=door(SIM.house[i],Math.floor(i/25)),a=Q(j-1);return z>=1?[d[0],d[1],Math.atan2(-d[1],-d[0]),4]:[mix(a[0],d[0],sm(z)),mix(a[1],d[1],sm(z)),Math.atan2(d[1]-a[1],d[0]-a[0]),1]}const p=j==0?[0,LB[1]+mix(7.4,5.4,u)]:Q(j,-u);return[p[0],p[1],-PI/2,u>.02&&u<.98?1:0]}}
  if(md=='petition'){const j=SG.indexOf(i);if(j>=0){const a=PI/2+(j-5.5)*.19,r=9.2+(j%2)*1.3;return[r*Math.cos(a),LB[1]+r*Math.sin(a),-PI/2+(j-5.5)*.1,j%3==0?3:4]}if(i==28){const u=((t-T_.argue+.6)*.2)%1;return[mix(-8,0,cl(u*1.6)),mix(6,LB[1]+5.8,cl(u*1.6)),Math.atan2(-9,8),u<.62?1:0]}}
- if(t>T_.breach-.6&&t<T_.cross-.5){const j=BT[v].indexOf(i);if(j>=0){const u=k(t,n('breach','three')+j*.12,1.2);return[-5+j*2.2,mix(31,25,u),PI/2,u<1?1:4]}}
+ if(t>T_.breach-.6&&t<T_.cross-.5){const j=BT[v].indexOf(i);if(j>=0){const u=k(t,n('breach','three')+j*.12,1.2);return[-5.5+j*2.2,mix(30,21,u),PI/2,u<1?1:4]}}
 };
 F.gate=(v,t)=>Math.max(v==R?k(t,gd[0]-.6,.9)*(1-k(t,T_.guards-.6,.8)):0,v==B?k(t,n('homes','eighteen')-2.4,.8)*(1-k(t,T_.market-.5,.6)):0,yr(t,n('breach','break')-.1,T_.cross-.3,.3));
 F.attack=(v,t)=>v==B?Math.max(k(t,T_.wall+.2,3.0,sm)*(1-k(t,T_.homes-.3,.6)),k(t,T_.storm-.2,5.2,sm)*(1-k(t,T_.cross-.7,.4))):k(t,T_.storm-.2,5.2,sm)*(1-k(t,T_.cross-.7,.4))+.5*k(t,T_.left,4,sm);
@@ -33,7 +33,7 @@ F.fires=t=>{const o=[];for(let v=0;v<3;v++){const t0=v==B&&t<T_.homes?T_.wall+1.
 F.stage=t=>{M.VIAL.forEach(q=>q.visible=false);const put=(v,p,s=1.4,rz=0)=>{const q=M.VIAL[v],w=L(v,p[0],p[1]);q.visible=true;q.position.set(w[0],3.8+p[2],w[1]);q.rotation.set(rz,window.TT*1.6,0);q.scale.setScalar(s)};
  if(t>T_.queue-.4&&t<inT+1)put(R,[0,LB[1]+4.6,5.0+.15*Math.sin(t*2.4)]);if(t>T_.argue-.4&&t<T_.gate-.4)put(G,[0,LB[1]+4.6,5.0+.15*Math.sin(t*2.4)]);
  // the last dose of each village sinks and goes out
- if(t>T_.next&&t<DU-1.0){const u=k(t,n('next','one')-.2,.8);put(R,[0,6,8+30*u+Math.sin(t*2)],3+22*u)}};
+ if(t>T_.next&&t<DU-1.0){const u=k(t,n('next','one')-.2,.8);const e=k(t,n('next','episode')-.5,.7);put(R,[0,LB[1],9+3*u+22*e+.5*Math.sin(t*2)],1.6+2.6*u+13*e)}};
 F.CK=[ck(0,R,0,4,96,44,64),ck(1.0,R,0,3,106,42,56),[n('recap','eight')-.1,0,0,26,46,430],ck(n('recap','red')+.4,R,0,3,128,42,70),ck(B_('recap')+.3,R,0,3,138,42,52),
 ck(T_.lines+.3,R,2,2,146,46,40),ck(n('lines','line'),R,0,0,156,50,80),ck(n('lines','eighteen'),R,0,0,172,50,86),ck(B_('lines')+.4,R,0,2,186,48,74),
 ck(T_.queue+.2,R,1,2,150,40,44),ck(inT-.1,R,0,-2.4,118,30,20),ck(inT+.8,R,0,-1,112,32,24),ck(n('queue','seventeen')+.1,R,1,3,130,42,42),ck(B_('queue')+.4,R,0,4,140,48,70),
@@ -44,8 +44,9 @@ ck(T_.market-.0,G,0,4,40,46,96),ck(n('market','people')+.1,G,9,0,-30,36,30),ck(n
 ck(T_.argue+.3,G,0,2,-30,46,54),ck(n('argue','sick')+.1,G,0,1,-16,38,27),ck(n('argue','lab')+.1,G,0,-1,4,32,20),ck(B_('argue')+.4,G,0,-1,22,34,26),
 ck(T_.gate+.1,R,0,30,100,46,70),ck(gd[0]+.2,R,0,38,150,38,34),ck(gd[1]+.4,R,0,40,158,38,34),ck(gd[2]+.4,R,0,41,166,40,40),ck(gd[3]+.3,R,0,42,172,42,48),ck(B_('gate')+.4,R,0,46,176,48,84),
 ck(T_.guards+.2,R,-8,32,150,40,60),ck(n('guards','sick')+.1,R,-17,29.6,172,32,27,3.2),ck(n('guards','twenty'),R,-6,33,150,36,40,2),ck(B_('guards')+.4,R,0,30,130,44,70),
-[T_.storm+.2,0,0,60,46,420],ck(n('storm','storm')+.5,B,0,46,-150,46,90),ck(n('storm','twenty')+.1,R,0,42,100,44,56),ck(n('storm','red')+.2,R,0,42,112,42,50),ck(n('storm','gold')+.0,G,0,42,-20,42,54),ck(n('storm','blue')+.1,B,0,42,-140,42,54),ck(B_('storm')+.3,B,0,40,-128,40,44),
-ck(n('breach','walls')+.2,B,0,36,-120,38,32),ck(n('breach','red')-.2,R,0,34,116,42,38),ck(n('breach','gold')-.2,G,0,34,-12,42,38),ck(n('breach','blue')+.1,B,0,34,-134,42,38),ck(B_('breach')+.6,B,0,40,-150,48,90),
+[T_.storm+.2,-20,10,60,46,420],ck(n('storm','storm')+.5,B,0,46,-150,48,96),ck(n('storm','twenty')-.32,B,0,44,-140,46,80),
+ck(n('storm','twenty')-.02,R,0,41,140,42,46),ck(n('storm','twenty',1)-.30,R,0,40,150,40,40),ck(n('storm','twenty',1)-.02,G,0,41,18,42,46),ck(n('storm','forty')-.30,G,0,40,28,40,40),ck(n('storm','forty')-.02,B,0,41,-100,42,50),ck(B_('storm')+.3,B,0,39,-90,40,40),
+ck(n('breach','walls')+.2,B,0,36,-84,38,30),ck(n('breach','three',1)-.30,B,0,35,-80,38,30),ck(n('breach','three',1)-.02,R,0,33,142,40,34),ck(n('breach','four')-.30,R,0,32,150,40,31),ck(n('breach','four')-.02,G,0,33,20,40,34),ck(n('breach','six')-.30,G,0,32,28,40,31),ck(n('breach','six')-.02,B,0,33,-102,40,34),ck(B_('breach')+.5,B,0,34,-90,44,60),
 [T_.cross+.3,0,0,50,48,480],ck(n('cross','red')+.3,R,0,2,130,46,84),ck(n('cross','gold')+.2,G,0,2,10,46,84),ck(tC+.5,G,0,0,24,42,50),ck(B_('cross')+.4,G,0,-4,34,38,34),
 ck(T_.dark+.1,G,0,-5,20,32,24,1),ck(tD-.2,R,0,-4,130,40,60),[tD+.7,0,0,40,48,500],ck(n('dark','people')+.1,B,0,-5,-110,36,30,1),ck(B_('dark')+.4,B,0,-5,-96,32,20,1.4),
 [T_.left+.3,0,0,20,46,400],[n('left','more'),0,0,34,42,300],[n('left','hundred')+.4,-20,10,52,46,250],[B_('left')+.4,-30,20,66,46,240],
