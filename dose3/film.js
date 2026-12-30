@@ -16,12 +16,12 @@ const bit=SIM.v.sick.inf.filter(x=>x[0]==23&&x[1]==-2).map(x=>x[2]);
 const go0=n('dawn','gates')+.1,spot=(v,j)=>{const N=alive[v].length,c=v==G?9:8,r=Math.floor(j/c),q=j%c,m=Math.min(c,N-r*c);return[(q-(m-1)/2)*1.75+.3*Math.sin(j*2.3),47.5-r*1.75+.3*Math.cos(j*1.7)]};
 const S0=[T_.out1,T_.out2,T_.out3].map(x=>x-1.9),outP=(v,j,t)=>{const e=spot(v,j),p0=[(j%3-1)*1.2,27-j*1.05],u=Math.max(0,t-S0[v]-j*.06)*(v==G?6.6:5.6),pt=[p0,[(j%3-1)*1.3,35],e];let d=u;for(let q=1;q<3;q++){const l=Math.hypot(pt[q][0]-pt[q-1][0],pt[q][1]-pt[q-1][1]);if(d<l){const f=d/l;return[mix(pt[q-1][0],pt[q][0],f),mix(pt[q-1][1],pt[q][1],f),Math.atan2(pt[q][1]-pt[q-1][1],pt[q][0]-pt[q-1][0]),u>0?1:0]}d-=l}return[e[0],e[1],PI/2+.2*Math.sin(j),d>1.5&&j%4==0?3:0]};
 F.actor=(v,i,t,md,s)=>{
- if(md=='pack'||md=='out'){if(t>tE-.3){return base(v,i,t,'crowd',0)&&s!=4?base(v,i,t,'day',0):null}const j=alive[v].indexOf(i);if(j<0)return null;if(t>T_.count-.2&&v==G&&md=='out'&&t>T_.why-1)return undefined;const p=outP(v,j,md=='pack'?0:t);return p}
+ if(md=='pack'||md=='out'){if(t>tE-.3){return base(v,i,t,'crowd',0)&&s!=4?base(v,i,t,'day',0):null}const j=alive[v].indexOf(i);if(j<0)return null;const p=outP(v,j,md=='pack'?0:t);return p}
  if(md=='fest'){if(s==4)return null;if(i==HER)return[her[0]+2.7*Math.cos(hA),her[1]+2.7*Math.sin(hA),hA+PI*.0+.5,t>n('end','one')?3:0];const j=alive[G].filter(x=>x!=HER).indexOf(i),sd=j%2?1:-1,q=Math.floor(j/2),a=hA+sd*(.95+(q%6)*.36),r=2.5+Math.floor(q/6)*1.75+(q%2)*.7,x=her[0]+2.7*Math.cos(hA)+r*Math.cos(a),y=her[1]+2.7*Math.sin(hA)+r*Math.sin(a);return[x,y,a+PI,j%5==0?3:0]}
  if(s==4)return undefined;
  if(v==R&&i==BOY&&t>T_.gold&&t<T_.dawn-.4){const d=door(0,3);return[d[0],d[1],Math.atan2(-M.HP[0][1],-M.HP[0][0]),4]}
  if(v==R&&t>tN&&t<T_.blue-.3){const j=bit.indexOf(i);if(j>=0){const u=k(t,n('red','twenty',1)-.5+j*.07,1.1),a=-PI/2+(j-10.5)*.17,r=mix(6,15+(j%3)*2,u);return[r*Math.sin((j-10.5)*.17),29-r*.95*Math.cos((j-10.5)*.17),-PI/2+(j-10.5)*.05,u>.02&&u<.98?1:u>.9?4:3]}}
- if(v==G&&i==HER&&t>tF-.4&&t<T_.thousand){const u=k(t,n('found','she')-.4,.5);return[her[0]+2.7*Math.cos(hA),her[1]+2.7*Math.sin(hA),hA+.4,u>.5&&t<T_.gone?3:0]}
+ if(v==G&&i==HER&&(t>tF-.4&&t<T_.thousand||t>T_.why-.9&&t<tR0)){const u=k(t,n('found','she')-.4,.5);return[her[0]+2.7*Math.cos(hA),her[1]+2.7*Math.sin(hA),hA+.4,u>.5&&t<T_.gone?3:0]}
  if(v==G&&t>tR0+.4&&t<T_.thousand&&s!=2&&SIM.role[i]=='home'&&h1(i,11)>=.5&&h1(i,11)<.8){const r_=23.4,a=h1(i,12)*2*PI+(i%2?1:-1)*t*1.2/r_;return[r_*Math.cos(a),r_*Math.sin(a),a+(i%2?1:-1)*PI/2,1]}
 };
 F.walkers=t=>{const o=[];if(t>tN-.4&&t<T_.blue-.2)for(let j=0;j<24;j++){const u=cl((t-tN+.4-h1(j,2)*1.6)*4.4,0,20+7*h1(j,5)),p=L(R,(h1(j,3)-.5)*6*(1+u*.09),44-u);o.push([p[0],p[1],M.hdg(R,-PI/2+(h1(j,4)-.5)*.5),1.2])}return o};
@@ -46,7 +46,7 @@ F.CK=[[0,20,30,58,40,430],[1.2,10,24,48,42,380],[n('open','doses')-.2,0,0,24,46,
 ck(T_.red+.3,R,0,30,120,44,90),ck(n('red','three')-.1,R,14,32,92,38,34,2.6),ck(n('red','left')+.1,R,12,32.5,84,36,27,2.8),ck(tN,R,0,37,134,40,44),ck(n('red','twenty',1)+.2,R,0,28,150,46,40),ck(B_('red')+.4,R,0,25,164,48,56),
 ck(T_.blue+.25,B,0,36,-150,42,76),ck(n('blue','nineteen')+.2,B,12,33,-160,36,34,2.6),ck(n('blue','night')+.2,B,19,29.5,-140,34,28,3),ck(n('blue','behind')+.1,B,2,14,-104,48,64),ck(n('blue','last'),B,0,2,-84,50,82),ck(B_('blue')+.4,B,0,0,-66,52,96),
 ck(T_.gold+.3,G,2,4,40,46,84),ck(n('gold','market')-.1,G,4,2,20,40,44),ck(n('gold','open')+.1,G,7.6,3.6,-6,36,27),ck(n('gold','long')+.2,G,8.4,1.2,-26,36,24),ck(B_('gold')+.4,G,6,0,-40,42,40),
-ck(T_.boy+.2,R,0,4,160,52,100),ck(n('boy','light')+.1,R,bd[0]+3,bd[1]-3,170,46,46),ck(n('boy','boy')+.2,R,bd[0],bd[1],180,38,17),ck(B_('boy')+.45,R,bd[0],bd[1],188,36,14.5),
+ck(T_.boy+.2,R,0,4,160,52,100),ck(n('boy','light')+.1,R,bd[0]+3,bd[1]-3,170,46,46),ck(n('boy','boy')+.2,R,bd[0],bd[1],180,38,14),ck(B_('boy')+.45,R,bd[0],bd[1],188,36,11.5),
 [T_.dawn+.4,0,10,96,30,260],[n('dawn','sun')+.6,0,0,74,33,330],[n('dawn','forest')+.2,0,-4,52,40,420],[n('dawn','gates')-.1,0,4,30,46,500],ck(n('dawn','open')+.9,R,0,38,80,46,60),
 ck(n('out1','sixteen')+.2,R,0,43,66,42,34),ck(B_('out1')+.45,R,0,45,52,40,27),ck(T_.out2+.05,B,0,42,-64,44,44),ck(n('out2','single')+.1,B,0,45,-46,40,27),ck(n('out2','wall')+.1,B,0,36,-70,44,64),ck(B_('out2')+.4,B,0,6,-90,50,116),
 ck(n('out3','thirty')+.0,G,0,42,64,44,50),ck(B_('out3')+.75,G,0,44,46,41,31),
@@ -78,9 +78,9 @@ F.draw=(t,lt)=>{let q;
  chip('THE MARKET STAYS OPEN',540,430,pop(t,n('gold','market')-.05)*(1-k(t,T_.boy-.4,.25)),{fs:64,c:GO});
  tag('THE BOY FROM DAY 5',M.pj(...(p=>[p[0],p[1]+.9,p[2]])(POS[R][BOY])),0,-260,g(t,n('boy','boy')-.1,T_.dawn-.3),CY,54);
  bigN('30','THE LAST MORNING',560,pop(t,T_.dawn+.1)*(1-k(t,n('dawn','forest')-.2,.25)),AM,340);
- bigN('16','ALIVE IN RED',1160,pop(t,rev[R])*(1-k(t,T_.out2-.35,.2)),RD,340);bigN('19','ALIVE IN BLUE',1160,pop(t,rev[B])*(1-k(t,n('out2','they')-.1,.2)),BL,340);chip('EVERY ONE IS A GUARD',540,430,pop(t,n('out2','they')+.05)*(1-k(t,T_.out3-.3,.2)),{fs:66,c:BL});bigN('35','ALIVE IN GOLD',1160,pop(t,rev[G])*(1-k(t,T_.count-.25,.2)),GO,380);
+ bigN('16','ALIVE IN RED',1070,pop(t,rev[R])*(1-k(t,T_.out2-.35,.2)),RD,340);bigN('19','ALIVE IN BLUE',1070,pop(t,rev[B])*(1-k(t,n('out2','they')-.1,.2)),BL,340);chip('EVERY ONE IS A GUARD',540,430,pop(t,n('out2','they')+.05)*(1-k(t,T_.out3-.3,.2)),{fs:66,c:BL});bigN('35','ALIVE IN GOLD',1070,pop(t,rev[G])*(1-k(t,T_.count-.25,.2)),GO,380);
  q=g(t,T_.count,n('free','fifteen')-.3);if(q>0){panel(76,880,928,520,q);rowOf(16,16,R,978,q,t,n('count','sixteen')-.1,n('count','saved')+.1);rowOf(19,19,B,1144,q,t,n('count','nineteen')-.1,n('count','saved',1)+.1);rowOf(20,35,G,1310,q,t,n('free','twenty')-.1,n('free','saved')+.1)}
- bigN('15','NEVER GOT A DOSE',1160,pop(t,n('free','fifteen')-.05)*(1-k(t,T_.why-.3,.25)),GO,360);
+ bigN('15','NEVER GOT A DOSE',1070,pop(t,n('free','fifteen')-.05)*(1-k(t,T_.why-.3,.25)),GO,360);
  chip('ONE DOSE',540,430,pop(t,n('why','one'))*(1-k(t,n('why','cuts')-.15,.2)),{fs:76,c:CY});chip('EVERY LINE, CUT',540,430,pop(t,n('why','cuts'))*(1-k(t,tR0-.4,.25)),{fs:76,c:CY});
  // what each of Gold's doses was worth
  q=g(t,n('rewind','took')-.2,n('found','flower')-.3);if(q>0){panel(70,860,940,560,q);txt("GOLD: LIVES LOST WITHOUT EACH DOSE",540,914,42,WH,'center','B',q);const x0=112,w=858/20;for(let v=0;v<=15;v+=5){const y=1330-v*20.5;line([[x0,y],[x0+858,y]],'#ffffff',1.2,.13*q);txt(String(v),x0-12,y,22,'#9fb6b0','right','B',q)}SIM.worth.forEach(([d,c,v],i)=>{const z=k(t,n('rewind','took')+i*.105,.35,out),hot=d==4&&t>tF-.1,y=v*20.5*z;X.globalAlpha=q*(hot||t<tF?1:.5);X.fillStyle=hot?CY:GO;X.beginPath();X.roundRect(x0+i*w+5,1330-Math.max(y,3),w-10,Math.max(y,3),5);X.fill();X.globalAlpha=1;txt(String(d),x0+i*w+w/2,1356,23,hot?CY:'#9fb6b0','center','B',q);if(hot)txt('18',x0+i*w+w/2,1330-y-26,44,CY,'center','B',q)});txt('DAY THE DOSE WAS GIVEN',540,1392,26,'#9fb6b0','center','B',q)}
