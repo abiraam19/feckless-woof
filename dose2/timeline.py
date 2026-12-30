@@ -1,6 +1,6 @@
 """Times the film from the recorded words. Before the recordings exist it uses an estimate, so the picture can be built."""
 import json,os,re,script as M
-H=os.path.dirname(os.path.abspath(__file__));GAP=dict(light=2.6,farm=2.6,rules=2.4,water=2.4,wind=2.3,tide=2.6,tower=2.6,vote=2.5,winter=2.7,boat=2.0,box=2.8,spring=2.3,book=2.0,code=3.2,msg=2.6,end=.3);BRK=.12;t=.45;L=[];seg=[]
+H=os.path.dirname(os.path.abspath(__file__));GAP=dict(recap=1.0,lines=1.0,queue=1.0,wall=.9,homes=1.1,market=1.0,chart=1.1,argue=1.0,gate=1.1,guards=1.0,storm=.9,breach=1.2,cross=1.3,dark=1.2,left=1.1,next=2.6);BRK=.12;t=.45;L=[];seg=[]
 if any(os.path.exists(f'{H}/dub/{p[0]}.json') for p in M.PASS):
     import numpy as np,soundfile as sf
     from scipy.ndimage import uniform_filter1d as uf
