@@ -8,7 +8,7 @@ const nev=alive[G].filter(i=>SIM.v.meet.days[29][7][i]!='3');      // the fiftee
 const tN=n('red','night')-.1,tR0=n('rewind','rewound')-.2,tR1=B_('rewind')+.2,tF=T_.found,tG0=T_.gone+.2,tG1=n('gone','gone')-.1,tE=T_.end-.4;
 F.alt=t=>t>tG0-.05&&t<T_.thousand-.5;
 F.DK=[[0,21],[T_.red-.1,21],[n('red','twenty'),23],[B_('red')+.3,23],[T_.blue,26],[B_('blue')+.3,27],[T_.gold-.2,25],[B_('gold')+.3,25],[T_.boy-.2,27],[B_('boy')+.4,27],[T_.dawn+.4,30],[tR0,30],[tR0+1.6,1],[tR1+.1,1],[tF-.2,4],[tG0,4],[tG1,30],[T_.thousand-.4,30],[DU+1,30]];
-F.HK=[[0,22.4],[T_.red,23.4],[B_('red'),24.6],[T_.blue,24*3+22],[B_('blue'),24*3+23.4],[T_.gold,24*3+20.9],[B_('gold'),24*3+21.8],[T_.boy,24*3+23],[B_('boy'),24*3+24.6],[T_.dawn,96+4.0],[n('dawn','sun'),96+5.9],[n('dawn','forest'),96+6.7],[T_.out1,96+7.4],[T_.out2,96+7.7],[T_.out3,96+7.9],[T_.count,96+8.3],[B_('why'),96+9.2],[tR0-.02,96+9.4],[tR0+.35,96+18.6],[tR0+.8,96+21.6],[tG1,96+22.6],[T_.thousand,96+23],[B_('thousand')-.2,96+24],[tE-.02,96+24.2],[tE,120+6.9],[DU,120+7.9]];
+F.HK=[[0,22.4],[T_.red,23.4],[B_('red')+.5,24.7],[B_('red')+.51,24*3+21.4],[T_.blue,24*3+22],[B_('blue'),24*3+23.4],[T_.gold,24*3+20.9],[B_('gold'),24*3+21.8],[T_.boy,24*3+23],[B_('boy'),24*3+24.6],[T_.dawn,96+4.0],[n('dawn','sun'),96+5.9],[n('dawn','forest'),96+6.7],[T_.out1,96+7.4],[T_.out2,96+7.7],[T_.out3,96+7.9],[T_.count,96+8.3],[B_('why'),96+9.2],[tR0-.02,96+9.4],[tR0+.35,96+18.6],[tR0+.8,96+21.6],[tG1,96+22.6],[T_.thousand,96+23],[B_('thousand')-.2,96+24],[tE-.02,96+24.2],[tE,120+6.9],[DU,120+7.9]];
 F.rain=t=>.30*yr(t,.2,T_.blue-.4,.8);F.fog=t=>.20*yr(t,T_.open-.4,T_.gold,1)+.16*yr(t,T_.dawn-.4,T_.out1+1,1.4);
 F.MODE=[[['sleep',0],['pack',T_.dawn-.6],['out',n('dawn','gates')-.2],['night',tR0+.3],['pack',tE-.2]],[['sleep',0],['pack',T_.dawn-.6],['out',n('dawn','gates')-.2],['night',tR0+.3],['pack',tE-.2]],[['night',0],['pack',T_.dawn-.6],['out',n('dawn','gates')-.2],['crowd',T_.why-1],['night',tR0+.3],['fest',tE-.2]]];
 const bit=SIM.v.sick.inf.filter(x=>x[0]==23&&x[1]==-2).map(x=>x[2]);
@@ -19,7 +19,7 @@ F.actor=(v,i,t,md,s)=>{
  if(md=='pack'||md=='out'){if(t>tE-.3){return base(v,i,t,'crowd',0)&&s!=4?base(v,i,t,'day',0):null}const j=alive[v].indexOf(i);if(j<0)return null;const p=outP(v,j,md=='pack'?0:t);return p}
  if(md=='fest'){if(s==4)return null;if(i==HER)return[her[0]+2.7*Math.cos(hA),her[1]+2.7*Math.sin(hA),hA+PI*.0+.5,t>n('end','one')?3:0];const j=alive[G].filter(x=>x!=HER).indexOf(i),sd=j%2?1:-1,q=Math.floor(j/2),a=hA+sd*(.95+(q%6)*.36),r=2.5+Math.floor(q/6)*1.75+(q%2)*.7,x=her[0]+2.7*Math.cos(hA)+r*Math.cos(a),y=her[1]+2.7*Math.sin(hA)+r*Math.sin(a);return[x,y,a+PI,j%5==0?3:0]}
  if(s==4)return undefined;
- if(v==R&&i==BOY&&t>T_.gold&&t<T_.dawn-.4){const d=door(0,3);return[d[0],d[1],Math.atan2(-M.HP[0][1],-M.HP[0][0]),4]}
+ if(v==R&&i==BOY&&t>T_.gold&&t<T_.dawn-.4){const d=door(0,3);return[d[0],d[1],.62,t>n('boy','boy')+.6&&t<n('boy','day')+.9?3:0]}
  if(v==R&&t>tN&&t<T_.blue-.3){const j=bit.indexOf(i);if(j>=0){const u=k(t,n('red','twenty',1)-.5+j*.07,1.1),a=-PI/2+(j-10.5)*.17,r=mix(6,15+(j%3)*2,u);return[r*Math.sin((j-10.5)*.17),29-r*.95*Math.cos((j-10.5)*.17),-PI/2+(j-10.5)*.05,u>.02&&u<.98?1:u>.9?4:3]}}
  if(v==G&&i==HER&&(t>tF-.4&&t<T_.thousand||t>T_.why-.9&&t<tR0)){const u=k(t,n('found','she')-.4,.5);return[her[0]+2.7*Math.cos(hA),her[1]+2.7*Math.sin(hA),hA+.4,u>.5&&t<T_.gone?3:0]}
  if(v==G&&t>tR0+.4&&t<T_.thousand&&s!=2&&SIM.role[i]=='home'&&h1(i,11)>=.5&&h1(i,11)<.8){const r_=23.4,a=h1(i,12)*2*PI+(i%2?1:-1)*t*1.2/r_;return[r_*Math.cos(a),r_*Math.sin(a),a+(i%2?1:-1)*PI/2,1]}
@@ -43,7 +43,7 @@ F.keyl=t=>{const at=(v,u,w,y,i,c)=>{const p=L(v,u,w);return[p[0],3.8+y,p[1],i,c]
  if(t<T_.dawn)return at(R,bd[0]+1.9,bd[1]+1.2,2.5,52*k(t,n('boy','light')-.2,.8)*(1-k(t,T_.dawn-.4,.4)));if(t>tF&&t<T_.thousand-.4)return at(G,her[0]+5.0*Math.cos(hA)+1.6,her[1]+5.0*Math.sin(hA),3.2,150*(1-k(t,n('gone','eighteen')-1.4,.8)));
  if(t>tE)return at(G,her[0]+5.4*Math.cos(hA),her[1]+5.4*Math.sin(hA),5,60,[1,.84,.6]);return null};
 F.stage=t=>{M.VIAL.forEach(q=>q.visible=false);const pv=(v,p,s=1.4)=>{const q=M.VIAL[v],w=L(v,p[0],p[1]);q.visible=true;q.position.set(w[0],3.8+p[2],w[1]);q.rotation.set(0,window.TT*1.6,0);q.scale.setScalar(s)};
- const h=[her[0]+2.7*Math.cos(hA),her[1]+2.7*Math.sin(hA)];if(t>tF+.3&&t<tG0+.9){const u=k(t,n('found','flower')-.6,1.0),e=k(t,tG0+.1,.7);pv(G,[mix(0,h[0],u),mix(LB[1]+4.6,h[1],u),mix(5,3.5,u)+2.2*Math.sin(u*PI)+.12*Math.sin(t*2.4)+7*e],1.25*(1-e)+.01)}
+ const h=[her[0]+2.7*Math.cos(hA),her[1]+2.7*Math.sin(hA)];if(t>tF+.3&&t<tG0+.9){const u=k(t,n('found','flower')-.6,1.0),e=k(t,tG0+.1,.7);pv(G,[mix(0,h[0],u),mix(LB[1]+4.6,h[1],u),mix(5,5.0,u)+1.6*Math.sin(u*PI)+.12*Math.sin(t*2.4)+7*e],1.25*(1-e)+.01)}
  if(t>T_.count-.1&&t<T_.why-.6)pv(G,[0,LB[1]+4.6,-20],.01)};
 const bd=door(0,3),H=[her[0]+2.3*Math.cos(hA),her[1]+2.3*Math.sin(hA)];
 F.CK=[[0,20,30,58,40,430],[1.2,10,24,48,42,380],[n('open','doses')-.2,0,0,24,46,300],[n('open','hundred'),-24,30,70,44,230],[B_('open')+.1,-46,38,96,42,170],
