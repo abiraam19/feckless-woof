@@ -147,16 +147,16 @@ def fx():
     a=A_('boy');z=x['dawn'];crickets(a-.8,z+1,-31);fire(a,z,-27);v=w('boy','light');chime(v,-17);v=w('boy','boy')
     for j in range(5):ding(v+j*.12,72+(0,4,7,12,16)[j],-19)
     # sunrise
-    a=A_('dawn');z=x['out1'];boom(a+.1,-7,3);riser(a+.6,w('dawn','sun')+.4,-17);birds(w('dawn','sun')-.4,x['rewind']-.6,-24);surf(w('dawn','sun'),x['out1'],-24);v=w('dawn','sun')
+    a=A_('dawn');z=x['out1'];boom(a+.1,-7,3);riser(a+.6,w('dawn','sun')+.4,-22);birds(w('dawn','sun')-.4,x['rewind']-.6,-28);surf(w('dawn','sun'),x['out1'],-24);v=w('dawn','sun')
     for j in range(12):ding(v+j*.09,60+(0,4,7,12,16,19,24,28,31,36,40,43)[j],-19)
     for j in range(3):gate_(w('dawn','three')-.2+j*.3,-10-j)
     for k_,m_,q in(('out1',67,'sixteen'),('out2',70,'nineteen'),('out3',74,'thirty')):
-        a=A_(k_);steps(a-1.2,a+1.6,-19);v=w(k_,q)-.1;boom(v,-7 if k_!='out3' else -4,2.6);num(v,m_,-13)
+        a=A_(k_);steps(a-1.2,a+1.6,-19);v=w(k_,q)-.1;boom(v,-9,2.6);num(v,m_,-13)
     v=w('out2','saved');lock(v,-11,200);v=w('out2','lost');thud(v,-7,1.8,54,22)
     for j in range(16):tine(79+(0,3,7,10,12)[j%5],w('out2','they')+j*.24,-27);air(w('out2','they')+j*.24,w('out2','they')+j*.24+.5,-31,900,3000,.1,.4,2,U(-.7,.7))
     v=w('out3','thirty')
     for j in range(8):ding(v+j*.07,67+(0,4,7,12,16,19,24,28)[j],-15)
-    crowd(v,x['count'],-19)
+    crowd(v+.6,x['count'],-24)
     for j in range(9):clap(v+.3+j*.14,-21,U(-.6,.6))
     # counting
     def tally(v,k_,lo,db=-22):
@@ -189,7 +189,7 @@ def fx():
     # the last morning
     a=A_('end');birds(a-.2,D-1.5,-24);surf(D-5,D,-24);crowd(a,w('end','one'),-28);thud(w('end','sickest'),-9,1,64,28);thud(w('end','strongest'),-8,1,60,26);v=w('end','one');chime(v,-11)
     for j in range(20):link(v+.1+j*.06,-22)
-    v=w('end','everybody');boom(v,-4,3.4)
+    v=w('end','everybody')+.5;boom(v,-6,3.4)
     for j in range(12):ding(v+j*.09,60+(0,4,7,12,16,19,24,28,31,36,40,43)[j],-16)
 A_=lambda k:LN[k]['a'];B_=lambda k:LN[k]['b']
 fx()

@@ -38,6 +38,10 @@ F.birds=t=>k(t,n('dawn','sun')-.2,1.2)*(1-k(t,tR0,.5))+k(t,tE-.2,.4);
 F.lanterns=t=>{const t0=T_.out2+1.2;if(t<t0||t>tR0+.3)return;for(let v=0;v<3;v++)for(let i=0;i<lost[v];i++){const u=(t-(v==B?t0:t0+3.2)-h1(i,31+v)*4.2);if(u<=0)continue;const a=h1(i,32+v)*2*PI,r=33*Math.sqrt(h1(i,33+v)),p=L(v,r*Math.cos(a)+u*.55+Math.sin(t*.6+i)*.8,r*Math.sin(a)+Math.cos(t*.5+i)*.8),y=4.5+u*(2.3+1.1*h1(i,34));M.lantern(p[0],y,p[1],cl(u*2)*(.85+.3*h1(i,35)),t*.3+i)}};
 F.fires=t=>{const o=[];if(t<T_.gold-.3)for(const[v,t0,t1]of[[R,.8,tN],[B,T_.blue-.4,T_.gold-.4]]){if(t<t0||t>t1)continue;const N=v==R?9:26;for(let i=0;i<N;i++){const u=((t-t0)*.9+h1(i,81+v))%1.15;if(u>1)continue;const a=PI/2+(h1(i,82)-.5)*1.5,r1=44+16*h1(i,83+Math.floor((t-t0)*.9+h1(i,81+v))),p=L(v,34*Math.cos(a),34*Math.sin(a)),q=L(v,r1*Math.cos(a),r1*Math.sin(a));o.push([mix(p[0],q[0],u),mix(11,5,u)+15*u*(1-u),mix(p[1],q[1],u),u>.92?6:1.6,1.1])}}
  if(t>T_.boy-.6&&t<T_.dawn){const d=door(0,3),p=L(R,d[0]+1.5,d[1]-.3);o.push([p[0],4.7,p[1],7.6,.9])}return o};
+F.keyl=t=>{const at=(v,u,w,y,i,c)=>{const p=L(v,u,w);return[p[0],3.8+y,p[1],i,c]};if(t<T_.red)return null;
+ if(t<T_.blue)return at(R,0,41,6,220*k(t,T_.red-.1,.6)*(1-k(t,T_.blue-.4,.3)));if(t<T_.gold-.2)return at(B,16,35,8,170*(1-k(t,n('blue','behind'),.6)));if(t<T_.boy-.3)return at(G,6,3,5,150);
+ if(t<T_.dawn)return at(R,bd[0]+1.9,bd[1]+1.2,2.5,52*k(t,n('boy','light')-.2,.8)*(1-k(t,T_.dawn-.4,.4)));if(t>tF&&t<T_.thousand-.4)return at(G,her[0]+5.0*Math.cos(hA)+1.6,her[1]+5.0*Math.sin(hA),3.2,150*(1-k(t,n('gone','eighteen')-1.4,.8)));
+ if(t>tE)return at(G,her[0]+5.4*Math.cos(hA),her[1]+5.4*Math.sin(hA),5,60,[1,.84,.6]);return null};
 F.stage=t=>{M.VIAL.forEach(q=>q.visible=false);const pv=(v,p,s=1.4)=>{const q=M.VIAL[v],w=L(v,p[0],p[1]);q.visible=true;q.position.set(w[0],3.8+p[2],w[1]);q.rotation.set(0,window.TT*1.6,0);q.scale.setScalar(s)};
  const h=[her[0]+2.7*Math.cos(hA),her[1]+2.7*Math.sin(hA)];if(t>tF+.3&&t<tG0+.9){const u=k(t,n('found','flower')-.6,1.0),e=k(t,tG0+.1,.7);pv(G,[mix(0,h[0],u),mix(LB[1]+4.6,h[1],u),mix(5,3.5,u)+2.2*Math.sin(u*PI)+.12*Math.sin(t*2.4)+7*e],1.25*(1-e)+.01)}
  if(t>T_.count-.1&&t<T_.why-.6)pv(G,[0,LB[1]+4.6,-20],.01)};
@@ -48,9 +52,9 @@ ck(T_.blue+.25,B,0,36,-150,42,76),ck(n('blue','nineteen')+.2,B,12,33,-160,36,34,
 ck(T_.gold+.3,G,2,4,40,46,84),ck(n('gold','market')-.1,G,4,2,20,40,44),ck(n('gold','open')+.1,G,7.6,3.6,-6,36,27),ck(n('gold','long')+.2,G,8.4,1.2,-26,36,24),ck(B_('gold')+.4,G,6,0,-40,42,40),
 ck(T_.boy+.2,R,0,4,160,52,100),ck(n('boy','light')+.1,R,bd[0]+3,bd[1]-3,170,46,46),ck(n('boy','boy')+.2,R,bd[0],bd[1],180,38,14),ck(B_('boy')+.45,R,bd[0],bd[1],188,36,11.5),
 [T_.dawn+.4,0,10,96,30,260],[n('dawn','sun')+.6,0,0,74,33,330],[n('dawn','forest')+.2,0,-4,52,40,420],[n('dawn','gates')-.1,0,4,30,46,500],ck(n('dawn','open')+.9,R,0,38,80,46,60),
-ck(n('out1','sixteen')+.2,R,0,43,66,42,34),ck(B_('out1')+.45,R,0,45,52,40,27),ck(T_.out2+.05,B,0,42,-64,44,44),ck(n('out2','single')+.1,B,0,45,-46,40,27),ck(n('out2','wall')+.1,B,0,36,-70,44,64),ck(B_('out2')+.4,B,0,6,-90,50,116),
-ck(n('out3','thirty')+.0,G,0,42,64,44,50),ck(B_('out3')+.75,G,0,44,46,41,31),
-[T_.count+.5,20,10,24,44,430],[B_('count')+.4,10,4,40,46,470],ck(n('free','twenty')+.1,G,0,40,-50,46,60),ck(n('free','fifteen')+.1,G,0,44,-62,42,32),ck(B_('free')+.3,G,0,44.5,-74,40,27),
+ck(n('out1','sixteen')+.2,R,0,43,66,42,34,-3.7),ck(B_('out1')+.45,R,0,45,52,40,27,-3.0),ck(T_.out2+.05,B,0,42,-64,44,44,-4.8),ck(n('out2','single')+.1,B,0,45,-46,40,27,-3.0),ck(n('out2','wall')+.1,B,0,36,-70,44,64,-7.0),ck(B_('out2')+.4,B,0,6,-90,50,116),
+ck(n('out3','thirty')+.0,G,0,42,64,44,50,-5.5),ck(B_('out3')+.75,G,0,44,46,41,31,-3.4),
+[T_.count+.5,20,10,24,44,430],[B_('count')+.4,10,4,40,46,470],ck(n('free','twenty')+.1,G,0,40,-50,46,60),ck(n('free','fifteen')+.1,G,0,44,-62,42,32,-3.5),ck(B_('free')+.3,G,0,44.5,-74,40,27,-3.5),
 ck(T_.why+.4,G,1,2,-10,48,70),ck(n('why','protect')+.2,G,H[0],H[1],-24,42,32),ck(n('why','cuts')+.3,G,2,0,-6,54,88),ck(B_('why')+.4,G,0,0,14,56,96),
 [tR0-.2,0,0,30,48,480],[tR0+1.6,0,2,110,50,520],[n('rewind','one',1)+.3,0,4,150,48,470],[B_('rewind')+.1,0,-10,170,48,430],
 ck(tF+.7,G,0,-2,186,44,84),ck(n('found','flower')-.1,G,H[0],H[1]-1,196,42,34),ck(n('found','market')+.2,G,H[0],H[1],206,36,17.5),ck(B_('found')+.3,G,H[0],H[1],216,34,14.5),
