@@ -1,0 +1,3 @@
+# fit.sh <file>: the same film just under the 400 MiB upload limit
+f="$1"; t="${f%.mp4}.tmp.mp4"; b=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f" | awk '{printf "%d",(385*1048576*8/$1-330000)/1000}')
+ffmpeg -y -v error -i "$f" -map 0:v -map 0:a -c:v libx264 -preset veryfast -b:v ${b}k -maxrate $((b*115/100))k -bufsize $((b*2))k -profile:v high -level 4.2 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -c:a copy -movflags +faststart "$t" && mv "$t" "$f"; ls -la "$f"; ffprobe -v error -count_packets -show_entries stream=nb_read_packets -of csv=p=0 "$f"
