@@ -1,6 +1,6 @@
 """Times the film from the recorded words. Before the recordings exist it uses an estimate, so the picture can be built."""
 import json,os,re,script as M
-H=os.path.dirname(os.path.abspath(__file__));GAP={};GP=lambda p:dict(end=3.0,open=.45,bolt=.55,dark=.6,gate=.6,dinos=.6,gap=.5,beach=.5,boom=.9,herd=.6,run=.5,let=.8,sleep=.8,scratch=.7,lamp=.6,time=.8,turn=.8,count=.8).get(p[3:],.42);BRK=.08;PIN=dict(e1_open=8.95,e2_open=9.3,e2_run=71.4,e3_open=4.6);BK=lambda p:{'e1_open':.62}.get(p,.08);t=.35;L=[];seg=[]
+H=os.path.dirname(os.path.abspath(__file__));GAP={};GP=lambda p:dict(end=3.0,open=.45,bolt=.55,dark=.6,gate=.6,dinos=.6,gap=.5,beach=.5,boom=.9,herd=.6,run=.5,let=.8,sleep=.8,scratch=.7,lamp=.6,time=.8,turn=.8,count=.8).get(p[3:],.42);BRK=.08;PIN=dict(e1_open=8.95,e2_open=9.3,e2_run=71.4,e3_open=4.6);BK=lambda p:{'e1_open':.62,'e2_open':.30,'e3_open':.25}.get(p,.08);t=.35;L=[];seg=[]
 if any(os.path.exists(f'{H}/dub/{p[0]}.json') for p in M.PASS):
     import numpy as np,soundfile as sf
     from scipy.ndimage import uniform_filter1d as uf
