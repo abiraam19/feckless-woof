@@ -31,7 +31,7 @@ E={1:[
 ('nights',"Red holds them off for six nights. With spears, and fire, and no sleep.",'urgent, exhausted'),
 ('herd',"Then, at sixteen inches, the Triceratops cross. They aren't hunting. They're starving. And Red has the last hay in the north.",'awed, tense'),
 ('lean',"Twelve of them lean on the wall. Six tons each. And it was never built for that.",'tense, building dread'),
-('run',"Sixty three people run. And there's only one place left to go. A hundred yards of open ice, to Blue.",'urgent, breathless'),
+('run',"Sixty three people run. And there's only one place left to go. Straight across the ice, to Blue.",'urgent, breathless'),
 ('hatch',"And Blue has a choice. A bunker built for one hundred. And sixty three more at the door.",'tense, weighing'),
 ('let',"They open it.",'quiet, moved'),
 ('sleep',"One hundred and sixty three people, forty feet down. It's warm. It's quiet. And for the first time in weeks, everyone sleeps.",'gentle, relieved'),
