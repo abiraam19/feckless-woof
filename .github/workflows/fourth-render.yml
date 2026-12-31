@@ -21,5 +21,5 @@ jobs:
             git fetch -q origin $GITHUB_REF_NAME; git ls-tree -r --name-only FETCH_HEAD fourth/claim fourth/parts 2>/dev/null | grep -q "e${E}_$q" && { echo "skip $p"; continue; }
             (cd /tmp/w; node part.cjs $p 60) || (cd /tmp/w; node part.cjs $p 60); mkdir -p fourth/parts; cp /tmp/w/parts/e${E}_$q.mp4 fourth/parts/
             git add -f fourth/parts/e${E}_$q.mp4; git commit -qm "Fourth Island: part $E-$q"
-            for i in $(seq 1 25); do git pull -q --rebase origin $GITHUB_REF_NAME && git push -q origin HEAD:$GITHUB_REF_NAME && break; sleep $((RANDOM%4+1)); done
+            for i in $(seq 1 25); do git pull -q --rebase --autostash origin $GITHUB_REF_NAME && git push -q origin HEAD:$GITHUB_REF_NAME && break; sleep $((RANDOM%4+1)); done
           done
