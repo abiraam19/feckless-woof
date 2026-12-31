@@ -16,10 +16,10 @@ jobs:
           npx playwright install --with-deps chromium 2>&1 | tail -3; ffmpeg -version | head -1
           cd $GITHUB_WORKSPACE/fourth; rm -rf node_modules; ln -s /tmp/n/node_modules node_modules;
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          E=$(node -p "require('./RENDER.json').ep"); cd $GITHUB_WORKSPACE
+          cp RENDER.json /tmp/R.json; rm -rf /tmp/w; cp -r $GITHUB_WORKSPACE/fourth /tmp/w; rm -rf /tmp/w/parts; E=$(node -p "require('/tmp/R.json').ep"); cd $GITHUB_WORKSPACE
           for r in 0 1 2; do p=$(( ${{ matrix.part }} + r*20 )); q=$(printf %02d $p)
             git fetch -q origin $GITHUB_REF_NAME; git ls-tree -r --name-only FETCH_HEAD fourth/claim fourth/parts 2>/dev/null | grep -q "e${E}_$q" && { echo "skip $p"; continue; }
-            (cd fourth; node part.cjs $p 60) || (cd fourth; node part.cjs $p 60)
+            (cd /tmp/w; node part.cjs $p 60) || (cd /tmp/w; node part.cjs $p 60); mkdir -p fourth/parts; cp /tmp/w/parts/e${E}_$q.mp4 fourth/parts/
             git add -f fourth/parts/e${E}_$q.mp4; git commit -qm "Fourth Island: part $E-$q"
             for i in $(seq 1 25); do git pull -q --rebase origin $GITHUB_REF_NAME && git push -q origin HEAD:$GITHUB_REF_NAME && break; sleep $((RANDOM%4+1)); done
           done

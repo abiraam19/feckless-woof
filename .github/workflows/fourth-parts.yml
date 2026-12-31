@@ -1,0 +1,25 @@
+# Renders the Fourth Island on free GitHub machines. Starts when fourth/RENDER.json changes.
+name: fourth-parts
+on: { push: { paths: ['fourth/GO.json'] } }
+permissions: { contents: write }
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy: { fail-fast: false, matrix: { part: [42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,35] } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: fourth }
+      - run: |
+          (sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg) >/tmp/apt.log 2>&1 || tail -5 /tmp/apt.log
+          mkdir -p /tmp/n; cd /tmp/n; npm init -y >/dev/null; npm i --no-audit --no-fund playwright@1.56.0 three@0.170.0 | tail -2
+          npx playwright install --with-deps chromium 2>&1 | tail -3; ffmpeg -version | head -1
+          cd $GITHUB_WORKSPACE/fourth; rm -rf node_modules; ln -s /tmp/n/node_modules node_modules;
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp GO.json /tmp/R.json; cp GO.json RENDER.json; rm -rf /tmp/w; cp -r $GITHUB_WORKSPACE/fourth /tmp/w; rm -rf /tmp/w/parts; E=$(node -p "require('/tmp/R.json').ep"); cd $GITHUB_WORKSPACE
+          for r in 0; do p=${{ matrix.part }}; q=$(printf %02d $p)
+            git fetch -q origin $GITHUB_REF_NAME; git ls-tree -r --name-only FETCH_HEAD fourth/claim fourth/parts 2>/dev/null | grep -q "e${E}_$q" && { echo "skip $p"; continue; }
+            (cd /tmp/w; node part.cjs $p 60) || (cd /tmp/w; node part.cjs $p 60); mkdir -p fourth/parts; cp /tmp/w/parts/e${E}_$q.mp4 fourth/parts/
+            git add -f fourth/parts/e${E}_$q.mp4; git commit -qm "Fourth Island: part $E-$q"
+            for i in $(seq 1 25); do git pull -q --rebase origin $GITHUB_REF_NAME && git push -q origin HEAD:$GITHUB_REF_NAME && break; sleep $((RANDOM%4+1)); done
+          done
