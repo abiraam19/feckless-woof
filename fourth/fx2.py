@@ -27,9 +27,9 @@ for j in range(5):thud(a+.75+j*1.42*.95,-6,1.1,74,30);groan(a+.8+j*1.35,1.1,-12,
 [low(a+1+j*1.2,.9,-15,140,U(-.6,.6)) for j in range(3)];groan(F_-.3,1.1,-7,58)
 for j in range(34):clack(F_+j*.035+U(0,.03),-9-U(0,6),U(260,900),U(-.8,.8));thud(F_+j*.035,-14,.3,140,60)
 hit(F_+.55,-3);boom(F_+.6,-5,3);air(F_+.3,F_+2.6,-11,90,2000,.2,1.8,1.4,.2)
-a=a0('run');runs(a-.2,a0('hatch')+2.2,-12,.05);[shout(a+j*.3,-19,U(-.8,.8)) for j in range(16)];[rapt(a+1.2+j*.55,-17,-.6) for j in range(8)];wind_(a,a0('sleep'),-21);tread(a,a+1.6,-15,.25,56)
+a=a0('run');runs(a-.2,a0('hatch')+2.2,-21,.06);[shout(a+j*.3,-26,U(-.8,.8)) for j in range(16)];[rapt(a+1.2+j*.55,-22,-.6) for j in range(8)];wind_(a,a0('sleep'),-21);tread(a,a+1.6,-20,.25,56)
 a=a0('hatch');crowd(a+1.5,a0('let'),-21);v=q('hatch','door');thud(v+.2,-9,.5,150,60);thud(v+.5,-9,.5,150,60);thud(v+.8,-9,.5,150,60)
-v=a0('let');groan(v+.05,1.1,-9,110);lock(v,-7,200);ding(v+.5,72,-15);ding(v+.62,79,-17);crowd(v+.4,a0('sleep')+.5,-20);lock(a0('sleep')-.1,-6,160);boom(a0('sleep')-.1,-11,1.5)
+v=a0('let');groan(v+.75,1.0,-14,110);lock(v+.6,-10,200);ding(v+.5,72,-15);ding(v+.62,79,-17);crowd(v+.4,a0('sleep')+.5,-20);lock(a0('sleep')-.1,-6,160);boom(a0('sleep')-.1,-11,1.5)
 a=a0('sleep');hum_(a,b0('end'),-31,60);[purr(a+1.5+j*1.4,a+2.3+j*1.4,-31,U(-.5,.5)) for j in range(4)];[tine(72+k,a+2+j*.8,-25) for j,k in enumerate((0,4,7,12,7,4))]
 a=a0('scratch');x=a-.3
 while x<q('end','outside')-.3:
