@@ -1,0 +1,22 @@
+# Records Fourth Island lines: narration lines on separate free GitHub machines. Starts when fourth/VOICE.json changes: {"lines":["tide","dusk"]}
+name: fourth-voice
+on: { push: { paths: ['fourth/VOICE.json'] } }
+permissions: { contents: write }
+jobs:
+  voice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy: { fail-fast: false, matrix: { line: ["e1_open,e2_open,e3_open", "e1_fence,e2_ice,e3_below", "e1_dinos,e2_leaves,e3_doors", "e1_red,e2_fly,e3_plan", "e1_blue,e2_work,e3_agree", "e1_gold,e2_snow,e3_out", "e1_peace,e2_one,e3_drill", "e1_storm,e2_four,e3_close", "e1_bolt,e2_nights,e3_lamp", "e1_dark,e2_herd,e3_time", "e1_claw,e2_lean,e3_boom", "e1_swim,e2_run,e3_flood", "e1_gate,e2_hatch,e3_turn", "e1_warn,e2_let,e3_spring", "e1_gap,e2_sleep,e3_count", "e1_beach,e2_scratch,e3_after", "e1_end,e2_end,e3_end"], copy: [0] } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "fourth\nvoices" }
+      - run: |
+          pip install -q uv; (sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg libsndfile1) >/dev/null 2>&1 &
+          uv venv -q /tmp/tv --python 3.12; uv pip install -q -p /tmp/tv/bin/python torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          uv pip install -q -p /tmp/tv/bin/python torchcodec==0.7.0 transformers==4.57.3 voxcpm==2.0.3 faster-whisper==1.2.1 librosa soundfile onnxruntime scipy; wait
+          export OMP_WAIT_POLICY=ACTIVE HF_HUB_DISABLE_XET=1 MALLOC_MMAP_MAX_=0 MALLOC_TRIM_THRESHOLD_=8589934592 MALLOC_TOP_PAD_=268435456
+          /tmp/tv/bin/python -c "from huggingface_hub import snapshot_download as s;s('openbmb/VoxCPM2',local_dir='/tmp/vox',max_workers=8,ignore_patterns=['*.mp4','assets/*'])"
+          cd fourth; mkdir -p dub; /tmp/tv/bin/python -u dub.py /tmp/vox /tmp/none ${{ matrix.line }}; ls -la dub
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"; mkdir -p fourth/farm; for f in fourth/dub/*.wav; do n=$(basename $f .wav); git fetch -q origin $GITHUB_REF_NAME; git ls-tree -r FETCH_HEAD --name-only | grep -q "fourth/farm/$n.wav" || cp fourth/dub/$n.* fourth/farm/; done; git add -f fourth/farm; git diff --cached --quiet && exit 0; git commit -qm "Fourth Island: voice"
+          for i in 1 2 3 4 5 6; do git pull -q --rebase origin $GITHUB_REF_NAME && git push -q origin HEAD:$GITHUB_REF_NAME && break; sleep 2; done
