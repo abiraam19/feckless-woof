@@ -122,8 +122,8 @@ def fx():
     v=q('grip','lock')-.35;lock(v+.45,-5,260);lock(v+.62,-10,340,.3);v=q('grip','roller')-.35;roadn(v,A_('float')-.2,-13);x=v
     while x<A_('float')-.2:clack(x,-17,420,.2);clack(x+.05,-19,380,-.2);x+=.14
     whoosh(v+.9,-10,1.8,.7)
-    a=A_('float');num(q('float','200'));hum(a,q('float','so'),-28,55)
-    for j in range(3):ping(a+1+j*.7,-24,880*(1+.25*j),.3)
+    a=A_('float');num(q('float','200'));engine(a-.2,q('float','pull')-.25,-19,104,92);roadn(a-.2,q('float','pull')-.25,-21);hum(q('float','pull')-.3,q('float','so'),-24,55)
+    for j in range(3):ping(q('float','pull')+j*.7,-24,880*(1+.25*j),.3)
     v=q('float','so');whoosh(v+.2,-19,1.6,.3)
     for j in range(10):pop_(v+.3+j*.2,-23,480+60*(j*5%7),U(-.6,.6));tine((76,79,83,86,88)[j%5],v+.25+j*.21,-25)
     a=A_('slow');engine(a-.2,q('slow','no')-.25,-17,92,94);roadn(a-.2,q('slow','no')-.2,-19);num(q('slow','four'));x=a
@@ -131,14 +131,14 @@ def fx():
     v=q('slow','no');wind(v-.2,A_('sled'),-24);thud(v,-10,1.4,56,24)
     a=A_('sled');engine(a-.2,a+.9,-19,100,56);lock(a+1.0,-9,240);hum(a+1.2,q('sled','ride')-.1,-24,110);wind(q('sled','air'),q('sled','park'),-34);v=q('sled','park')
     for j in range(4):lock(v+j*.2,-12,300+j*50,(j-1.5)*.3)
-    servo(v,v+1.2,-19,180,140);v=q('sled','ride')-.15;t=tt(4.6);f=140+900*(t/4.6)**1.3;put(np.stack([(np.sin(ph(f))+.5*np.sin(ph(f*1.5))+.3*np.sin(ph(f*2.01)))*env(4.6,.2,1.2)]*2,1),v,-21,'room');rocket(v,v+3.6,-19,.6,1,.7);num(q('sled','3,')if any(k.startswith('3,') for k in LN['sled']['t']) else v+2)
+    servo(v,v+1.2,-19,180,140);v=q('sled','ride')-.15;t=tt(4.6);f=140+900*(t/4.6)**1.3;put(np.stack([(np.sin(ph(f))+.5*np.sin(ph(f*1.5))+.3*np.sin(ph(f*2.01)))*env(4.6,.2,1.2)]*2,1),v,-21,'room');rocket(v,v+3.6,-19,.6,1,.7);num(q('sled','3000'))
     for j in range(9):air(v+.5+j*.33,v+.8+j*.33,-17,400,5000,.05,.2,2.2,.8*(-1)**j)
     a=A_('days');riser(a-.1,a+3,-17);num(q('days','three'));hum(a,B_('days'),-24,165)
     v=q('made','you');boom(v,-6,2.8)
     for j in range(8):ding(v+j*.07,67+(0,4,7,12,16,19,24,28)[j],-16)
     engine(v,A_('bump')-.1,-17,80,96);servo(q('made','giant'),q('made','giant')+1.1,-20,120,70);rocket(q('made','magnetic')-.1,v,-17,.2,.2,.7)
     a=A_('bump');engine(a-.15,a+1.3,-13,80,190);x=a+1.35;engine(x,q('bump','every'),-21,190,150);t=tt(1.3);put(np.sin(ph(300+500*np.sin(np.pi*t/1.3)))*env(1.3,.2,.4),x,-24,'hall');v=q('bump','every');engine(v-.1,A_('park')-.1,-16,120,200);thud(v-.05,-8,.9,80,30);whoosh(v+1.1,-14,1.2,.4);num(q('bump','one'))
-    a=A_('park');engine(a-.15,a+2.2,-19,96,58);num(q('park','1972'));v=q('park','nobodys');ding(v,76,-19);ding(v+.2,83,-21);v=q('park','and');engine(v-.1,A_('end')-.2,-18,74,88);screech(v+1.1,.6,-25);hum(v+.4,v+.55,-13,330);hum(v+.4,v+.55,-14,415);hum(v+.7,v+1.05,-13,330);hum(v+.7,v+1.05,-14,415)
+    a=A_('park');engine(a-.15,a+2.2,-19,96,58);num(q('park','1972'));v=q('park',"nobody's");ding(v,76,-19);ding(v+.2,83,-21);v=q('park','somehow')-.25;engine(v-.1,A_('end')-.2,-18,74,88);screech(v+1.1,.6,-25);hum(v+.4,v+.55,-13,330);hum(v+.4,v+.55,-14,415);hum(v+.7,v+1.05,-13,330);hum(v+.7,v+1.05,-14,415)
     a=A_('end');engine(a-.15,q('end','drive'),-16,80,150);v=q('end','drive');riser(v,q('end','home')+.1,-13);rocket(v,q('end','home')+.2,-18,.5,.2,.6);v=q('end','home')+.12;boom(v,-9,2);engine(v,D,-17,88,88);roadn(v,D,-20);wind(v,D,-27)
 A_=lambda k:LN[k]['a'];B_=lambda k:LN[k]['b']
 fx()
